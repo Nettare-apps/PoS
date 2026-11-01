@@ -3,6 +3,7 @@
  * history restore, happy hour rules, and the activity log.
  */
 import { expect, test, type Page } from '@playwright/test';
+import { goLibrary, signIn } from './helpers';
 
 async function openBankNote(page: Page) {
   await page.getByLabel('Search products').fill('Bank Note');
@@ -11,6 +12,8 @@ async function openBankNote(page: Page) {
 
 test.beforeEach(async ({ page }) => {
   await page.goto('/');
+  await signIn(page);
+  await goLibrary(page);
   await expect(page.getByText('Published · no pending changes')).toBeVisible();
 });
 
@@ -27,6 +30,7 @@ test('edit → unsaved → save draft → publish → revert to published', asyn
 
   // a saved draft survives a reload (and so does the working copy)
   await page.reload();
+  await goLibrary(page);
   await expect(page.getByText('Draft saved · not yet published')).toBeVisible();
 
   await page.getByRole('button', { name: 'Publish', exact: true }).click();
@@ -99,6 +103,7 @@ test('a happy-hour dollar value survives its round trip and never leaks across a
   await value.blur();
   await page.getByRole('button', { name: 'Save draft' }).click();
   await page.reload();
+  await goLibrary(page);
   await page.getByRole('button', { name: 'Happy hour' }).click();
   // $5 came back as $5, not 500
   await expect(page.getByRole('row', { name: /^Wine/ }).getByRole('spinbutton')).toHaveValue('5');

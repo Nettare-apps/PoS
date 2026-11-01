@@ -1,14 +1,13 @@
 /**
- * Milestone 1 app: the Library (products, modifiers, happy hour) with the
- * publish lifecycle, and the activity log. The register and floor come in
- * milestone 2; sign-in is a stand-in selector until then.
- *
- * Storage is ON THIS DEVICE (localStorage) as a stand-in until the backend
- * decision lands — same draft/publish semantics, swapped by adapter later.
+ * Milestone 2 app: PIN sign-in (SPEC §3), the Floor and Register over the
+ * published library, plus the milestone-1 Library and Activity views.
+ * There is no Register nav button — the register is reached only from the
+ * Floor (SPEC §8). Storage stays on-device until the backend decision.
  */
 import { useCallback, useMemo, useRef, useState } from 'react';
 import { LibraryService } from './library/service';
 import type { LibraryData } from './library/types';
+import { RegisterService } from './register/service';
 import { LocalStorageKV } from './storage/kv';
 import {
   LocalEventLog,
@@ -21,13 +20,17 @@ import {
   saveWorking,
 } from './storage/local';
 import { ActivityPage } from './ui/ActivityPage';
-import { Ctx, STAFF, type AppCtx } from './ui/ctx';
+import { Ctx, STAFF, staffName, type AppCtx } from './ui/ctx';
 import { HHTab } from './ui/HHTab';
 import { ModsTab } from './ui/ModsTab';
 import { ProductsTab } from './ui/ProductsTab';
 import { PublishBar } from './ui/PublishBar';
+import { RegContext, type RegCtx } from './ui/register/ctx';
+import { FloorPage } from './ui/register/FloorPage';
+import { Lock } from './ui/register/Lock';
+import { RegisterPage } from './ui/register/RegisterPage';
 
-type View = 'library' | 'activity';
+type View = 'home' | 'floor' | 'register' | 'library' | 'activity';
 type LibTab = 'products' | 'mods' | 'hh';
 
 export function App() {
@@ -40,11 +43,12 @@ export function App() {
   }, [kv]);
 
   const [working, setWorkingState] = useState<LibraryData>(() => loadWorking(kv) ?? service.draft());
-  const [user, setUserState] = useState(() => loadUser(kv));
-  const [inv, setInv] = useState<Record<string, number>>(() => loadInventory(kv));
+  const [user, setUserState] = useState<string | null>(() => loadUser(kv) || null);
   const [version, setVersion] = useState(0);
-  const [view, setView] = useState<View>('library');
+  const [view, setView] = useState<View>('floor');
   const [tab, setTab] = useState<LibTab>('products');
+  const [activeTab, setActiveTab] = useState<string | null>(null);
+  const [pendingLeave, setPendingLeave] = useState<null | (() => void)>(null);
 
   const workingRef = useRef(working);
   const setWorking = (d: LibraryData) => {
@@ -53,7 +57,70 @@ export function App() {
     saveWorking(kv, d);
   };
 
-  const pub = useMemo(() => service.pubState(working), [service, working, version]);
+  // the register reads the published library; refresh the snapshot per publish
+  const published = useMemo(() => service.published(), [service, version]);
+  const publishedRef = useRef(published);
+  publishedRef.current = published;
+
+  const reg = useMemo(
+    () =>
+      new RegisterService({
+        published: () => publishedRef.current,
+        log,
+        loadTabs: () => kv.get('pr1.tabs', null),
+        saveTabs: (s) => kv.set('pr1.tabs', s),
+        loadInv: () => loadInventory(kv),
+        saveInv: (i) => saveInventory(kv, i),
+      }),
+    [kv, log],
+  );
+
+  const bump = useCallback(() => setVersion((v) => v + 1), []);
+
+  const signIn = (pin: string) => {
+    setUserState(pin);
+    saveUser(kv, pin);
+    log.append('login', { user: pin });
+    const clock = kv.get<Record<string, string>>('pr1.clockin', {});
+    if (!clock[pin]) {
+      clock[pin] = new Date().toISOString();
+      kv.set('pr1.clockin', clock);
+      log.append('clock_in', { user: pin });
+    }
+    setView('floor');
+  };
+
+  const lock = () => {
+    log.append('lock', { user });
+    setUserState(null);
+    saveUser(kv, '');
+  };
+
+  /** The pending lock (SPEC §8): leaving a check with new, uncoursed items asks first. */
+  const tryLeave = (next: () => void) => {
+    if (view === 'register' && activeTab && reg.pendingLines(activeTab).length) {
+      log.append('pending_prompt', { user, tab: activeTab }, { items: reg.pendingLines(activeTab).length });
+      setPendingLeave(() => next);
+    } else next();
+  };
+
+  const regCtx: RegCtx = {
+    svc: reg,
+    user: user ?? '',
+    bump,
+    version,
+    activeTab,
+    openRegister: (id) => {
+      setActiveTab(id);
+      setView('register');
+      bump();
+    },
+    toFloor: () =>
+      tryLeave(() => {
+        setActiveTab(null);
+        setView('floor');
+      }),
+  };
 
   const ctxValue: AppCtx = {
     working,
@@ -64,111 +131,146 @@ export function App() {
       // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []),
     service,
-    pub,
+    pub: useMemo(() => service.pubState(working), [service, working, version]),
     historyVersion: version,
-    user,
-    setUser: (pin) => {
-      setUserState(pin);
-      saveUser(kv, pin);
-    },
-    inv,
+    user: user ?? '',
+    setUser: () => {},
+    inv: useMemo(() => loadInventory(kv), [kv, version]),
     setCount: (pid, count) => {
+      const inv = loadInventory(kv);
       const from = inv[pid] ?? 0;
-      const next = { ...inv, [pid]: count };
-      setInv(next);
-      saveInventory(kv, next);
+      inv[pid] = count;
+      saveInventory(kv, inv);
       log.append('count_set', { user }, { pid, from, to: count });
-      setVersion((v) => v + 1);
+      bump();
     },
     saveDraft: () => {
       service.saveDraft(workingRef.current, { user });
       setWorking(service.draft());
-      setVersion((v) => v + 1);
+      bump();
     },
     publish: () => {
       service.publish(workingRef.current, { user });
       setWorking(service.draft());
-      setVersion((v) => v + 1);
+      bump();
     },
     discardEdits: () => {
       setWorking(service.draft());
-      setVersion((v) => v + 1);
+      bump();
     },
     revertToPublished: () => {
       setWorking(service.revertToPublished({ user }));
-      setVersion((v) => v + 1);
+      bump();
     },
     restoreRevision: (rev) => {
       service.revertToRevision(rev, { user });
       setWorking(service.draft());
-      setVersion((v) => v + 1);
+      bump();
     },
     events: () => log.all(),
   };
 
-  // Log every button press (Conner, 2026-10-27) as an uncommitted tap.
+  if (!user) return <Lock onSignIn={signIn} />;
+
   const onTap = (e: React.MouseEvent) => {
     const btn = (e.target as HTMLElement).closest('button');
     if (!btn) return;
     const label = (btn.getAttribute('aria-label') || btn.textContent || '').trim().slice(0, 40);
-    log.tap('tap', { user }, { label, view, tab });
+    log.tap('tap', { user, tab: activeTab }, { label, view });
   };
+
+  const nav = (v: View) => tryLeave(() => setView(v));
 
   return (
     <Ctx.Provider value={ctxValue}>
-      <div className="appwrap" onClickCapture={onTap}>
-        <header className="mast">
-          <h1>Pour Register</h1>
-          <nav className="seg" aria-label="Sections">
-            <button aria-pressed={view === 'library'} onClick={() => setView('library')}>
-              Library
-            </button>
-            <button aria-pressed={view === 'activity'} onClick={() => setView('activity')}>
-              Activity
-            </button>
-          </nav>
-          <label className="f inline who">
-            <span className="lbl">Acting as</span>
-            <select value={user} onChange={(e) => ctxValue.setUser(e.target.value)} aria-label="Acting as">
-              {STAFF.map((s) => (
-                <option key={s.pin} value={s.pin}>
-                  {s.name} ({s.role})
-                </option>
-              ))}
-            </select>
-          </label>
-        </header>
-        <p className="muted standin">
-          Milestone 1 build — library and event log only. Data lives on this device until the backend lands;
-          sign-in comes with the register in milestone 2.
-        </p>
-        {storageError ? (
-          <p className="note err" role="alert">
-            {storageError}
-          </p>
-        ) : null}
-        {view === 'library' ? (
-          <main>
-            <PublishBar />
-            <nav className="seg libtabs" aria-label="Library section">
-              <button aria-pressed={tab === 'products'} onClick={() => setTab('products')}>
-                Products
+      <RegContext.Provider value={regCtx}>
+        <div className="appwrap" onClickCapture={onTap}>
+          <header className="mast">
+            <h1>Pour Register</h1>
+            <nav className="seg" aria-label="Sections">
+              <button aria-pressed={view === 'floor' || view === 'register'} onClick={() => nav('floor')}>
+                Floor
               </button>
-              <button aria-pressed={tab === 'mods'} onClick={() => setTab('mods')}>
-                Modifiers
+              <button aria-pressed={view === 'library'} onClick={() => nav('library')}>
+                Library
               </button>
-              <button aria-pressed={tab === 'hh'} onClick={() => setTab('hh')}>
-                Happy hour
+              <button aria-pressed={view === 'activity'} onClick={() => nav('activity')}>
+                Activity
               </button>
             </nav>
-            {tab === 'products' ? <ProductsTab /> : tab === 'mods' ? <ModsTab /> : <HHTab />}
-          </main>
-        ) : (
+            <span className="who muted">
+              {staffName(user)} ({STAFF.find((s) => s.pin === user)?.role})
+            </span>
+            <button className="btn sm" onClick={lock}>
+              Lock
+            </button>
+          </header>
+          {storageError ? (
+            <p className="note err" role="alert">
+              {storageError}
+            </p>
+          ) : null}
           <main>
-            <ActivityPage />
+            {view === 'register' && activeTab && reg.tab(activeTab) ? (
+              <RegisterPage key={activeTab} />
+            ) : view === 'library' ? (
+              <>
+                <PublishBar />
+                <nav className="seg libtabs" aria-label="Library section">
+                  <button aria-pressed={tab === 'products'} onClick={() => setTab('products')}>
+                    Products
+                  </button>
+                  <button aria-pressed={tab === 'mods'} onClick={() => setTab('mods')}>
+                    Modifiers
+                  </button>
+                  <button aria-pressed={tab === 'hh'} onClick={() => setTab('hh')}>
+                    Happy hour
+                  </button>
+                </nav>
+                {tab === 'products' ? <ProductsTab /> : tab === 'mods' ? <ModsTab /> : <HHTab />}
+              </>
+            ) : view === 'activity' ? (
+              <ActivityPage />
+            ) : (
+              <FloorPage key={version} />
+            )}
           </main>
-        )}
-      </div>
+          {pendingLeave ? (
+            <div className="modalbg">
+              <div className="modal" role="dialog" aria-modal="true">
+                <h2>Pending items</h2>
+                <p className="muted">
+                  {reg.pendingLines(activeTab!).reduce((a, l) => a + l.qty, 0)} item(s) have been rung in but not
+                  sent, held or coursed.
+                </p>
+                <div className="row-btns">
+                  <button
+                    className="btn"
+                    onClick={() => {
+                      reg.discardPending(activeTab!, user);
+                      const go = pendingLeave;
+                      setPendingLeave(null);
+                      bump();
+                      go();
+                    }}
+                  >
+                    Discard items
+                  </button>
+                  <button
+                    className="btn pub"
+                    onClick={() => {
+                      log.append('pending_stay', { user, tab: activeTab });
+                      setPendingLeave(null);
+                    }}
+                  >
+                    Stay on this check
+                  </button>
+                </div>
+              </div>
+            </div>
+          ) : null}
+        </div>
+      </RegContext.Provider>
     </Ctx.Provider>
   );
 }

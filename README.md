@@ -28,7 +28,8 @@ The production build lives alongside the handoff: TypeScript, Vite + React, mone
 | `src/engine/` | The pricing engine (SPEC §5) and happy hour (§14) as pure functions. Each cites the prototype lines it is faithful to. |
 | `src/library/` | The library's draft → publish → revert lifecycle with full publish history, the seed loader, normalization, category cascades. |
 | `src/events/` | The append-only event log (§15), with the committed/tap split. |
-| `src/ui/` | The Library app (SPEC §7): products, modifiers and happy hour editors, publish bar with revision history, activity view. |
+| `src/ui/` | The Library app (SPEC §7) and, from milestone 2, the PIN lock, Floor and Register (§3, §8, §11). |
+| `src/register/` | The register domain: tabs, the line lifecycle, send/hold/fire by course, the pending lock, close with depletion, floor colours. |
 | `src/storage/` | On-device (localStorage) adapters — a stand-in until the backend decision; swapping in the real backend is an adapter change. |
 | `tests/reference/prototype-ref.mjs` | The prototype's float formulas, ported verbatim — the golden reference. |
 | `tests/golden.sweep.test.ts` | Verifies the cents engine against that reference across the entire seed library. |

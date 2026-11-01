@@ -497,3 +497,107 @@ input[type='checkbox'] {
     position: static;
   }
 }
+
+/* ---- milestone 2: lock, floor, register ---- */
+.modalbg {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+  padding: 16px;
+}
+.modal {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px;
+  max-width: 520px;
+  width: 100%;
+  max-height: 90vh;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.modal h2 { margin: 0; font-size: 17px; }
+.lock {
+  max-width: 300px;
+  margin: 10vh auto;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.pindots { display: flex; gap: 10px; justify-content: center; }
+.pd { width: 14px; height: 14px; border-radius: 50%; border: 1px solid var(--line); }
+.pd.on { background: var(--fg); }
+.pinpad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.pinpad button { font-size: 20px; padding: 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); cursor: pointer; }
+.gquick { display: flex; gap: 6px; flex-wrap: wrap; }
+
+/* floor */
+.floorwrap { display: grid; grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr); gap: 16px; align-items: start; }
+.floormap { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; width: 100%; }
+.fixture { position: absolute; background: var(--line); }
+.flabel { position: absolute; font-size: 11px; color: var(--muted); }
+.ftable { position: absolute; border: 1px solid var(--line); background: var(--sunk); font-size: 12px; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; color: inherit; }
+.ftable.round { border-radius: 50%; }
+.ftable.rect { border-radius: 6px; }
+.st-green { background: #2e7d4f; border-color: #2e7d4f; color: #fff; }
+.st-blue { background: #2f66c8; border-color: #2f66c8; color: #fff; }
+.st-orange { background: #c87a2f; border-color: #c87a2f; color: #fff; }
+.st-red { background: #b3362e; border-color: #b3362e; color: #fff; }
+.st-grey { background: #6e6a62; border-color: #6e6a62; color: #fff; }
+.floorside { display: flex; flex-direction: column; gap: 10px; }
+.openlist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.openlist li button { width: 100%; display: flex; justify-content: space-between; gap: 8px; border: 1px solid var(--line); background: var(--surface); border-radius: 8px; padding: 8px 10px; text-align: left; cursor: pointer; }
+.legend { list-style: none; margin: 0; padding: 0; font-size: 12px; display: flex; flex-direction: column; gap: 3px; }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; }
+.joinbox { border: 1px solid var(--line); border-radius: 8px; padding: 8px; }
+
+/* register */
+.reg { display: grid; grid-template-columns: minmax(0, 1fr) minmax(320px, 420px); gap: 16px; align-items: start; }
+.regleft { display: flex; flex-direction: column; gap: 10px; }
+.regside { position: sticky; top: 8px; }
+.qtybar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.pgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.pcard { border: 1px solid var(--line); background: var(--surface); border-radius: 8px; padding: 10px; text-align: left; display: flex; flex-direction: column; gap: 4px; cursor: pointer; }
+.pour { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+.pour .ph { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.pour h2 { margin: 0; font-size: 16px; }
+.stdbtns { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 8px; }
+.stdbtn { border: 1px solid var(--line); background: var(--sunk); border-radius: 8px; padding: 10px; display: flex; flex-direction: column; gap: 2px; cursor: pointer; }
+.stdbtn:disabled { opacity: 0.4; }
+.entryrow { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.entryv { font-size: 24px; min-width: 70px; }
+.keys { display: grid; grid-template-columns: repeat(3, 72px) 1fr; gap: 6px; max-width: 420px; }
+.keys button { padding: 12px; font-size: 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); cursor: pointer; }
+.keys .addc { grid-row: 1 / 5; grid-column: 4; }
+
+/* ticket */
+.ticket { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 8px; max-height: calc(100vh - 90px); overflow: auto; }
+.ticket .ph { display: flex; align-items: center; gap: 8px; }
+.ticket h2 { margin: 0; font-size: 15px; flex: 1; min-width: 0; }
+.tmeta { font-size: 12px; margin: 0; }
+.lines { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.lines li { border-bottom: 1px solid var(--line); padding: 2px 0; }
+.lines li.sel { background: var(--sunk); border-radius: 6px; }
+.lmain { width: 100%; display: flex; justify-content: space-between; gap: 8px; border: 0; background: none; text-align: left; padding: 6px 4px; cursor: pointer; }
+.lsub { display: block; font-size: 11px; padding: 0 4px 4px; }
+.badge.stheld { background: color-mix(in srgb, #b3362e 16%, transparent); color: #b3362e; }
+.badge.stfired { background: color-mix(in srgb, #2f66c8 16%, transparent); color: #2f66c8; }
+.badge.stdone { background: var(--sunk); color: var(--muted); }
+.sendbar { display: flex; gap: 6px; flex-wrap: wrap; }
+.tfoot { display: flex; align-items: center; gap: 10px; justify-content: space-between; border-top: 1px solid var(--line); padding-top: 8px; flex-wrap: wrap; }
+.tfoot .big { font-size: 18px; font-weight: 700; }
+.modscreen { display: flex; flex-direction: column; gap: 8px; }
+
+@media (max-width: 760px) {
+  .floorwrap, .reg { grid-template-columns: minmax(0, 1fr); }
+  .regside { position: static; }
+  .ticket { max-height: none; }
+  .keys { grid-template-columns: repeat(3, 1fr) 1fr; }
+}

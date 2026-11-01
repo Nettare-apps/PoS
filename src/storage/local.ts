@@ -152,7 +152,8 @@ export function saveWorking(kv: KV, data: LibraryData): void {
 }
 
 export function loadUser(kv: KV): string {
-  return kv.get<string>(K.user, '2222');
+  // empty = nobody signed in; the PIN lock shows (SPEC §3)
+  return kv.get<string>(K.user, '');
 }
 
 export function saveUser(kv: KV, pin: string): void {
