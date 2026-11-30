@@ -94,3 +94,57 @@ test('a manager comps directly and can undo it; voids zero the line', async ({ p
   await page.getByRole('button', { name: 'Undo' }).click();
   await expect(page.locator('.tfoot .big')).toContainText('$6');
 });
+
+test('check discount: open $, pending request blocks close, totals show the split', async ({ page }) => {
+  await openTableWithName(page);
+  await ringBankNote(page);
+  await ringBankNote(page);
+  await page.getByRole('button', { name: 'Stay', exact: true }).click();
+  // staff request an open-$ check discount
+  await page.getByRole('button', { name: 'Discount', exact: true }).click();
+  await page.getByLabel('Open $').fill('2');
+  await page.getByRole('button', { name: 'Continue' }).click();
+  await page.getByRole('button', { name: 'Service recovery' }).click();
+  await page.getByRole('button', { name: 'Continue' }).click();
+  await page.getByRole('button', { name: 'Request', exact: true }).click();
+  await expect(page.getByText('check discount')).toBeVisible();
+  await page.getByRole('button', { name: 'Close', exact: true }).click();
+  await expect(page.getByText(/waiting on a manager/)).toBeVisible();
+  // manager approves from the auto-opened queue, then the totals split shows
+  await page.getByRole('button', { name: 'Lock' }).click();
+  await signIn(page, '2222');
+  await expect(page.getByRole('heading', { name: 'Pending removals' })).toBeVisible();
+  await expect(page.getByText('whole check', { exact: false })).toBeVisible();
+  await page.getByRole('button', { name: 'Approve', exact: true }).click();
+  await page.getByRole('button', { name: /Table 15 · Jeff/ }).click();
+  await expect(page.getByText(/Subtotal \$12 · Check discount \$2 −\$2/)).toBeVisible();
+  await expect(page.locator('.tfoot .big')).toContainText('$10');
+});
+
+test('a manager comps the whole check; tab details edit updates name, notes and guests', async ({ page }) => {
+  await page.getByRole('button', { name: 'Lock' }).click();
+  await signIn(page, '2222');
+  await openTableWithName(page);
+  await ringBankNote(page);
+  await page.getByRole('button', { name: 'Discount', exact: true }).click();
+  await page.getByRole('button', { name: 'Comp whole check' }).click();
+  await page.getByRole('button', { name: 'Manager guest' }).click();
+  await page.getByRole('button', { name: 'Continue' }).click();
+  await page.getByRole('button', { name: 'Apply', exact: true }).click();
+  await expect(page.locator('.tfoot .big')).toContainText('$0');
+  await expect(page.getByText(/Check comp −\$6/)).toBeVisible();
+  // undo from the info sheet
+  await page.getByRole('button', { name: 'Discounted…' }).click();
+  await page.getByRole('button', { name: 'Undo' }).click();
+  await expect(page.locator('.tfoot .big')).toContainText('$6');
+  // edit the tab details
+  await page.getByRole('button', { name: 'Edit', exact: true }).click();
+  await page.getByPlaceholder('e.g. Jeff').fill('Jeff & co');
+  await page.getByPlaceholder('Allergies, occasions, preferences').fill('Anniversary');
+  await page.getByRole('dialog').getByRole('button', { name: '6', exact: true }).click();
+  await expect(page.getByText(/More guests than these tables seat/)).toBeVisible();
+  await page.getByRole('button', { name: 'Save' }).click();
+  await expect(page.getByRole('heading', { name: 'Table 15 · Jeff & co' })).toBeVisible();
+  await expect(page.locator('.tnote')).toContainText('Anniversary');
+  await expect(page.getByText(/6 guests/)).toBeVisible();
+});

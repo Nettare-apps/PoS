@@ -27,8 +27,6 @@ export function RemoveFlow(props: { line: Line; name: string; onClose: (changed:
   const [pct, setPct] = useState<number | null>(null);
   const [amt, setAmt] = useState<string>('');
   const [step, setStep] = useState<'kind' | 'reason' | 'code'>('kind');
-  const [pin, setPin] = useState('');
-  const [err, setErr] = useState('');
 
   const spec = (): RemovalSpec => ({
     kind: kind as Adjustment['kind'],
@@ -44,20 +42,6 @@ export function RemoveFlow(props: { line: Line; name: string; onClose: (changed:
   const apply = (approver: string, how: 'self' | 'code') => {
     reg.svc.applyRemoval(reg.activeTab!, reg.user, l.id, spec(), approver, how);
     props.onClose(true);
-  };
-  const pinKey = (k: string) => {
-    setErr('');
-    if (k === '⌫') return setPin((p) => p.slice(0, -1));
-    const next = (pin + k).slice(0, 4);
-    setPin(next);
-    if (next.length === 4) {
-      if (isManager(next)) apply(next, 'code');
-      else {
-        reg.svc.logCodeFail(reg.user, reg.activeTab);
-        setErr('Not a manager code.');
-        setPin('');
-      }
-    }
   };
 
   return (
@@ -131,65 +115,94 @@ export function RemoveFlow(props: { line: Line; name: string; onClose: (changed:
             </div>
           </>
         ) : (
-          <>
-            <p>
-              <b>
-                {label} · {reason}
-              </b>
-            </p>
-            {mgr ? (
-              <>
-                <p className="muted">You can approve this yourself as {staffName(reg.user)}.</p>
-                <div className="row-btns">
-                  <button className="btn" onClick={() => setStep('reason')}>
-                    Back
-                  </button>
-                  <button className="btn pub" onClick={() => apply(reg.user, 'self')}>
-                    Apply
-                  </button>
-                </div>
-              </>
-            ) : (
-              <>
-                <p className="lbl">Manager code</p>
-                <div className="pindots">
-                  {[0, 1, 2, 3].map((i) => (
-                    <span key={i} className={`pd${pin.length > i ? ' on' : ''}`} />
-                  ))}
-                </div>
-                {err ? <p className="note err">{err}</p> : null}
-                <div className="pinpad sm">
-                  {['1', '2', '3', '4', '5', '6', '7', '8', '9', '', '0', '⌫'].map((k, i) =>
-                    k ? (
-                      <button key={i} onClick={() => pinKey(k)} aria-label={k === '⌫' ? 'Delete' : `code ${k}`}>
-                        {k}
-                      </button>
-                    ) : (
-                      <span key={i} />
-                    ),
-                  )}
-                </div>
-                <div className="row-btns">
-                  <button className="btn" onClick={() => setStep('reason')}>
-                    Back
-                  </button>
-                  <button
-                    className="btn pub"
-                    title="Keeps it on the check as pending. Any manager who signs in sees it in their approvals."
-                    onClick={() => {
-                      reg.svc.requestRemoval(reg.activeTab!, reg.user, l.id, spec());
-                      props.onClose(true);
-                    }}
-                  >
-                    Request
-                  </button>
-                </div>
-                <p className="muted hint">Request keeps it on the check as pending. Any manager who signs in sees it in their approvals.</p>
-              </>
-            )}
-          </>
+          <CodeStep
+            summary={`${label} · ${reason}`}
+            onBack={() => setStep('reason')}
+            onApply={apply}
+            onRequest={() => {
+              reg.svc.requestRemoval(reg.activeTab!, reg.user, l.id, spec());
+              props.onClose(true);
+            }}
+          />
         )}
       </div>
     </div>
+  );
+}
+
+/** The code step (SPEC §10): managers apply; staff enter a manager code or queue a request. */
+export function CodeStep(props: {
+  summary: string;
+  onBack: () => void;
+  onApply: (approver: string, how: 'self' | 'code') => void;
+  onRequest: () => void;
+}) {
+  const reg = useReg();
+  const mgr = isManager(reg.user);
+  const [pin, setPin] = useState('');
+  const [err, setErr] = useState('');
+  const pinKey = (k: string) => {
+    setErr('');
+    if (k === '⌫') return setPin((p) => p.slice(0, -1));
+    const next = (pin + k).slice(0, 4);
+    setPin(next);
+    if (next.length === 4) {
+      if (isManager(next)) props.onApply(next, 'code');
+      else {
+        reg.svc.logCodeFail(reg.user, reg.activeTab);
+        setErr('Not a manager code.');
+        setPin('');
+      }
+    }
+  };
+  return (
+    <>
+      <p>
+        <b>{props.summary}</b>
+      </p>
+      {mgr ? (
+        <>
+          <p className="muted">You can approve this yourself as {staffName(reg.user)}.</p>
+          <div className="row-btns">
+            <button className="btn" onClick={props.onBack}>
+              Back
+            </button>
+            <button className="btn pub" onClick={() => props.onApply(reg.user, 'self')}>
+              Apply
+            </button>
+          </div>
+        </>
+      ) : (
+        <>
+          <p className="lbl">Manager code</p>
+          <div className="pindots">
+            {[0, 1, 2, 3].map((i) => (
+              <span key={i} className={`pd${pin.length > i ? ' on' : ''}`} />
+            ))}
+          </div>
+          {err ? <p className="note err">{err}</p> : null}
+          <div className="pinpad sm">
+            {['1', '2', '3', '4', '5', '6', '7', '8', '9', '', '0', '⌫'].map((k, i) =>
+              k ? (
+                <button key={i} onClick={() => pinKey(k)} aria-label={k === '⌫' ? 'Delete' : `code ${k}`}>
+                  {k}
+                </button>
+              ) : (
+                <span key={i} />
+              ),
+            )}
+          </div>
+          <div className="row-btns">
+            <button className="btn" onClick={props.onBack}>
+              Back
+            </button>
+            <button className="btn pub" onClick={props.onRequest}>
+              Request
+            </button>
+          </div>
+          <p className="muted hint">Request keeps it on the check as pending. Any manager who signs in sees it in their approvals.</p>
+        </>
+      )}
+    </>
   );
 }

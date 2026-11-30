@@ -124,6 +124,33 @@ export class RegisterService {
     return this.clock().toISOString();
   }
 
+  /** Mid-meal changes to the tab's details (SPEC §11): name, notes, guest count. */
+  editTab(tabId: string, user: string, details: { name?: string; notes?: string }) {
+    const tab = this.tab(tabId);
+    if (!tab) return;
+    if (details.name != null) tab.name = details.name.trim();
+    if (details.notes != null) tab.notes = details.notes.trim();
+    this.persist();
+    this.ports.log.append('tab_edit', { user, tab: tabId }, { name: tab.name || null, hasNotes: !!tab.notes });
+  }
+
+  setGuests(tabId: string, user: string, guests: number) {
+    const tab = this.tab(tabId);
+    if (!tab || guests < 1 || guests > 99 || guests === tab.guests) return;
+    const from = tab.guests;
+    tab.guests = guests;
+    this.persist();
+    this.ports.log.append('guest_change', { user, tab: tabId }, { from, to: guests });
+  }
+
+  /** Seats across the tab's tables, by each table's max (capacity decision, 2026-10-27). */
+  tabCapacity(tabId: string): number | null {
+    const tab = this.tab(tabId);
+    if (!tab || !tab.tables.length) return null;
+    const f = this.floor();
+    return tab.tables.reduce((a, id) => a + (f.tables.find((t) => t.id === id)?.max ?? 0), 0);
+  }
+
   // ---- ring-in ----
 
   private hh(p: Product, base: Cents) {
@@ -559,13 +586,17 @@ export class RegisterService {
     const q = this.requests.find((x) => x.id === reqId);
     if (!q) return;
     const tab = this.tab(q.tabId);
+    if (q.scope === 'check') {
+      const chk = tab?.checks[0];
+      if (chk?.adj?.reqId === reqId) delete chk.adj;
+    }
     for (const id of q.lineIds) {
       const l = tab?.lines.find((x) => x.id === id);
       if (l?.adj?.reqId === reqId) delete l.adj;
     }
     this.requests = this.requests.filter((x) => x.id !== reqId);
     this.persist();
-    this.ports.log.append('adjust_request_cancel', { user, tab: q.tabId }, { req: reqId, kind: q.kind });
+    this.ports.log.append('adjust_request_cancel', { user, tab: q.tabId }, { req: reqId, kind: q.kind, scope: q.scope ?? 'line' });
   }
 
   decideRequest(approver: string, reqId: string, approve: boolean) {
@@ -573,6 +604,27 @@ export class RegisterService {
     if (!q || !isManager(approver)) return;
     const tab = this.tab(q.tabId);
     const now = this.now();
+    if (q.scope === 'check') {
+      const chk = tab?.checks[0];
+      if (chk) {
+        if (approve) chk.adj = { ...chk.adj!, state: 'applied', approvedBy: approver, approvedAt: now };
+        else {
+          delete chk.adj;
+          chk.adjDenied = { kind: q.kind, by: approver, at: now };
+        }
+      }
+      this.requests = this.requests.filter((x) => x.id !== reqId);
+      this.persist();
+      this.ports.log.append(approve ? 'check_approve' : 'check_deny', { user: approver, tab: q.tabId }, {
+        req: reqId,
+        kind: q.kind,
+        reason: q.reason,
+        requestedBy: q.by,
+        waitedSec: Math.round((Date.parse(now) - Date.parse(q.at)) / 1000),
+        off: approve ? this.checkOff(q.tabId) : 0,
+      });
+      return;
+    }
     const detail: Record<string, unknown>[] = [];
     for (const id of q.lineIds) {
       const line = tab?.lines.find((x) => x.id === id);
@@ -620,20 +672,90 @@ export class RegisterService {
     this.ports.log.append('remove_code_fail', { user, tab: tabId });
   }
 
+  // ---- check-level discount / whole-check comp (SPEC §10) ----
+
+  /**
+   * A check discount ignores items that already have their own removal; a
+   * whole-check comp takes whatever is left on every item.
+   */
+  private checkOff(tabId: string): Cents {
+    const tab = this.tab(tabId);
+    const a = tab?.checks[0]?.adj;
+    if (!tab || !a || a.state !== 'applied') return 0;
+    const sub = tab.lines.reduce((x, l) => x + lineTotal(l), 0);
+    if (a.kind === 'comp') return sub;
+    const elig = tab.lines.filter((l) => l.adj?.state !== 'applied').reduce((x, l) => x + lineTotal(l), 0);
+    return Math.min(elig, a.pct ? Math.round((elig * a.pct) / 100) : (a.amt ?? 0));
+  }
+
+  applyCheckRemoval(tabId: string, actor: string, spec: RemovalSpec, approver: string, how: 'self' | 'code'): boolean {
+    const chk = this.tab(tabId)?.checks[0];
+    if (!chk || chk.adj || !isManager(approver) || spec.kind === 'void') return false;
+    chk.adj = { ...this.buildAdj(actor, spec), state: 'applied', approvedBy: approver, approvedAt: this.now() };
+    delete chk.adjDenied;
+    this.persist();
+    this.ports.log.append(spec.kind === 'comp' ? 'check_comp' : 'check_discount', { user: actor, tab: tabId }, {
+      how,
+      approvedBy: approver,
+      reason: spec.reason,
+      note: spec.note || null,
+      pct: chk.adj.pct,
+      amt: chk.adj.amt,
+      off: this.checkOff(tabId),
+    });
+    return true;
+  }
+
+  requestCheckRemoval(tabId: string, user: string, spec: RemovalSpec) {
+    const chk = this.tab(tabId)?.checks[0];
+    if (!chk || chk.adj || spec.kind === 'void') return;
+    const id = 'r' + this.newId();
+    this.requests.push({
+      id,
+      scope: 'check',
+      tabId,
+      lineIds: [],
+      kind: spec.kind,
+      reason: spec.reason,
+      note: spec.note ?? '',
+      pct: spec.kind === 'discount' ? (spec.pct ?? null) : null,
+      amt: spec.kind === 'discount' && !spec.pct ? (spec.amt ?? null) : null,
+      by: user,
+      at: this.now(),
+    });
+    chk.adj = { ...this.buildAdj(user, spec), reqId: id };
+    delete chk.adjDenied;
+    this.persist();
+    this.ports.log.append('check_request', { user, tab: tabId }, { req: id, kind: spec.kind, reason: spec.reason, pct: spec.pct ?? null, amt: spec.amt ?? null });
+  }
+
+  undoCheckRemoval(user: string, tabId: string) {
+    const chk = this.tab(tabId)?.checks[0];
+    if (!chk || chk.adj?.state !== 'applied' || !isManager(user)) return;
+    const was = chk.adj;
+    delete chk.adj;
+    this.persist();
+    this.ports.log.append('check_adjust_undo', { user, tab: tabId }, { kind: was.kind, reason: was.reason });
+  }
+
   // ---- totals and close ----
 
   checkTotals(tabId: string) {
     const tab = this.tab(tabId);
     const ls = tab?.lines ?? [];
     const sub = ls.reduce((a, l) => a + lineTotal(l), 0);
+    const off = this.checkOff(tabId);
     // voids were never made: their cost never existed
     const cost = ls.filter((l) => !notMade(l)).reduce((a, l) => a + l.cost * l.qty * l.part, 0);
-    return { sub, total: sub, cost, pourPct: sub > 0 ? (cost / sub) * 100 : null };
+    const total = sub - off;
+    return { sub, off, total, cost, pourPct: total > 0 ? (cost / total) * 100 : null, checkAdj: tab?.checks[0]?.adj ?? null };
   }
 
-  /** Pending removals on the tab: a check can't close while one waits (SPEC §10). */
+  /** Pending removals on the tab (lines + check): a check can't close while one waits. */
   pendingRemovals(tabId: string): number {
-    return this.tab(tabId)?.lines.filter((l) => l.adj?.state === 'pending').length ?? 0;
+    const tab = this.tab(tabId);
+    if (!tab) return 0;
+    return tab.lines.filter((l) => l.adj?.state === 'pending').length + (tab.checks[0]?.adj?.state === 'pending' ? 1 : 0);
   }
 
   /**
@@ -654,6 +776,12 @@ export class RegisterService {
     if (unmet) return { blocked: `Finish the required modifiers on ${unmet.label || this.product(unmet.pid)?.name} before closing.` };
     const t = this.checkTotals(tabId);
     const gross = tab.lines.reduce((a, l) => a + lineGross(l), 0);
+    // the check-level off, split across lines exactly (Q8: largest remainder)
+    const chkAdj = t.checkAdj?.state === 'applied' ? t.checkAdj : null;
+    const weights = tab.lines.map((l) =>
+      !chkAdj ? 0 : chkAdj.kind === 'comp' ? lineTotal(l) : l.adj?.state === 'applied' ? 0 : lineTotal(l),
+    );
+    const checkShares = allocate(t.off, weights);
     const inv = this.ports.loadInv();
     // voids were never made, so they never deplete; comps and discounts do (SPEC §6)
     for (const l of tab.lines.filter((l) => !notMade(l))) {
@@ -676,7 +804,7 @@ export class RegisterService {
       server: tab.server,
       guests: tab.guests,
       area: tab.area,
-      attribution: tab.lines.map((l) => {
+      attribution: tab.lines.map((l, i) => {
         const g = lineGross(l);
         const own = l.adj?.state === 'applied' ? l.adj : null;
         return {
@@ -684,7 +812,7 @@ export class RegisterService {
           line: l.label,
           gross: g,
           own: own ? { kind: own.kind, reason: own.reason, off: adjOff(own, g) } : null,
-          check: null,
+          check: chkAdj && checkShares[i] ? { kind: chkAdj.kind, reason: chkAdj.reason, off: checkShares[i]! } : null,
         };
       }),
     });
@@ -750,6 +878,28 @@ export const lineTotal = (l: Line): Cents =>
 
 /** Applied void: never made — no depletion, no cost (SPEC §10). */
 export const notMade = (l: Line): boolean => l.adj?.state === 'applied' && l.adj.kind === 'void' && !l.adj.made;
+
+/**
+ * Split an amount across weights so the parts are whole cents and sum exactly
+ * to the total: floor each share, then hand leftover cents to the largest
+ * remainders (Q8, Conner's example: $10 over three $10 items = 3.34/3.33/3.33).
+ */
+export function allocate(total: Cents, weights: Cents[]): Cents[] {
+  const sum = weights.reduce((a, b) => a + b, 0);
+  if (total <= 0 || sum <= 0) return weights.map(() => 0);
+  const raw = weights.map((w) => (total * w) / sum);
+  const parts = raw.map(Math.floor);
+  let left = total - parts.reduce((a, b) => a + b, 0);
+  const order = raw
+    .map((r, i) => ({ i, frac: r - Math.floor(r) }))
+    .sort((a, b) => b.frac - a.frac || a.i - b.i);
+  for (const { i } of order) {
+    if (left <= 0) break;
+    parts[i]! += 1;
+    left -= 1;
+  }
+  return parts;
+}
 
 export const servingLabel = (s: Serving): string => s.label ?? `${s.qty} ${s.unit}`;
 

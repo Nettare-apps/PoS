@@ -40,7 +40,9 @@ export function ApprovalsModal(props: { onClose: () => void }) {
                     {q.note ? ` · “${q.note}”` : ''} · {staffName(q.by)}, {ago(q.at)}
                   </span>
                   <div className="muted">
-                    {lines.map((l) => `${reg.svc.product(l.pid)?.name ?? l.pid} ${l.label} ${formatCents(lineGross(l))}`).join(' · ') || 'items no longer on the check'}
+                    {q.scope === 'check'
+                      ? `whole check · ${tab ? formatCents(tab.lines.reduce((a, l) => a + lineGross(l), 0)) : ''}`
+                      : lines.map((l) => `${reg.svc.product(l.pid)?.name ?? l.pid} ${l.label} ${formatCents(lineGross(l))}`).join(' · ') || 'items no longer on the check'}
                   </div>
                 </div>
                 <span className="row-btns">

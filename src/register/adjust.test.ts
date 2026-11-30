@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { MemoryEventLog } from '../events/log';
 import { seedLibrary } from '../library/seed';
 import type { Pour } from '../engine/types';
-import { lineTotal, RegisterService } from './service';
+import { allocate, lineTotal, RegisterService } from './service';
 import type { Tab } from './types';
 
 const lib = seedLibrary();
@@ -124,6 +124,63 @@ describe('the approval queue', () => {
     expect(svc.requests).toHaveLength(0);
     expect(svc.tab(tab.id)!.lines[0]!.adj).toBeUndefined();
     expect(log.ofType('adjust_request_cancel')).toHaveLength(1);
+  });
+
+  it('check-level discounts skip own-adjusted items; comps take the remainder; attribution sums exactly', () => {
+    const { svc, tab, log } = make();
+    const a = svc.ringStd(tab.id, '1111', bankNote.id, 0)!.line; // $6
+    svc.ringStd(tab.id, '1111', bankNote.id, 0); // $6
+    svc.ringStd(tab.id, '1111', bankNote.id, 0); // $6
+    // give one item its own 50% discount, then a 10% check discount
+    svc.applyRemoval(tab.id, '2222', a.id, { kind: 'discount', reason: 'Promo', pct: 50 }, '2222', 'self');
+    expect(svc.applyCheckRemoval(tab.id, '2222', { kind: 'discount', reason: 'Promo', pct: 10 }, '2222', 'self')).toBe(true);
+    // eligible base = the two untouched $6 lines = $12 → off $1.20
+    expect(svc.checkTotals(tab.id)).toMatchObject({ sub: 1500, off: 120, total: 1380 });
+    svc.close(tab.id, '2222');
+    const attr = log.ofType('close_tab')[0]!.data['attribution'] as { own: unknown; check: { off: number } | null }[];
+    expect(attr[0]!.check).toBeNull(); // own-discounted line skipped
+    expect((attr[1]!.check?.off ?? 0) + (attr[2]!.check?.off ?? 0)).toBe(120);
+    // whole-check comp takes whatever is left on every item, own discounts included
+    const second = make();
+    const x = second.svc.ringStd(second.tab.id, '1111', bankNote.id, 0)!.line;
+    second.svc.ringStd(second.tab.id, '1111', bankNote.id, 0);
+    second.svc.applyRemoval(second.tab.id, '2222', x.id, { kind: 'discount', reason: 'Promo', pct: 50 }, '2222', 'self');
+    second.svc.applyCheckRemoval(second.tab.id, '2222', { kind: 'comp', reason: 'Manager guest' }, '2222', 'self');
+    expect(second.svc.checkTotals(second.tab.id)).toMatchObject({ sub: 900, off: 900, total: 0 });
+  });
+
+  it('a pending check request blocks close; approve applies it, and anyone can cancel', () => {
+    const { svc, tab } = make();
+    svc.ringStd(tab.id, '1111', bankNote.id, 0);
+    svc.requestCheckRemoval(tab.id, '1111', { kind: 'discount', reason: 'Service recovery', amt: 200 });
+    expect(svc.pendingRemovals(tab.id)).toBe(1);
+    expect(svc.close(tab.id, '1111')).toHaveProperty('blocked');
+    svc.decideRequest('2222', svc.requests[0]!.id, true);
+    expect(svc.checkTotals(tab.id)).toMatchObject({ off: 200, total: 400 });
+    svc.undoCheckRemoval('2222', tab.id);
+    expect(svc.checkTotals(tab.id).off).toBe(0);
+    svc.requestCheckRemoval(tab.id, '1111', { kind: 'comp', reason: 'Walkout' });
+    svc.cancelRequest('3333', svc.requests[0]!.id);
+    expect(svc.pendingRemovals(tab.id)).toBe(0);
+  });
+
+  it('allocate splits to whole cents that sum exactly (Conner’s $10-over-three example)', () => {
+    expect(allocate(1000, [1000, 1000, 1000])).toEqual([334, 333, 333]);
+    expect(allocate(1000, [1000, 1000, 1000]).reduce((a, b) => a + b, 0)).toBe(1000);
+    expect(allocate(120, [600, 600])).toEqual([60, 60]);
+    expect(allocate(0, [1, 2])).toEqual([0, 0]);
+    expect(allocate(100, [0, 0])).toEqual([0, 0]);
+  });
+
+  it('tab details edit mid-meal: name, notes, guests, capacity', () => {
+    const { svc, tab, log } = make();
+    svc.editTab(tab.id, '1111', { name: 'Jeff', notes: 'Birthday' });
+    expect(svc.tab(tab.id)).toMatchObject({ name: 'Jeff', notes: 'Birthday' });
+    svc.setGuests(tab.id, '1111', 4);
+    expect(svc.tab(tab.id)!.guests).toBe(4);
+    expect(log.ofType('tab_edit')).toHaveLength(1);
+    expect(log.ofType('guest_change')[0]?.data).toMatchObject({ from: 2, to: 4 });
+    expect(svc.tabCapacity(tab.id)).toBe(2); // table 15 seats up to 2
   });
 
   it('an approved void on a never-sent line comes off the check entirely', () => {

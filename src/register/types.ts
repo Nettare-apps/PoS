@@ -71,9 +71,10 @@ export interface Adjustment {
   reqId?: string;
 }
 
-/** An approval-queue entry (SPEC §4 Request). */
+/** An approval-queue entry (SPEC §4 Request). scope 'check' = a check-level discount/comp. */
 export interface RemovalRequest {
   id: string;
+  scope?: 'check';
   tabId: string;
   lineIds: string[];
   kind: Adjustment['kind'];
@@ -88,6 +89,9 @@ export interface RemovalRequest {
 export interface Check {
   id: string;
   label: string;
+  /** a check-level discount or whole-check comp (SPEC §10) */
+  adj?: Adjustment;
+  adjDenied?: { kind: Adjustment['kind']; by: string; at: string };
 }
 
 export interface Tab {

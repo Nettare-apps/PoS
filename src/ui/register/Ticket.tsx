@@ -9,6 +9,7 @@ import { isSent, lineGross, lineTotal, modsTotal } from '../../register/service'
 import { isManager } from '../../register/staff';
 import type { Line } from '../../register/types';
 import { staffName } from '../ctx';
+import { CheckDiscountFlow } from './CheckDiscountFlow';
 import { useReg } from './ctx';
 import { RemoveFlow } from './RemoveFlow';
 
@@ -28,6 +29,9 @@ export function Ticket(props: { autoOpenLine?: string | null; onAutoOpened?: () 
   const [coursePrompt, setCoursePrompt] = useState<null | { mode: 'send' | 'stay'; courses: string[]; sel: string[] }>(null);
   const [closeNote, setCloseNote] = useState('');
   const [removeFor, setRemoveFor] = useState<string | null>(null);
+  const [chkDiscount, setChkDiscount] = useState(false);
+  const [chkInfo, setChkInfo] = useState(false);
+  const [editTab, setEditTab] = useState(false);
   if (!tab) return null;
   const t = reg.svc.checkTotals(tab.id);
   const heldCourses = [...new Set(tab.lines.filter((l) => l.status === 'held' && l.course).map((l) => l.course!))];
@@ -63,6 +67,9 @@ export function Ticket(props: { autoOpenLine?: string | null; onAutoOpened?: () 
           ← Floor
         </button>
         <h2>{tab.table ? `Table ${tab.table}${tab.name ? ` · ${tab.name}` : ''}` : tab.name || tab.area}</h2>
+        <button className="btn sm" onClick={() => setEditTab(true)}>
+          Edit
+        </button>
       </div>
       <p className="muted tmeta">
         {staffName(tab.server)} · {tab.guests} guest{tab.guests === 1 ? '' : 's'} · {tab.area} · {tab.lines.length} item{tab.lines.length === 1 ? '' : 's'}
@@ -140,15 +147,77 @@ export function Ticket(props: { autoOpenLine?: string | null; onAutoOpened?: () 
             ) : null}
           </div>
           {heldLoose.length ? <p className="muted hint">Held items without a course fire one at a time: select the item, then Fire selected item.</p> : null}
+          {t.checkAdj || t.off > 0 ? (
+            <p className="muted chkoff">
+              Subtotal {formatCents(t.sub)}
+              {t.checkAdj?.state === 'applied' ? (
+                <>
+                  {' '}· {t.checkAdj.kind === 'comp' ? 'Check comp' : `Check discount ${t.checkAdj.pct ? `${t.checkAdj.pct}%` : formatCents(t.checkAdj.amt ?? 0)}`} −{formatCents(t.off)}
+                </>
+              ) : (
+                <>
+                  {' '}· check {t.checkAdj?.kind} <span className="badge rv">pending</span>
+                </>
+              )}
+            </p>
+          ) : null}
+          {tab.checks[0]?.adjDenied ? (
+            <p className="muted chkoff">check {tab.checks[0].adjDenied.kind} denied by {staffName(tab.checks[0].adjDenied.by)}</p>
+          ) : null}
           <div className="tfoot">
             <span className="muted">Theoretical cost {formatCents(t.cost)}{t.pourPct != null ? ` · Pour cost ${t.pourPct.toFixed(1)}%` : ''}</span>
             <span className="num big">{formatCents(t.total)}</span>
+            <button
+              className="btn"
+              disabled={!tab.lines.length}
+              onClick={() => (tab.checks[0]?.adj ? setChkInfo(true) : setChkDiscount(true))}
+            >
+              {tab.checks[0]?.adj ? (tab.checks[0].adj.state === 'pending' ? 'Discount pending…' : 'Discounted…') : 'Discount'}
+            </button>
             <button className="btn pub" disabled={!tab.lines.length} onClick={close}>
               Close
             </button>
           </div>
         </>
       )}
+      {chkDiscount ? (
+        <CheckDiscountFlow
+          onClose={(changed) => {
+            setChkDiscount(false);
+            if (changed) reg.bump();
+          }}
+        />
+      ) : null}
+      {chkInfo && tab.checks[0]?.adj ? (
+        <div className="modalbg" onClick={(e) => e.target === e.currentTarget && setChkInfo(false)}>
+          <div className="modal" role="dialog" aria-modal="true" aria-label="Check discount details">
+            <h2>
+              {tab.checks[0].adj.kind === 'comp' ? 'Check comp' : `Check discount ${tab.checks[0].adj.pct ? `${tab.checks[0].adj.pct}%` : formatCents(tab.checks[0].adj.amt ?? 0)}`}
+              {tab.checks[0].adj.state === 'pending' ? ' · pending' : ''}
+            </h2>
+            <p className="muted">
+              {tab.checks[0].adj.reason}
+              {tab.checks[0].adj.note ? ` · “${tab.checks[0].adj.note}”` : ''} · asked by {staffName(tab.checks[0].adj.by)}
+              {tab.checks[0].adj.approvedBy ? ` · approved by ${staffName(tab.checks[0].adj.approvedBy)}` : ' · waiting on a manager'}
+            </p>
+            <div className="row-btns">
+              {tab.checks[0].adj.state === 'pending' ? (
+                <button className="btn" onClick={() => { reg.svc.cancelRequest(reg.user, tab.checks[0]!.adj!.reqId!); setChkInfo(false); reg.bump(); }}>
+                  Cancel request
+                </button>
+              ) : isManager(reg.user) ? (
+                <button className="btn" onClick={() => { reg.svc.undoCheckRemoval(reg.user, tab.id); setChkInfo(false); reg.bump(); }}>
+                  Undo
+                </button>
+              ) : null}
+              <button className="btn pub" onClick={() => setChkInfo(false)}>
+                Close
+              </button>
+            </div>
+          </div>
+        </div>
+      ) : null}
+      {editTab ? <TabEdit onClose={() => setEditTab(false)} /> : null}
       {removeFor ? (
         <RemoveFlow
           line={tab.lines.find((l) => l.id === removeFor)!}
@@ -185,6 +254,67 @@ export function Ticket(props: { autoOpenLine?: string | null; onAutoOpened?: () 
           </div>
         </div>
       ) : null}
+    </div>
+  );
+}
+
+/** Mid-meal tab details (SPEC §11): name, notes, guest count with a capacity warning. */
+function TabEdit(props: { onClose: () => void }) {
+  const reg = useReg();
+  const tab = reg.svc.tab(reg.activeTab!)!;
+  const [name, setName] = useState(tab.name);
+  const [notes, setNotes] = useState(tab.notes);
+  const [guests, setGuests] = useState(tab.guests);
+  const cap = reg.svc.tabCapacity(tab.id);
+  return (
+    <div className="modalbg" onClick={(e) => e.target === e.currentTarget && props.onClose()}>
+      <div className="modal" role="dialog" aria-modal="true" aria-label="Edit tab">
+        <h2>{tab.table ? `Table ${tab.table}` : tab.name || tab.area}</h2>
+        <label className="f">
+          <span className="lbl">Tab name <span className="opt">optional</span></span>
+          <input value={name} maxLength={40} placeholder="e.g. Jeff" onChange={(e) => setName(e.target.value)} />
+        </label>
+        <label className="f">
+          <span className="lbl">Notes <span className="opt">optional</span></span>
+          <textarea value={notes} rows={2} maxLength={300} placeholder="Allergies, occasions, preferences" onChange={(e) => setNotes(e.target.value)} />
+        </label>
+        <label className="f">
+          <span className="lbl">Guests</span>
+          <div className="gquick">
+            {[1, 2, 3, 4, 5, 6, 7, 8].map((k) => (
+              <button key={k} className="chip" aria-pressed={guests === k} onClick={() => setGuests(k)}>
+                {k}
+              </button>
+            ))}
+            <button className="btn sm" aria-label="One fewer" disabled={guests <= 1} onClick={() => setGuests((g) => g - 1)}>
+              −
+            </button>
+            <span className="num">{guests}</span>
+            <button className="btn sm" aria-label="One more" onClick={() => setGuests((g) => Math.min(99, g + 1))}>
+              +
+            </button>
+          </div>
+        </label>
+        {cap != null && guests > cap ? (
+          <p className="note">More guests than these tables seat (up to {cap}). You can still save; moves and joins land in milestone 3.</p>
+        ) : null}
+        <div className="row-btns">
+          <button className="btn" onClick={props.onClose}>
+            Cancel
+          </button>
+          <button
+            className="btn pub"
+            onClick={() => {
+              if (name !== tab.name || notes !== tab.notes) reg.svc.editTab(tab.id, reg.user, { name, notes });
+              if (guests !== tab.guests) reg.svc.setGuests(tab.id, reg.user, guests);
+              reg.bump();
+              props.onClose();
+            }}
+          >
+            Save
+          </button>
+        </div>
+      </div>
     </div>
   );
 }
