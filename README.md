@@ -19,7 +19,15 @@ This packet carries the POS prototype work into a Claude Code project.
 
 A sensible first milestone is the library, the pricing engine and the event log, with tests. Most other behavior depends on those three.
 
-## Development (milestone 1, in progress)
+## Live app
+
+**https://pour-register.conner-obyrne.workers.dev** — a Cloudflare Worker on Conner's account (worker
+`pour-register`, next to the staff site). Data is on-device (localStorage) per browser until the backend
+decision, so each iPad/phone has its own library, tabs and log. Deploy: `./scripts/deploy.sh` (cloud sessions
+deploy through the plain Workers script API with the proxy-injected token; `npx wrangler deploy` works anywhere
+with normal Cloudflare auth). Deploys are manual — pushing to `main` does not deploy.
+
+## Development
 
 The production build lives alongside the handoff: TypeScript, Vite + React, money as integer cents.
 

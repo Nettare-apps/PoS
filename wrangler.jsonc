@@ -1,0 +1,10 @@
+// Pour Register — a Cloudflare Worker serving the built app as static assets,
+// the same shape as the nettare-staff site. Deploy: npm run build && npx wrangler deploy.
+{
+  "name": "pour-register",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application"
+  }
+}
