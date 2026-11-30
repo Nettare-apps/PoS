@@ -1,0 +1,7752 @@
+{
+ "marker": "toast-2026-11-28",
+ "source": "Toast MenuExportV2, Nettare (restaurant 186645), business date 2026-11-28",
+ "removeIds": [
+  "mi2",
+  "mi6",
+  "mi7",
+  "mi9",
+  "mi10",
+  "mi13",
+  "mi16",
+  "mi18",
+  "mi19",
+  "mi21",
+  "mi22",
+  "mi24",
+  "mi25",
+  "mi27",
+  "mi30",
+  "mi31",
+  "mi32",
+  "mi33",
+  "mi34",
+  "mi35",
+  "mi36",
+  "mi37",
+  "mi38",
+  "mi40",
+  "mi42",
+  "mi43",
+  "mi44",
+  "mi46",
+  "mi47",
+  "mi48",
+  "mi53",
+  "mi56",
+  "mi57",
+  "mi59",
+  "mi60",
+  "mi62",
+  "mi64",
+  "mi67",
+  "mi76",
+  "mi77",
+  "mi78",
+  "mi80",
+  "mi83",
+  "mi84",
+  "mi85",
+  "mi86",
+  "mi89",
+  "mi92",
+  "mi93",
+  "mi94",
+  "mi95",
+  "mi97",
+  "mi98",
+  "mi100",
+  "mi101",
+  "mi103",
+  "mi104",
+  "mi105",
+  "mi106",
+  "mi107",
+  "mi108",
+  "mi110",
+  "mi111",
+  "mi120",
+  "mi125",
+  "mi127"
+ ],
+ "upserts": [
+  {
+   "kind": "item",
+   "id": "tst_f74463f6",
+   "toast": "f74463f6-2338-4e34-a0b6-4c5e64654de3",
+   "name": "Nettare Breakfast Sandwich",
+   "cats": [
+    "Breakfast Sandwiches",
+    "Lunch",
+    "Brunch"
+   ],
+   "primary": "Breakfast Sandwiches",
+   "section": "Breakfast Sandwiches",
+   "price": 0,
+   "placeholder": true,
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "tst_79224413",
+   "toast": "79224413-db09-47dd-82d3-8ff600e43f20",
+   "name": "Breakfast Sausage Muffin",
+   "cats": [
+    "Breakfast Sandwiches",
+    "Lunch",
+    "Brunch"
+   ],
+   "primary": "Breakfast Sandwiches",
+   "section": "Breakfast Sandwiches",
+   "price": 1500,
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "tst_f3c64927",
+   "toast": "f3c64927-fc23-4e9c-9942-c49a07c883c4",
+   "name": "Pre-Fixe for Two",
+   "cats": [
+    "Pre-Fixe Sunday Supper"
+   ],
+   "primary": "Pre-Fixe Sunday Supper",
+   "section": "Pre-Fixe Sunday Supper",
+   "price": 8000,
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "mi8",
+   "toast": "ffec1363-c01e-4cbb-a974-7ac6fcc52998",
+   "name": "Mushroom Pate",
+   "cats": [
+    "Pre-Fixe Sunday Supper",
+    "Breads"
+   ],
+   "primary": "Pre-Fixe Sunday Supper",
+   "section": "Pre-Fixe Sunday Supper",
+   "price": 1400,
+   "allergens": [
+    "Mushroom",
+    "Dairy",
+    "Allium",
+    "Egg"
+   ],
+   "station": "Garmo",
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "mi4",
+   "toast": "16c2571b-a6f1-45dc-9d3c-722ef36cf0ac",
+   "name": "Farm Greens Salad",
+   "cats": [
+    "Pre-Fixe Sunday Supper",
+    "Plates"
+   ],
+   "primary": "Pre-Fixe Sunday Supper",
+   "section": "Pre-Fixe Sunday Supper",
+   "price": 1800,
+   "allergens": [],
+   "station": "Garmo",
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "tst_db731517",
+   "toast": "db731517-b258-4c0e-9eda-2cad33f85348",
+   "name": "Pasta",
+   "cats": [
+    "Pre-Fixe Sunday Supper"
+   ],
+   "primary": "Pre-Fixe Sunday Supper",
+   "section": "Pre-Fixe Sunday Supper",
+   "price": 0,
+   "placeholder": true,
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "tst_7ea4dd37",
+   "toast": "7ea4dd37-86a2-4581-85b2-b6559739a6bc",
+   "name": "Trout",
+   "cats": [
+    "Pre-Fixe Sunday Supper",
+    "Plates"
+   ],
+   "primary": "Pre-Fixe Sunday Supper",
+   "section": "Pre-Fixe Sunday Supper",
+   "price": 3800,
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "mi11",
+   "toast": "37ea5b01-f5c8-44f5-9763-5d01a1aa31bc",
+   "name": "Pork Loin",
+   "cats": [
+    "Pre-Fixe Sunday Supper",
+    "Plates"
+   ],
+   "primary": "Pre-Fixe Sunday Supper",
+   "section": "Pre-Fixe Sunday Supper",
+   "price": 4200,
+   "allergens": [
+    "Dairy",
+    "Allium",
+    "Pork",
+    "Poultry"
+   ],
+   "station": "Garmo / Saute",
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "tst_b502f560",
+   "toast": "b502f560-4233-4f6a-9a67-e897973656c6",
+   "name": "Steak Frite",
+   "cats": [
+    "Pre-Fixe Sunday Supper"
+   ],
+   "primary": "Pre-Fixe Sunday Supper",
+   "section": "Pre-Fixe Sunday Supper",
+   "price": 6000,
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "tst_529cfb93",
+   "toast": "529cfb93-683e-421b-a232-851ac37840f4",
+   "name": "Steak Upgrade",
+   "cats": [
+    "Pre-Fixe Sunday Supper"
+   ],
+   "primary": "Pre-Fixe Sunday Supper",
+   "section": "Pre-Fixe Sunday Supper",
+   "price": 1000,
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "tst_fd9e54a3",
+   "toast": "fd9e54a3-ba40-4fb2-acf9-3a5f63ed09f4",
+   "name": "Pre-Fixe for One",
+   "cats": [
+    "Pre-Fixe Sunday Supper"
+   ],
+   "primary": "Pre-Fixe Sunday Supper",
+   "section": "Pre-Fixe Sunday Supper",
+   "price": 6000,
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "mi17",
+   "toast": "f460298c-ceb3-4f35-8cbe-7e4beeb4046d",
+   "name": "Wagyu Aguachile",
+   "cats": [
+    "Plates"
+   ],
+   "primary": "Plates",
+   "section": "Plates",
+   "price": 2100,
+   "allergens": [
+    "Nightshade",
+    "Beef"
+   ],
+   "station": "Garmo",
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "tst_d9d5c50c",
+   "toast": "d9d5c50c-8715-4bc4-995b-c2eaaf381a65",
+   "name": "Pretzel & Cheese",
+   "cats": [
+    "Plates",
+    "Happy Hour"
+   ],
+   "primary": "Plates",
+   "section": "Plates",
+   "price": 1600,
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "tst_a112658c",
+   "toast": "a112658c-b90f-4521-82ac-6ed79e6f60f4",
+   "name": "Brassicas",
+   "cats": [
+    "Plates"
+   ],
+   "primary": "Plates",
+   "section": "Plates",
+   "price": 2200,
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "tst_570bad13",
+   "toast": "570bad13-6bc8-4c2d-8c25-cb812e059f30",
+   "name": "Casarecce",
+   "cats": [
+    "Plates"
+   ],
+   "primary": "Plates",
+   "section": "Plates",
+   "price": 2700,
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "mi12",
+   "toast": "cd2b7c0b-cd68-46a8-8c6e-12a97ba8cc66",
+   "name": "Ricotta Dumplings",
+   "cats": [
+    "Plates",
+    "Happy Hour"
+   ],
+   "primary": "Plates",
+   "section": "Plates",
+   "price": 2800,
+   "allergens": [
+    "Gluten",
+    "Dairy",
+    "Egg",
+    "Tree Nuts",
+    "Allium"
+   ],
+   "station": "Grill",
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "mi3",
+   "toast": "fe072cb9-f30e-4720-a1d5-d1d33e6401dc",
+   "name": "Duck Breast",
+   "cats": [
+    "Plates"
+   ],
+   "primary": "Plates",
+   "section": "Plates",
+   "price": 4500,
+   "allergens": [
+    "Dairy",
+    "Tree Nuts",
+    "Allium"
+   ],
+   "station": "Grill / Saute",
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "mi14",
+   "toast": "16dacd6a-8be1-4c1e-b53f-6832799741e5",
+   "name": "Steak Au Poivre",
+   "cats": [
+    "Plates"
+   ],
+   "primary": "Plates",
+   "section": "Plates",
+   "price": 5500,
+   "allergens": [
+    "Allium",
+    "Dairy",
+    "Beef"
+   ],
+   "station": "Garmo / Saute",
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "tst_64dee3c9",
+   "toast": "64dee3c9-43b8-498d-8568-44efcbdaf680",
+   "name": "Bread",
+   "cats": [
+    "Breads"
+   ],
+   "primary": "Breads",
+   "section": "Breads",
+   "price": 800,
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "mi1",
+   "toast": "7ee16e0c-4685-4bd6-8044-a5b69b5e5126",
+   "name": "Butter",
+   "cats": [
+    "Breads"
+   ],
+   "primary": "Breads",
+   "section": "Breads",
+   "price": 600,
+   "allergens": [
+    "Dairy",
+    "Allium"
+   ],
+   "station": "Garmo",
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "mi15",
+   "toast": "cc45f2c7-887b-401f-ae53-0868884ba601",
+   "name": "Stracciatella",
+   "cats": [
+    "Breads"
+   ],
+   "primary": "Breads",
+   "section": "Breads",
+   "price": 1500,
+   "allergens": [
+    "Gluten",
+    "Dairy",
+    "Allium"
+   ],
+   "station": "Grill / Garmo",
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "tst_4510c8b2",
+   "toast": "4510c8b2-b36f-401a-8864-9ed0cc84df92",
+   "name": "Rillette Al Pastor",
+   "cats": [
+    "Breads"
+   ],
+   "primary": "Breads",
+   "section": "Breads",
+   "price": 1600,
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "tst_127681a0",
+   "toast": "127681a0-fb2c-4cd0-9ed9-274225d16b9b",
+   "name": "Pickles",
+   "cats": [
+    "Breads"
+   ],
+   "primary": "Breads",
+   "section": "Breads",
+   "price": 600,
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "tst_a71feb5b",
+   "toast": "a71feb5b-ae7a-4608-9485-8f2a722ed78f",
+   "name": "Scarpetta",
+   "cats": [
+    "Breads"
+   ],
+   "primary": "Breads",
+   "section": "Breads",
+   "price": 300,
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "tst_af428ec8",
+   "toast": "af428ec8-63c5-4f78-8fd3-3a7b35fcac4b",
+   "name": "Pleasant Ridge Reserve",
+   "cats": [
+    "Cheese"
+   ],
+   "primary": "Cheese",
+   "section": "Cheese",
+   "price": 1400,
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "tst_3d916d63",
+   "toast": "3d916d63-d2ba-46b3-a295-8225008b1245",
+   "name": "Vat 17 Aged Cheddar",
+   "cats": [
+    "Cheese"
+   ],
+   "primary": "Cheese",
+   "section": "Cheese",
+   "price": 800,
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "tst_b6cd3176",
+   "toast": "b6cd3176-ae7f-46b9-95f5-ed16111bd237",
+   "name": "Carr Valley Mobay",
+   "cats": [
+    "Cheese"
+   ],
+   "primary": "Cheese",
+   "section": "Cheese",
+   "price": 1200,
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "tst_93e6d561",
+   "toast": "93e6d561-f8a8-4c97-af92-57b664290f87",
+   "name": "Cave Aged Triple Cream Mellage",
+   "cats": [
+    "Cheese"
+   ],
+   "primary": "Cheese",
+   "section": "Cheese",
+   "price": 1500,
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "tst_1980ece0",
+   "toast": "1980ece0-604b-4389-940a-c8308b5b2f1c",
+   "name": "Peri Peri Salami",
+   "cats": [
+    "Charcuterie"
+   ],
+   "primary": "Charcuterie",
+   "section": "Charcuterie",
+   "price": 1100,
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "tst_db1e66cf",
+   "toast": "db1e66cf-a843-4b82-ad7b-38949c81c07c",
+   "name": "Tempesta Nduja",
+   "cats": [
+    "Charcuterie"
+   ],
+   "primary": "Charcuterie",
+   "section": "Charcuterie",
+   "price": 900,
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "tst_9a62daf2",
+   "toast": "9a62daf2-c30a-4b38-8910-66ae3a9295f4",
+   "name": "Black Garlic Salami",
+   "cats": [
+    "Charcuterie"
+   ],
+   "primary": "Charcuterie",
+   "section": "Charcuterie",
+   "price": 1100,
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "tst_e8c1e6a9",
+   "toast": "e8c1e6a9-8399-49e1-85ed-7209c9df976d",
+   "name": "Wagyu Pastrami",
+   "cats": [
+    "Charcuterie"
+   ],
+   "primary": "Charcuterie",
+   "section": "Charcuterie",
+   "price": 1100,
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "mi39",
+   "toast": "88c1e53d-d579-457d-9d44-acaa894cdecc",
+   "name": "Grasshopper Cake",
+   "cats": [
+    "Dessert"
+   ],
+   "primary": "Dessert",
+   "section": "Dessert",
+   "price": 2500,
+   "allergens": [
+    "Gluten",
+    "Dairy",
+    "Egg",
+    "Pork"
+   ],
+   "station": "Pastry",
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "tst_d5334ac4",
+   "toast": "d5334ac4-4b95-4bcf-8637-e28ca7c026af",
+   "name": "Buckwheat Mille-euille",
+   "cats": [
+    "Dessert"
+   ],
+   "primary": "Dessert",
+   "section": "Dessert",
+   "price": 1400,
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "tst_93a2135a",
+   "toast": "93a2135a-04d4-4754-9752-714c76faf95b",
+   "name": "Sweet Potato Sundae",
+   "cats": [
+    "Dessert"
+   ],
+   "primary": "Dessert",
+   "section": "Dessert",
+   "price": 1200,
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "tst_1428f9d7",
+   "toast": "1428f9d7-ff02-48f4-99d7-c5d7cdd311d6",
+   "name": "Ice Cream",
+   "cats": [
+    "Dessert"
+   ],
+   "primary": "Dessert",
+   "section": "Dessert",
+   "price": 600,
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "tst_5bbe3105",
+   "toast": "5bbe3105-56c0-44fa-afb5-32b99296f747",
+   "name": "Affogato",
+   "cats": [
+    "Dessert"
+   ],
+   "primary": "Dessert",
+   "section": "Dessert",
+   "price": 900,
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "tst_d236afe6",
+   "toast": "d236afe6-3e7c-4c85-acdc-99b5bc79c0cc",
+   "name": "Mont Blanc",
+   "cats": [
+    "Dessert"
+   ],
+   "primary": "Dessert",
+   "section": "Dessert",
+   "price": 1400,
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "tst_727ff9d5",
+   "toast": "727ff9d5-e066-4d44-a028-be89de86eb4f",
+   "name": "'PBJ'",
+   "cats": [
+    "Dessert"
+   ],
+   "primary": "Dessert",
+   "section": "Dessert",
+   "price": 1200,
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "tst_4433013f",
+   "toast": "4433013f-9f48-41a6-bd9a-d47b32f0ee9d",
+   "name": "Birthday Ice Cream Sandwich",
+   "cats": [
+    "Dessert"
+   ],
+   "primary": "Dessert",
+   "section": "Dessert",
+   "price": 0,
+   "placeholder": true,
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "mi0",
+   "toast": "851392f8-c8e1-477e-bc15-4c70f50ed012",
+   "name": "Burger",
+   "cats": [
+    "Happy Hour",
+    "Lunch",
+    "Brunch"
+   ],
+   "primary": "Happy Hour",
+   "section": "Happy Hour",
+   "price": 1700,
+   "allergens": [
+    "Dairy",
+    "Gluten",
+    "Beef",
+    "Sesame",
+    "Nightshade"
+   ],
+   "station": "grill",
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "tst_b39c5c60",
+   "toast": "b39c5c60-63d2-419d-bf76-92cea75c5908",
+   "name": "Fried Chicken Sando",
+   "cats": [
+    "Happy Hour",
+    "Lunch",
+    "Brunch"
+   ],
+   "primary": "Happy Hour",
+   "section": "Happy Hour",
+   "price": 1700,
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "tst_02d760aa",
+   "toast": "02d760aa-ef13-41f1-8940-18e2b1a595d7",
+   "name": "Au Poivre Burger",
+   "cats": [
+    "Happy Hour"
+   ],
+   "primary": "Happy Hour",
+   "section": "Happy Hour",
+   "price": 2600,
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "tst_8ae1b774",
+   "toast": "8ae1b774-c4f4-44e8-9f23-e160728853b3",
+   "name": "Duck Confit Poutine",
+   "cats": [
+    "Happy Hour"
+   ],
+   "primary": "Happy Hour",
+   "section": "Happy Hour",
+   "price": 2600,
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "mi5",
+   "toast": "6922588d-8c65-4699-9ea7-1d4701afac2d",
+   "name": "Fries",
+   "cats": [
+    "Lunch",
+    "Brunch"
+   ],
+   "primary": "Lunch",
+   "section": "Lunch",
+   "price": 900,
+   "allergens": [
+    "Gluten",
+    "Egg"
+   ],
+   "station": "Garmo",
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "tst_cac801ac",
+   "toast": "cac801ac-4edd-4bb6-bfc4-77fa24ae8ad3",
+   "name": "Confit Mushroom Egg & Cheese",
+   "cats": [
+    "Breakfast Sandwiches"
+   ],
+   "primary": "Breakfast Sandwiches",
+   "section": "Breakfast Sandwiches",
+   "price": 0,
+   "placeholder": true,
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "tst_acf92ffb",
+   "toast": "acf92ffb-031d-495c-9530-0cc08c9be5e3",
+   "name": "Egg & Cheese",
+   "cats": [
+    "Breakfast Sandwiches"
+   ],
+   "primary": "Breakfast Sandwiches",
+   "section": "Breakfast Sandwiches",
+   "price": 0,
+   "placeholder": true,
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "tst_af674b74",
+   "toast": "af674b74-789b-4c90-94d6-a38b45242adf",
+   "name": "Sausage Egg & Cheese",
+   "cats": [
+    "Breakfast Sandwiches"
+   ],
+   "primary": "Breakfast Sandwiches",
+   "section": "Breakfast Sandwiches",
+   "price": 1500,
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "tst_85c4f2a2",
+   "toast": "85c4f2a2-b824-4143-bbac-43efba62ab55",
+   "name": "Sausage Egg & Cheese Muffin",
+   "cats": [
+    "Breakfast Sandwiches"
+   ],
+   "primary": "Breakfast Sandwiches",
+   "section": "Breakfast Sandwiches",
+   "price": 1500,
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "mi29",
+   "toast": "5474b49c-c8d7-4530-8fa9-ee4dae290962",
+   "name": "Mortadella Sandwich",
+   "cats": [
+    "Lunch",
+    "Brunch"
+   ],
+   "primary": "Lunch",
+   "section": "Lunch",
+   "price": 1900,
+   "allergens": [
+    "Gluten",
+    "Dairy",
+    "Pork",
+    "Tree Nuts"
+   ],
+   "station": "Grill",
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "tst_928d0df9",
+   "toast": "928d0df9-8f90-4734-b5d2-57e3d4289b5d",
+   "name": "BLT",
+   "cats": [
+    "Lunch"
+   ],
+   "primary": "Lunch",
+   "section": "Lunch",
+   "price": 0,
+   "placeholder": true,
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "tst_8ddee537",
+   "toast": "8ddee537-d2ee-49cd-aa8e-6d01a31e191f",
+   "name": "Sausage and Jam",
+   "cats": [
+    "Lunch",
+    "Brunch"
+   ],
+   "primary": "Lunch",
+   "section": "Lunch",
+   "price": 1400,
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "mi28",
+   "toast": "c82682dd-f232-4068-9b6d-2e513d1abbf2",
+   "name": "Grain Bowl",
+   "cats": [
+    "Lunch",
+    "Brunch"
+   ],
+   "primary": "Lunch",
+   "section": "Lunch",
+   "price": 1400,
+   "allergens": [
+    "Gluten",
+    "Spicy / Heat",
+    "Allium"
+   ],
+   "station": "Grill",
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "tst_4a94b553",
+   "toast": "4a94b553-3ed4-40b4-b281-657655ed6a54",
+   "name": "Not Exactly A Caesar",
+   "cats": [
+    "Lunch",
+    "Brunch"
+   ],
+   "primary": "Lunch",
+   "section": "Lunch",
+   "price": 1700,
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "tst_01861ad5",
+   "toast": "01861ad5-2e5c-49b6-8bb4-2477d84a4d28",
+   "name": "Veggie Frittata",
+   "cats": [
+    "Lunch",
+    "Brunch"
+   ],
+   "primary": "Lunch",
+   "section": "Lunch",
+   "price": 1300,
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "tst_e8349db8",
+   "toast": "e8349db8-30a0-4c1e-9713-a98ab9978624",
+   "name": "Trout Toast",
+   "cats": [
+    "Lunch",
+    "Brunch"
+   ],
+   "primary": "Lunch",
+   "section": "Lunch",
+   "price": 2200,
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "tst_04366ccb",
+   "toast": "04366ccb-431e-46b0-a9af-61ea6aeeea92",
+   "name": "Ham Hash",
+   "cats": [
+    "Lunch",
+    "Brunch"
+   ],
+   "primary": "Lunch",
+   "section": "Lunch",
+   "price": 2400,
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "tst_970cba14",
+   "toast": "970cba14-015d-4f35-8c09-040dcb435f74",
+   "name": "Breakfast Potatoes",
+   "cats": [
+    "Lunch",
+    "Brunch"
+   ],
+   "primary": "Lunch",
+   "section": "Lunch",
+   "price": 1100,
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "tst_512f7378",
+   "toast": "512f7378-fe2a-4808-91b0-0239965db60a",
+   "name": "Bacon",
+   "cats": [
+    "Sides"
+   ],
+   "primary": "Sides",
+   "section": "Sides",
+   "price": 400,
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "tst_e7d9940b",
+   "toast": "e7d9940b-b85d-43d7-88d2-4af6a1fd8592",
+   "name": "Breakfast Sausage",
+   "cats": [
+    "Sides"
+   ],
+   "primary": "Sides",
+   "section": "Sides",
+   "price": 400,
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "tst_0e75de10",
+   "toast": "0e75de10-a5b2-4a34-8b38-62fee41fa5dd",
+   "name": "Toast",
+   "cats": [
+    "Sides"
+   ],
+   "primary": "Sides",
+   "section": "Sides",
+   "price": 400,
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "tst_5e22167b",
+   "toast": "5e22167b-7e88-46bf-8b02-3a573eae9dd8",
+   "name": "2 Eggs",
+   "cats": [
+    "Sides"
+   ],
+   "primary": "Sides",
+   "section": "Sides",
+   "price": 400,
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "tst_e20f7377",
+   "toast": "e20f7377-1c30-49c1-b5e3-8c951a295bf7",
+   "name": "Side Jam",
+   "cats": [
+    "Sides"
+   ],
+   "primary": "Sides",
+   "section": "Sides",
+   "price": 300,
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "tst_14174df0",
+   "toast": "14174df0-c1ba-45f5-ac94-75d93383e90e",
+   "name": "Side Butter",
+   "cats": [
+    "Sides"
+   ],
+   "primary": "Sides",
+   "section": "Sides",
+   "price": 300,
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "tst_4710895f",
+   "toast": "4710895f-dcac-44cb-918d-1f42c0272da1",
+   "name": "Cafe Flight",
+   "cats": [
+    "Specialty Drinks"
+   ],
+   "primary": "Specialty Drinks",
+   "section": "Specialty Drinks",
+   "price": 1600,
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "tst_aa4ae300",
+   "toast": "aa4ae300-d3b8-4ed9-af4f-658b73d641d1",
+   "name": "Black Walnuts & Honey Latte",
+   "cats": [
+    "Specialty Drinks"
+   ],
+   "primary": "Specialty Drinks",
+   "section": "Specialty Drinks",
+   "price": 700,
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "mi128",
+   "toast": "40d84e15-c870-4421-8510-04f892e8ed9f",
+   "name": "Vanilla Maple Latte",
+   "cats": [
+    "Specialty Drinks"
+   ],
+   "primary": "Specialty Drinks",
+   "section": "Specialty Drinks",
+   "price": 700,
+   "allergens": [],
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "tst_4245a8f3",
+   "toast": "4245a8f3-1e3c-480f-860a-0517e6c55830",
+   "name": "Mocha",
+   "cats": [
+    "Specialty Drinks"
+   ],
+   "primary": "Specialty Drinks",
+   "section": "Specialty Drinks",
+   "price": 700,
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "mi124",
+   "toast": "d9678d69-8bb9-43b7-ada1-19b3e0804344",
+   "name": "Matcha Latte",
+   "cats": [
+    "Specialty Drinks"
+   ],
+   "primary": "Specialty Drinks",
+   "section": "Specialty Drinks",
+   "price": 700,
+   "allergens": [],
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "mi114",
+   "toast": "f6f1e739-e125-45c2-8d92-290008d00c5a",
+   "name": "Chai Latte",
+   "cats": [
+    "Specialty Drinks"
+   ],
+   "primary": "Specialty Drinks",
+   "section": "Specialty Drinks",
+   "price": 700,
+   "allergens": [],
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "tst_ba805923",
+   "toast": "ba805923-d720-41e8-9af1-e782b36350b2",
+   "name": "London Fog",
+   "cats": [
+    "Specialty Drinks"
+   ],
+   "primary": "Specialty Drinks",
+   "section": "Specialty Drinks",
+   "price": 800,
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "tst_0db1b9eb",
+   "toast": "0db1b9eb-0ee7-40d1-91de-c5e57a6c8431",
+   "name": "Nitro Matcha",
+   "cats": [
+    "Specialty Drinks"
+   ],
+   "primary": "Specialty Drinks",
+   "section": "Specialty Drinks",
+   "price": 700,
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "mi121",
+   "toast": "f44c6cc6-258d-4436-a10d-86bd76c47f7e",
+   "name": "Hot Chocolate",
+   "cats": [
+    "Specialty Drinks"
+   ],
+   "primary": "Specialty Drinks",
+   "section": "Specialty Drinks",
+   "price": 500,
+   "allergens": [],
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "mi117",
+   "toast": "a4c8d0e5-fddb-4540-80fa-ec6713b8a699",
+   "name": "Cornucopia",
+   "cats": [
+    "Specialty Drinks"
+   ],
+   "primary": "Specialty Drinks",
+   "section": "Specialty Drinks",
+   "price": 900,
+   "allergens": [],
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "mi115",
+   "toast": "f66a9574-1ca5-4358-9a0a-fe25d1b86f45",
+   "name": "Chai-der",
+   "cats": [
+    "Specialty Drinks"
+   ],
+   "primary": "Specialty Drinks",
+   "section": "Specialty Drinks",
+   "price": 800,
+   "allergens": [],
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "tst_7ef6b8c9",
+   "toast": "7ef6b8c9-341a-4e80-9b95-7a415e44ecc1",
+   "name": "Blueberry Matcha",
+   "cats": [
+    "Specialty Drinks"
+   ],
+   "primary": "Specialty Drinks",
+   "section": "Specialty Drinks",
+   "price": 800,
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "mi119",
+   "toast": "6fc031f6-ab3d-4266-99e6-79dc58cb7454",
+   "name": "Espresso",
+   "cats": [
+    "Coffee"
+   ],
+   "primary": "Coffee",
+   "section": "Coffee",
+   "price": 400,
+   "allergens": [],
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "mi122",
+   "toast": "a203b48d-6b0c-4e1d-9472-b43f82e36d3b",
+   "name": "Latte",
+   "cats": [
+    "Coffee"
+   ],
+   "primary": "Coffee",
+   "section": "Coffee",
+   "price": 600,
+   "allergens": [],
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "mi112",
+   "toast": "d1f7d459-5ea9-4ce7-9f28-2197e2940aa3",
+   "name": "Cappucino",
+   "cats": [
+    "Coffee"
+   ],
+   "primary": "Coffee",
+   "section": "Coffee",
+   "price": 600,
+   "allergens": [],
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "mi123",
+   "toast": "eb2aed3a-135e-4ed7-9817-35b28a397c2c",
+   "name": "Macchiato",
+   "cats": [
+    "Coffee"
+   ],
+   "primary": "Coffee",
+   "section": "Coffee",
+   "price": 500,
+   "allergens": [],
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "mi118",
+   "toast": "e5a6d486-02ee-4b34-b8aa-5a94c0ba7e13",
+   "name": "Cortado",
+   "cats": [
+    "Coffee"
+   ],
+   "primary": "Coffee",
+   "section": "Coffee",
+   "price": 500,
+   "allergens": [],
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "mi109",
+   "toast": "bbff7aa6-9789-4a8d-b8e2-3f9fcfe5bf42",
+   "name": "Americano",
+   "cats": [
+    "Coffee"
+   ],
+   "primary": "Coffee",
+   "section": "Coffee",
+   "price": 500,
+   "allergens": [],
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "tst_7dd6b361",
+   "toast": "7dd6b361-8f7c-4c28-91a3-e0485223c360",
+   "name": "Espresso Tonic",
+   "cats": [
+    "Coffee"
+   ],
+   "primary": "Coffee",
+   "section": "Coffee",
+   "price": 600,
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "tst_a79eb3fe",
+   "toast": "a79eb3fe-8efc-4964-badd-c62dba769a5e",
+   "name": "Shakerato",
+   "cats": [
+    "Coffee"
+   ],
+   "primary": "Coffee",
+   "section": "Coffee",
+   "price": 600,
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "mi116",
+   "toast": "10f63a50-7b8b-4ad0-a80c-105809aa3437",
+   "name": "Cold Brew",
+   "cats": [
+    "Coffee"
+   ],
+   "primary": "Coffee",
+   "section": "Coffee",
+   "price": 600,
+   "allergens": [],
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "mi126",
+   "toast": "03b54a65-ff95-4263-b1b5-d0374c4ac973",
+   "name": "Pour Over",
+   "cats": [
+    "Coffee"
+   ],
+   "primary": "Coffee",
+   "section": "Coffee",
+   "price": 500,
+   "allergens": [],
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "tst_b7629537",
+   "toast": "b7629537-cc2e-41fa-9df5-ac0fa49bc730",
+   "name": "Earl Grey",
+   "cats": [
+    "Tea"
+   ],
+   "primary": "Tea",
+   "section": "Tea",
+   "price": 600,
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "tst_bb9b01d3",
+   "toast": "bb9b01d3-cb13-4cec-a924-e64a3e50fac6",
+   "name": "Dublin Irish Breakfast",
+   "cats": [
+    "Tea"
+   ],
+   "primary": "Tea",
+   "section": "Tea",
+   "price": 600,
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "tst_00f5ffc5",
+   "toast": "00f5ffc5-4e7b-4ccc-b7db-35621dea325d",
+   "name": "Vintage Barrel Aged Chocolate Pu-Erh",
+   "cats": [
+    "Tea"
+   ],
+   "primary": "Tea",
+   "section": "Tea",
+   "price": 800,
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "tst_69eac4d6",
+   "toast": "69eac4d6-9678-40bc-b17c-03d4f343eef9",
+   "name": "Cloud Kissed Green",
+   "cats": [
+    "Tea"
+   ],
+   "primary": "Tea",
+   "section": "Tea",
+   "price": 600,
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "tst_5c5bedf4",
+   "toast": "5c5bedf4-74db-4e73-a3b0-c96fe368d9ce",
+   "name": "Jasmine",
+   "cats": [
+    "Tea"
+   ],
+   "primary": "Tea",
+   "section": "Tea",
+   "price": 600,
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "tst_38217474",
+   "toast": "38217474-add8-4965-96af-06b82e13efbb",
+   "name": "Matcha Tea",
+   "cats": [
+    "Tea"
+   ],
+   "primary": "Tea",
+   "section": "Tea",
+   "price": 600,
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "tst_b5ae2d46",
+   "toast": "b5ae2d46-1e17-447b-9114-5d25a8ca37a2",
+   "name": "Mint",
+   "cats": [
+    "Tea"
+   ],
+   "primary": "Tea",
+   "section": "Tea",
+   "price": 600,
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "tst_346ced30",
+   "toast": "346ced30-2209-4686-8a79-b93ecb725fff",
+   "name": "Spiced Clementine",
+   "cats": [
+    "Tea"
+   ],
+   "primary": "Tea",
+   "section": "Tea",
+   "price": 600,
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "tst_77856a3b",
+   "toast": "77856a3b-8485-43f3-a937-783a449c4842",
+   "name": "Berry Meritage",
+   "cats": [
+    "Tea"
+   ],
+   "primary": "Tea",
+   "section": "Tea",
+   "price": 600,
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "tst_ebdd1d72",
+   "toast": "ebdd1d72-11a7-4fa9-b330-50483143c3bb",
+   "name": "Gingerbread Dream Rooibos",
+   "cats": [
+    "Tea"
+   ],
+   "primary": "Tea",
+   "section": "Tea",
+   "price": 600,
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "tst_1c95307f",
+   "toast": "1c95307f-6f64-4d3b-917c-93a68142eac2",
+   "name": "Japanese Sobacha",
+   "cats": [
+    "Tea"
+   ],
+   "primary": "Tea",
+   "section": "Tea",
+   "price": 600,
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "tst_4bf412b2",
+   "toast": "4bf412b2-5007-4c16-90f4-ee035ca698b7",
+   "name": "Iced Tea",
+   "cats": [
+    "Tea"
+   ],
+   "primary": "Tea",
+   "section": "Tea",
+   "price": 600,
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "tst_9ee8156c",
+   "toast": "9ee8156c-9646-427f-bca7-7f2cef226755",
+   "name": "Canadian Black Maple",
+   "cats": [
+    "Tea"
+   ],
+   "primary": "Tea",
+   "section": "Tea",
+   "price": 700,
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "tst_0561e978",
+   "toast": "0561e978-4cc5-44ab-8e10-2ad876f12f26",
+   "name": "Chamomile",
+   "cats": [
+    "Tea"
+   ],
+   "primary": "Tea",
+   "section": "Tea",
+   "price": 600,
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "mi41",
+   "toast": "6959e06f-95ab-49d5-b001-a8ac759462fb",
+   "name": "Cinnamon Bun",
+   "cats": [
+    "Cafe Bites"
+   ],
+   "primary": "Cafe Bites",
+   "section": "Cafe Bites",
+   "price": 900,
+   "allergens": [
+    "Dairy",
+    "Egg",
+    "Gluten"
+   ],
+   "station": "Cafe",
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "tst_63c5d943",
+   "toast": "63c5d943-c9ea-4706-82e5-1a8e8c91369e",
+   "name": "Tea Cake",
+   "cats": [
+    "Cafe Bites"
+   ],
+   "primary": "Cafe Bites",
+   "section": "Cafe Bites",
+   "price": 800,
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "tst_421ee48f",
+   "toast": "421ee48f-e534-44c0-a393-22c824aebe4c",
+   "name": "Financier",
+   "cats": [
+    "Cafe Bites"
+   ],
+   "primary": "Cafe Bites",
+   "section": "Cafe Bites",
+   "price": 600,
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "tst_4047b4cf",
+   "toast": "4047b4cf-ea87-4e9d-9e46-07bf12b865e1",
+   "name": "Muffin",
+   "cats": [
+    "Cafe Bites"
+   ],
+   "primary": "Cafe Bites",
+   "section": "Cafe Bites",
+   "price": 600,
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "tst_afff9a3f",
+   "toast": "afff9a3f-d5ec-40b2-b720-1a5dea0c9972",
+   "name": "Cookies",
+   "cats": [
+    "Cafe Bites"
+   ],
+   "primary": "Cafe Bites",
+   "section": "Cafe Bites",
+   "price": 600,
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "mi45",
+   "toast": "0e2bd11d-6e43-4795-9415-d92035e4540e",
+   "name": "Savory Scone",
+   "cats": [
+    "Cafe Bites"
+   ],
+   "primary": "Cafe Bites",
+   "section": "Cafe Bites",
+   "price": 700,
+   "allergens": [
+    "Dairy",
+    "Gluten"
+   ],
+   "station": "Cafe",
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "tst_06a33901",
+   "toast": "06a33901-0629-4308-b095-b214b7dc5cdc",
+   "name": "Savory Morning Bun",
+   "cats": [
+    "Cafe Bites"
+   ],
+   "primary": "Cafe Bites",
+   "section": "Cafe Bites",
+   "price": 1000,
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "tst_ff7e62d2",
+   "toast": "ff7e62d2-6cf8-448d-a2ee-b11e32bde6e9",
+   "name": "Galette",
+   "cats": [
+    "Cafe Bites"
+   ],
+   "primary": "Cafe Bites",
+   "section": "Cafe Bites",
+   "price": 800,
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "tst_411deef0",
+   "toast": "411deef0-0087-4d63-8989-ac13df37ccb9",
+   "name": "Egg Bite",
+   "cats": [
+    "Cafe Bites"
+   ],
+   "primary": "Cafe Bites",
+   "section": "Cafe Bites",
+   "price": 700,
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "tst_2343628c",
+   "toast": "2343628c-1f75-4843-8ec1-bfad0e058347",
+   "name": "Apple Fritter",
+   "cats": [
+    "Cafe Bites"
+   ],
+   "primary": "Cafe Bites",
+   "section": "Cafe Bites",
+   "price": 1200,
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "tst_85bd0297",
+   "toast": "85bd0297-5b9f-42bc-8c45-25b339b4a140",
+   "name": "Chocula Soda",
+   "cats": [
+    "Specials"
+   ],
+   "primary": "Specials",
+   "section": "Specials",
+   "price": 900,
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "mi113",
+   "toast": "7ec2fdbc-f936-4ed2-8f24-fc06f7056da6",
+   "name": "Caramel Apple Cold Brew",
+   "cats": [
+    "Specials"
+   ],
+   "primary": "Specials",
+   "section": "Specials",
+   "price": 700,
+   "allergens": [
+    "Dairy"
+   ],
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "tst_747d5622",
+   "toast": "747d5622-22b5-4ff5-8818-2efb42d33539",
+   "name": "Orange Juice",
+   "cats": [
+    "Juice"
+   ],
+   "primary": "Juice",
+   "section": "Juice",
+   "price": 0,
+   "placeholder": true,
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "tst_dfa8e43c",
+   "toast": "dfa8e43c-a35e-4b68-869f-75affb107570",
+   "name": "Apple Juice",
+   "cats": [
+    "Juice"
+   ],
+   "primary": "Juice",
+   "section": "Juice",
+   "price": 0,
+   "placeholder": true,
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "tst_fb778dab",
+   "toast": "fb778dab-eee9-4ee7-9e3c-963fe27e73bc",
+   "name": "Nettare Spritz",
+   "cats": [
+    "Specialty"
+   ],
+   "primary": "Specialty",
+   "section": "Specialty",
+   "price": 0,
+   "placeholder": true,
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "mi88",
+   "toast": "6ea36826-abf8-4f10-9e20-8de16f12e0ad",
+   "name": "Orchard Martini",
+   "cats": [
+    "Specialty"
+   ],
+   "primary": "Specialty",
+   "section": "Specialty",
+   "price": 0,
+   "placeholder": true,
+   "allergens": [],
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "mi65",
+   "toast": "64567585-88d3-4fde-8082-9630b5606e01",
+   "name": "Giardiniera Martini",
+   "cats": [
+    "Specialty"
+   ],
+   "primary": "Specialty",
+   "section": "Specialty",
+   "price": 0,
+   "placeholder": true,
+   "allergens": [
+    "Allium"
+   ],
+   "recipe": [
+    {
+     "pid": "pb228",
+     "ml": 0.92,
+     "spec": "1 dash Spicy Celery Bitters"
+    }
+   ]
+  },
+  {
+   "kind": "item",
+   "id": "tst_a90929fd",
+   "toast": "a90929fd-2caf-4f0c-986a-df3404ac823b",
+   "name": "Watermelon Punch",
+   "cats": [
+    "Specialty"
+   ],
+   "primary": "Specialty",
+   "section": "Specialty",
+   "price": 0,
+   "placeholder": true,
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "tst_363828e5",
+   "toast": "363828e5-721f-4754-892e-a9dda6e6d13e",
+   "name": "Strawberry & Fig",
+   "cats": [
+    "Specialty"
+   ],
+   "primary": "Specialty",
+   "section": "Specialty",
+   "price": 1600,
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "mi49",
+   "toast": "8a5abb94-261f-488c-b238-9e88941ef8a8",
+   "name": "Applewood & Persimmon",
+   "cats": [
+    "Specialty"
+   ],
+   "primary": "Specialty",
+   "section": "Specialty",
+   "price": 1900,
+   "allergens": [],
+   "recipe": [
+    {
+     "pid": "pb127",
+     "ml": 14.79,
+     "spec": "0.5 oz Apologue Persimmon"
+    },
+    {
+     "pid": "pb128",
+     "ml": 7.39,
+     "spec": "0.25 oz Ginger Liqueur"
+    },
+    {
+     "pid": "pb65",
+     "ml": 3.7,
+     "spec": "1 barspoon Norden Aquavit"
+    },
+    {
+     "pid": "pb229",
+     "ml": 1.84,
+     "spec": "2 dash Citrus Bitters"
+    }
+   ]
+  },
+  {
+   "kind": "item",
+   "id": "mi99",
+   "toast": "07615429-8215-4065-9f84-6d916306df7d",
+   "name": "Sleepy Sour",
+   "cats": [
+    "Specialty",
+    "Non-Alcoholic"
+   ],
+   "primary": "Specialty",
+   "section": "Specialty",
+   "price": 1400,
+   "allergens": [],
+   "recipe": [
+    {
+     "pid": "pb238",
+     "ml": 14.79,
+     "spec": "0.5 oz Aplos Ease"
+    }
+   ]
+  },
+  {
+   "kind": "item",
+   "id": "tst_1a27b567",
+   "toast": "1a27b567-5c9e-40ce-9f78-64a9ca1906ad",
+   "name": "Amaro Sour",
+   "cats": [
+    "Specialty"
+   ],
+   "primary": "Specialty",
+   "section": "Specialty",
+   "price": 0,
+   "placeholder": true,
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "mi61",
+   "toast": "6bb65edc-b9e6-47fe-9823-203405294caa",
+   "name": "Concord Grape G&T",
+   "cats": [
+    "Specialty"
+   ],
+   "primary": "Specialty",
+   "section": "Specialty",
+   "price": 1700,
+   "allergens": [],
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "tst_74eb693e",
+   "toast": "74eb693e-fa96-4222-983c-2b9fdbda6820",
+   "name": "Vodka Cran",
+   "cats": [
+    "Specialty"
+   ],
+   "primary": "Specialty",
+   "section": "Specialty",
+   "price": 0,
+   "placeholder": true,
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "tst_03bb99c8",
+   "toast": "03bb99c8-4a87-4edf-bf4c-6fe85e8471ab",
+   "name": "Quince & Mace",
+   "cats": [
+    "Specialty"
+   ],
+   "primary": "Specialty",
+   "section": "Specialty",
+   "price": 1700,
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "tst_9e8696b5",
+   "toast": "9e8696b5-601d-4216-937a-d3f0c347982e",
+   "name": "Strength Potion",
+   "cats": [
+    "Specialty"
+   ],
+   "primary": "Specialty",
+   "section": "Specialty",
+   "price": 1700,
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "mi69",
+   "toast": "511b6b6b-4622-4ed0-bd9b-fe2ba8a1cfd3",
+   "name": "Irish Coffee",
+   "cats": [
+    "Classic"
+   ],
+   "primary": "Classic",
+   "section": "Classic",
+   "price": 0,
+   "placeholder": true,
+   "allergens": [],
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "mi52",
+   "toast": "79f41a13-c261-466a-a2a0-0a47e31d1574",
+   "name": "Beer Americano",
+   "cats": [
+    "Classic"
+   ],
+   "primary": "Classic",
+   "section": "Classic",
+   "price": 0,
+   "placeholder": true,
+   "allergens": [],
+   "recipe": [
+    {
+     "pid": "pb122",
+     "ml": 14.79,
+     "spec": "0.5 oz Method Sweet Vermouth"
+    },
+    {
+     "pid": "pb120",
+     "ml": 14.79,
+     "spec": "0.5 oz Zissou Red Bitter"
+    }
+   ]
+  },
+  {
+   "kind": "item",
+   "id": "mi58",
+   "toast": "ca0e3830-a459-46c4-b078-62c210a4fef9",
+   "name": "Clover Club",
+   "cats": [
+    "Classic"
+   ],
+   "primary": "Classic",
+   "section": "Classic",
+   "price": 0,
+   "placeholder": true,
+   "allergens": [],
+   "recipe": [
+    {
+     "pid": "pb64",
+     "ml": 22.18,
+     "spec": "0.75 oz Four Peel Gin"
+    },
+    {
+     "pid": "pb70",
+     "ml": 7.39,
+     "spec": "0.25 oz Dampfwerk Cider Apple Brandy"
+    }
+   ]
+  },
+  {
+   "kind": "item",
+   "id": "mi91",
+   "toast": "5a32b0bd-1f59-4f22-9cb9-61d7907740f2",
+   "name": "Penicillin",
+   "cats": [
+    "Classic"
+   ],
+   "primary": "Classic",
+   "section": "Classic",
+   "price": 1700,
+   "allergens": [],
+   "recipe": [
+    {
+     "pid": "pb22",
+     "ml": 44.36,
+     "spec": "1.5 oz Thornton Signature Single Malt"
+    }
+   ]
+  },
+  {
+   "kind": "item",
+   "id": "mi73",
+   "toast": "441d8505-d1c4-44f7-9db5-37fd3f7c066d",
+   "name": "Kyr Royale",
+   "cats": [
+    "Classic",
+    "Brunch"
+   ],
+   "primary": "Classic",
+   "section": "Classic",
+   "price": 0,
+   "placeholder": true,
+   "allergens": [],
+   "recipe": [
+    {
+     "pid": "pb151",
+     "ml": 22.18,
+     "spec": "0.75 oz Norden Raspberry"
+    },
+    {
+     "pid": "pb195",
+     "ml": 96.11,
+     "spec": "3.25 oz Mawby (to fill the glass)"
+    }
+   ]
+  },
+  {
+   "kind": "item",
+   "id": "mi51",
+   "toast": "6da1fca3-a3df-4f6c-9705-01dabba4f0cc",
+   "name": "Bee Sting",
+   "cats": [
+    "Classic"
+   ],
+   "primary": "Classic",
+   "section": "Classic",
+   "price": 0,
+   "placeholder": true,
+   "allergens": [],
+   "recipe": [
+    {
+     "pid": "pb58",
+     "ml": 44.36,
+     "spec": "1.5 oz Letherbee Gin"
+    }
+   ]
+  },
+  {
+   "kind": "item",
+   "id": "mi87",
+   "toast": "e92d9d43-37da-4482-9b70-9d327309285c",
+   "name": "Old Fashioned",
+   "cats": [
+    "Classic"
+   ],
+   "primary": "Classic",
+   "section": "Classic",
+   "price": 1900,
+   "allergens": [],
+   "recipe": [
+    {
+     "pid": "pb13",
+     "ml": 44.36,
+     "spec": "1.5 oz Judson & Moore Red Corn Bourbon"
+    },
+    {
+     "pid": "pb227",
+     "ml": 2.76,
+     "spec": "3 dash All Day Aromatic"
+    }
+   ]
+  },
+  {
+   "kind": "item",
+   "id": "tst_88f3927b",
+   "toast": "88f3927b-ef27-4736-9a57-8d0d4022dda2",
+   "name": "Pumpkin Buttered Rum",
+   "cats": [
+    "Classic"
+   ],
+   "primary": "Classic",
+   "section": "Classic",
+   "price": 1600,
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "mi81",
+   "toast": "f2ad97ff-973e-4e91-a7cb-03c2dd7c5b77",
+   "name": "Mini Giardiniera Martini",
+   "cats": [
+    "Small Sips"
+   ],
+   "primary": "Small Sips",
+   "section": "Small Sips",
+   "price": 0,
+   "placeholder": true,
+   "allergens": [],
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "tst_142a5b53",
+   "toast": "142a5b53-f8bc-4f12-9aec-d7b58b23783e",
+   "name": "Mini Orchard Martini",
+   "cats": [
+    "Small Sips"
+   ],
+   "primary": "Small Sips",
+   "section": "Small Sips",
+   "price": 0,
+   "placeholder": true,
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "mi82",
+   "toast": "14eb998c-8584-4621-babe-81111ae4f8d9",
+   "name": "Mini White Negroni",
+   "cats": [
+    "Small Sips"
+   ],
+   "primary": "Small Sips",
+   "section": "Small Sips",
+   "price": 0,
+   "placeholder": true,
+   "allergens": [],
+   "recipe": [
+    {
+     "pid": "pb63",
+     "ml": 22.18,
+     "spec": "0.75 oz Oppidan Old Tom"
+    },
+    {
+     "pid": "pb121",
+     "ml": 14.79,
+     "spec": "0.5 oz Dry Vermouth"
+    },
+    {
+     "pid": "pb110",
+     "ml": 7.39,
+     "spec": "0.25 oz Malort"
+    },
+    {
+     "pid": "pb235",
+     "ml": 0.92,
+     "spec": "1 dash Grapefruit Bitter"
+    }
+   ]
+  },
+  {
+   "kind": "item",
+   "id": "mi75",
+   "toast": "75670004-a5ec-4ba9-b92a-ddda95e001a8",
+   "name": "Malort Mule",
+   "cats": [
+    "Small Sips"
+   ],
+   "primary": "Small Sips",
+   "section": "Small Sips",
+   "price": 0,
+   "placeholder": true,
+   "allergens": [],
+   "recipe": [
+    {
+     "pid": "pb110",
+     "ml": 14.79,
+     "spec": "0.5 oz Malort"
+    },
+    {
+     "pid": "pb128",
+     "ml": 14.79,
+     "spec": "0.5 oz Ginger Liqueur"
+    }
+   ]
+  },
+  {
+   "kind": "item",
+   "id": "tst_60172d81",
+   "toast": "60172d81-941f-4c91-8983-7bfe2ef9fb4e",
+   "name": "Alps",
+   "cats": [
+    "Small Sips"
+   ],
+   "primary": "Small Sips",
+   "section": "Small Sips",
+   "price": 0,
+   "placeholder": true,
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "mi68",
+   "toast": "0f6f8674-f0be-4715-98d0-01f2e49aa567",
+   "name": "Half Irish",
+   "cats": [
+    "Small Sips"
+   ],
+   "primary": "Small Sips",
+   "section": "Small Sips",
+   "price": 800,
+   "allergens": [],
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "mi96",
+   "toast": "48d49770-87c6-47ec-aa95-9d15c77f5b75",
+   "name": "Rhubarb & Apple",
+   "cats": [
+    "Small Sips"
+   ],
+   "primary": "Small Sips",
+   "section": "Small Sips",
+   "price": 800,
+   "allergens": [],
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "tst_ab96847e",
+   "toast": "ab96847e-ba27-4ecd-b980-75354eab1dbc",
+   "name": "Just A Simmer",
+   "cats": [
+    "Small Sips"
+   ],
+   "primary": "Small Sips",
+   "section": "Small Sips",
+   "price": 900,
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "tst_bfda5352",
+   "toast": "bfda5352-0816-4fc5-b732-1e395c576bc4",
+   "name": "Rumple-Stiltskin",
+   "cats": [
+    "Small Sips"
+   ],
+   "primary": "Small Sips",
+   "section": "Small Sips",
+   "price": 800,
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "tst_429ee18f",
+   "toast": "429ee18f-9302-4b2f-845a-0ad95635f45a",
+   "name": "Apple & Rye",
+   "cats": [
+    "Small Sips"
+   ],
+   "primary": "Small Sips",
+   "section": "Small Sips",
+   "price": 0,
+   "placeholder": true,
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "mi71",
+   "toast": "5cb21d5b-6d0d-4840-9c21-d1e5de45fa7b",
+   "name": "Jasmine & Pepper",
+   "cats": [
+    "Non-Alcoholic"
+   ],
+   "primary": "Non-Alcoholic",
+   "section": "Non-Alcoholic",
+   "price": 0,
+   "placeholder": true,
+   "allergens": [],
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "tst_21043499",
+   "toast": "21043499-da6b-4a34-8aaf-21d7591912db",
+   "name": "Raspberry Spritzer",
+   "cats": [
+    "Non-Alcoholic"
+   ],
+   "primary": "Non-Alcoholic",
+   "section": "Non-Alcoholic",
+   "price": 0,
+   "placeholder": true,
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "mi54",
+   "toast": "9e5ac81d-c36b-4228-b699-0dad112bf0e5",
+   "name": "Bloody Mary",
+   "cats": [
+    "Brunch"
+   ],
+   "primary": "Brunch",
+   "section": "Brunch",
+   "price": 1500,
+   "allergens": [
+    "Fish",
+    "Spicy / Heat",
+    "Allium"
+   ],
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "mi79",
+   "toast": "9dda3256-db92-47e3-9655-34f40aa2a921",
+   "name": "Michelada",
+   "cats": [
+    "Brunch"
+   ],
+   "primary": "Brunch",
+   "section": "Brunch",
+   "price": 1500,
+   "allergens": [],
+   "recipe": [
+    {
+     "pid": "pb215",
+     "ml": 88.72,
+     "spec": "3 oz Pickle Beer"
+    },
+    {
+     "pid": "pb142",
+     "ml": 14.79,
+     "spec": "0.5 oz Misguided Spicy Triple Sec"
+    }
+   ]
+  },
+  {
+   "kind": "item",
+   "id": "mi63",
+   "toast": "9fd152b4-074c-48e6-9c13-a235b3236241",
+   "name": "Espresso Martini",
+   "cats": [
+    "Brunch"
+   ],
+   "primary": "Brunch",
+   "section": "Brunch",
+   "price": 1700,
+   "allergens": [],
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "mi90",
+   "toast": "ceefc647-42d5-4010-a706-72e45707e2c5",
+   "name": "Pancakes",
+   "cats": [
+    "Brunch"
+   ],
+   "primary": "Brunch",
+   "section": "Brunch",
+   "price": 1700,
+   "allergens": [],
+   "recipe": [
+    {
+     "pid": "pb227",
+     "ml": 1.84,
+     "spec": "2 dash Aromatic"
+    }
+   ]
+  },
+  {
+   "kind": "item",
+   "id": "tst_38a0ddcd",
+   "toast": "38a0ddcd-59d6-45c3-a36a-24e442164ea8",
+   "name": "Clarified Peach Bellini",
+   "cats": [
+    "Brunch"
+   ],
+   "primary": "Brunch",
+   "section": "Brunch",
+   "price": 1500,
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "tst_9176038c",
+   "toast": "9176038c-0d89-47d5-8b38-a8279b5e3887",
+   "name": "Cafe Julep",
+   "cats": [
+    "Brunch"
+   ],
+   "primary": "Brunch",
+   "section": "Brunch",
+   "price": 1500,
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "tst_b3cc58e0",
+   "toast": "b3cc58e0-d491-4eef-9b88-e4e360f845a7",
+   "name": "Mimosa",
+   "cats": [
+    "Brunch"
+   ],
+   "primary": "Brunch",
+   "section": "Brunch",
+   "price": 1500,
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "tst_57351374",
+   "toast": "57351374-5013-4a77-86dc-f23bc9497da8",
+   "name": "HH Sando",
+   "cats": [
+    "Brunch"
+   ],
+   "primary": "Brunch",
+   "section": "Brunch",
+   "price": 0,
+   "placeholder": true,
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "mi26",
+   "toast": "4d19538e-a381-46fe-962c-a0aebf0f3cb6",
+   "name": "French Toast",
+   "cats": [
+    "Brunch"
+   ],
+   "primary": "Brunch",
+   "section": "Brunch",
+   "price": 1800,
+   "allergens": [
+    "Gluten",
+    "Dairy",
+    "Mushroom"
+   ],
+   "station": "Grill/Garmo",
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "tst_d594fcf5",
+   "toast": "d594fcf5-4643-499d-b071-134bdf50d423",
+   "name": "Steak & Eggs",
+   "cats": [
+    "Brunch"
+   ],
+   "primary": "Brunch",
+   "section": "Brunch",
+   "price": 4900,
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "tst_b1fdad58",
+   "toast": "b1fdad58-4104-4cec-90db-dbe337f71730",
+   "name": "Classic Benny",
+   "cats": [
+    "Bennys"
+   ],
+   "primary": "Bennys",
+   "section": "Bennys",
+   "price": 1800,
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "tst_f45e4297",
+   "toast": "f45e4297-51fc-4947-9d52-8dc796a331d0",
+   "name": "Crispy Chicken Benny",
+   "cats": [
+    "Bennys"
+   ],
+   "primary": "Bennys",
+   "section": "Bennys",
+   "price": 2200,
+   "recipe": []
+  },
+  {
+   "kind": "item",
+   "id": "tst_1b543b7e",
+   "toast": "1b543b7e-5207-43e8-8b80-ad705fa0fe9b",
+   "name": "Smoked Trout Benny",
+   "cats": [
+    "Bennys"
+   ],
+   "primary": "Bennys",
+   "section": "Bennys",
+   "price": 2200,
+   "recipe": []
+  }
+ ],
+ "groups": [
+  {
+   "id": "tg_7df201ad",
+   "toast": "7df201ad-d0c9-4c75-98bf-f6117a04c624",
+   "name": "Monday Tuesday Breakfast Sandwich Mods",
+   "multi": false,
+   "items": [
+    {
+     "id": "tg_7df201ad-0",
+     "name": "No Jalapeno Jam",
+     "price": 0,
+     "link": null
+    },
+    {
+     "id": "tg_7df201ad-1",
+     "name": "No Cheese",
+     "price": 0,
+     "link": null
+    },
+    {
+     "id": "tg_7df201ad-2",
+     "name": "No Bacon",
+     "price": 0,
+     "link": null
+    },
+    {
+     "id": "tg_7df201ad-3",
+     "name": "No Egg",
+     "price": 0,
+     "link": null
+    },
+    {
+     "id": "tg_7df201ad-4",
+     "name": "Jam On Side",
+     "price": 0,
+     "link": null
+    },
+    {
+     "id": "tg_7df201ad-5",
+     "name": "Extra bacon",
+     "price": 200,
+     "link": null
+    },
+    {
+     "id": "tg_7df201ad-6",
+     "name": "Extra Cheese",
+     "price": 100,
+     "link": null
+    }
+   ]
+  },
+  {
+   "id": "tg_8d52bc35",
+   "toast": "8d52bc35-5162-486e-825c-04da0a9eef0a",
+   "name": "Mods Universal",
+   "multi": true,
+   "items": [
+    {
+     "id": "tg_8d52bc35-0",
+     "name": "No Make",
+     "price": 0,
+     "link": null
+    },
+    {
+     "id": "tg_8d52bc35-1",
+     "name": "To Go",
+     "price": 0,
+     "link": null
+    },
+    {
+     "id": "tg_8d52bc35-2",
+     "name": "Same Plate",
+     "price": 0,
+     "link": null
+    },
+    {
+     "id": "tg_8d52bc35-3",
+     "name": "Split",
+     "price": 0,
+     "link": null
+    },
+    {
+     "id": "tg_8d52bc35-4",
+     "name": "Honeymoon",
+     "price": 0,
+     "link": null
+    },
+    {
+     "id": "tg_8d52bc35-5",
+     "name": "Warm Up",
+     "price": 0,
+     "link": null
+    }
+   ]
+  },
+  {
+   "id": "tg_136b6f1e",
+   "toast": "136b6f1e-4e95-4fd2-8933-8c54dadae2c9",
+   "name": "Allergens",
+   "multi": true,
+   "items": [
+    {
+     "id": "tg_136b6f1e-0",
+     "name": "ALLIUM ALLERGY",
+     "price": 0,
+     "link": null
+    },
+    {
+     "id": "tg_136b6f1e-1",
+     "name": "DAIRY ALLERGY",
+     "price": 0,
+     "link": null
+    },
+    {
+     "id": "tg_136b6f1e-2",
+     "name": "EGG ALLERGY",
+     "price": 0,
+     "link": null
+    },
+    {
+     "id": "tg_136b6f1e-3",
+     "name": "FIN FISH ALLERGY",
+     "price": 0,
+     "link": null
+    },
+    {
+     "id": "tg_136b6f1e-4",
+     "name": "FISH ALLERGY",
+     "price": 0,
+     "link": null
+    },
+    {
+     "id": "tg_136b6f1e-5",
+     "name": "GLUTEN",
+     "price": 0,
+     "link": null
+    },
+    {
+     "id": "tg_136b6f1e-6",
+     "name": "NUT ALLERGY",
+     "price": 0,
+     "link": null
+    },
+    {
+     "id": "tg_136b6f1e-7",
+     "name": "PEANUT ALLERGY",
+     "price": 0,
+     "link": null
+    },
+    {
+     "id": "tg_136b6f1e-8",
+     "name": "SEASAME ALLERGY",
+     "price": 0,
+     "link": null
+    },
+    {
+     "id": "tg_136b6f1e-9",
+     "name": "SHELLFISH ALLERGY",
+     "price": 0,
+     "link": null
+    },
+    {
+     "id": "tg_136b6f1e-10",
+     "name": "SOY ALLERGY",
+     "price": 0,
+     "link": null
+    },
+    {
+     "id": "tg_136b6f1e-11",
+     "name": "VEGAN",
+     "price": 0,
+     "link": null
+    },
+    {
+     "id": "tg_136b6f1e-12",
+     "name": "VEGETARIAN",
+     "price": 0,
+     "link": null
+    }
+   ]
+  },
+  {
+   "id": "tg_3a632085",
+   "toast": "3a632085-fb33-4eed-af21-a219d94d4053",
+   "name": "Breakfast Sando Mods",
+   "multi": false,
+   "items": [
+    {
+     "id": "tg_3a632085-0",
+     "name": "No Bacon (Vegetarian)",
+     "price": -200,
+     "link": null
+    },
+    {
+     "id": "tg_3a632085-1",
+     "name": "Sub Confit Mushroom (Vegetarian)",
+     "price": 0,
+     "link": null
+    },
+    {
+     "id": "tg_3a632085-2",
+     "name": "Sub Breakfast Sausage",
+     "price": 200,
+     "link": null
+    },
+    {
+     "id": "tg_3a632085-3",
+     "name": "No Cheese",
+     "price": 0,
+     "link": null
+    },
+    {
+     "id": "tg_3a632085-4",
+     "name": "No Aioli",
+     "price": 0,
+     "link": null
+    },
+    {
+     "id": "tg_3a632085-5",
+     "name": "No Jalapeno Jam",
+     "price": 0,
+     "link": null
+    },
+    {
+     "id": "tg_3a632085-6",
+     "name": "Aioli On Side",
+     "price": 0,
+     "link": null
+    },
+    {
+     "id": "tg_3a632085-7",
+     "name": "Jalapano Jam on Side",
+     "price": 0,
+     "link": null
+    }
+   ]
+  },
+  {
+   "id": "tg_c4c7bed7",
+   "toast": "c4c7bed7-5604-4208-a0bb-6ee1a4e4dacc",
+   "name": "Sunday Supper",
+   "multi": false,
+   "items": [
+    {
+     "id": "tg_c4c7bed7-0",
+     "name": "TM Pate",
+     "price": -1400,
+     "link": null
+    },
+    {
+     "id": "tg_c4c7bed7-1",
+     "name": "TM Salad",
+     "price": -1800,
+     "link": null
+    },
+    {
+     "id": "tg_c4c7bed7-2",
+     "name": "TM Pasta",
+     "price": -2700,
+     "link": null
+    },
+    {
+     "id": "tg_c4c7bed7-3",
+     "name": "TM Trout",
+     "price": -3800,
+     "link": null
+    },
+    {
+     "id": "tg_c4c7bed7-4",
+     "name": "TM Pork",
+     "price": -4200,
+     "link": null
+    },
+    {
+     "id": "tg_c4c7bed7-5",
+     "name": "TM Steak",
+     "price": -6000,
+     "link": null
+    }
+   ]
+  },
+  {
+   "id": "tg_6e8ee1b8",
+   "toast": "6e8ee1b8-6334-4a13-bc02-2d67d9434f4d",
+   "name": "Add",
+   "multi": false,
+   "items": [
+    {
+     "id": "tg_6e8ee1b8-0",
+     "name": "Add Crudité",
+     "price": 300,
+     "link": null
+    }
+   ]
+  },
+  {
+   "id": "tg_aa6d5011",
+   "toast": "aa6d5011-714a-49b4-a54c-7ed9cc7eb8c3",
+   "name": "Sub",
+   "multi": false,
+   "items": [
+    {
+     "id": "tg_aa6d5011-0",
+     "name": "Sub Crudité",
+     "price": 500,
+     "link": null
+    }
+   ]
+  },
+  {
+   "id": "tg_73861c39",
+   "toast": "73861c39-ccc5-4153-b216-015f968ac335",
+   "name": "Beef Shank",
+   "multi": false,
+   "items": [
+    {
+     "id": "tg_73861c39-0",
+     "name": "Braised Beef",
+     "price": 900,
+     "link": null
+    }
+   ]
+  },
+  {
+   "id": "tg_3e9708ee",
+   "toast": "3e9708ee-91c7-4772-aed8-039687b6044f",
+   "name": "Temperature",
+   "multi": false,
+   "items": [
+    {
+     "id": "tg_3e9708ee-0",
+     "name": "Rare",
+     "price": 0,
+     "link": null
+    },
+    {
+     "id": "tg_3e9708ee-1",
+     "name": "Med Rare",
+     "price": 0,
+     "link": null
+    },
+    {
+     "id": "tg_3e9708ee-2",
+     "name": "Medium",
+     "price": 0,
+     "link": null
+    },
+    {
+     "id": "tg_3e9708ee-3",
+     "name": "Med Well",
+     "price": 0,
+     "link": null
+    },
+    {
+     "id": "tg_3e9708ee-4",
+     "name": "Well Done",
+     "price": 0,
+     "link": null
+    }
+   ]
+  },
+  {
+   "id": "tg_69c4ad55",
+   "toast": "69c4ad55-a572-4554-81fc-ae64763fd762",
+   "name": "Sides",
+   "multi": false,
+   "items": [
+    {
+     "id": "tg_69c4ad55-0",
+     "name": "Fries",
+     "price": 1100,
+     "link": null
+    }
+   ]
+  },
+  {
+   "id": "tg_aa94e4cb",
+   "toast": "aa94e4cb-fb78-49f6-bbb8-16f4210cfde5",
+   "name": "Flavors",
+   "multi": false,
+   "items": [
+    {
+     "id": "tg_aa94e4cb-0",
+     "name": "Vanilla",
+     "price": 0,
+     "link": null
+    },
+    {
+     "id": "tg_aa94e4cb-1",
+     "name": "Chocolate",
+     "price": 0,
+     "link": null
+    },
+    {
+     "id": "tg_aa94e4cb-2",
+     "name": "Huckleberry Sorbet",
+     "price": 0,
+     "link": null
+    },
+    {
+     "id": "tg_aa94e4cb-3",
+     "name": "Chef's Choice",
+     "price": 0,
+     "link": null
+    }
+   ]
+  },
+  {
+   "id": "tg_025493b9",
+   "toast": "025493b9-2a4c-4201-a325-2026762168c3",
+   "name": "Roasts",
+   "multi": false,
+   "items": [
+    {
+     "id": "tg_025493b9-0",
+     "name": "Anticonquista",
+     "price": 0,
+     "link": null
+    },
+    {
+     "id": "tg_025493b9-1",
+     "name": "Ninga Hills",
+     "price": 100,
+     "link": null
+    },
+    {
+     "id": "tg_025493b9-2",
+     "name": "Edison Argote",
+     "price": 200,
+     "link": null
+    },
+    {
+     "id": "tg_025493b9-3",
+     "name": "Sebastian Ramirez",
+     "price": 200,
+     "link": null
+    },
+    {
+     "id": "tg_025493b9-4",
+     "name": "Decaf",
+     "price": 100,
+     "link": null
+    },
+    {
+     "id": "tg_025493b9-5",
+     "name": "Worka Chelsebe",
+     "price": 200,
+     "link": null
+    }
+   ]
+  },
+  {
+   "id": "tg_ab589ce3",
+   "toast": "ab589ce3-99c6-4cfd-a059-9dcdbcbed935",
+   "name": "Modifiers",
+   "multi": true,
+   "items": [
+    {
+     "id": "tg_ab589ce3-0",
+     "name": "Egg Loaf",
+     "price": 200,
+     "link": null
+    },
+    {
+     "id": "tg_ab589ce3-1",
+     "name": "Fried Egg",
+     "price": 200,
+     "link": null
+    },
+    {
+     "id": "tg_ab589ce3-2",
+     "name": "Steak",
+     "price": 800,
+     "link": null
+    },
+    {
+     "id": "tg_ab589ce3-3",
+     "name": "Over Easy Egg",
+     "price": 300,
+     "link": null
+    },
+    {
+     "id": "tg_ab589ce3-4",
+     "name": "Over Medium Egg",
+     "price": 300,
+     "link": null
+    },
+    {
+     "id": "tg_ab589ce3-5",
+     "name": "Over Hard Egg",
+     "price": 300,
+     "link": null
+    },
+    {
+     "id": "tg_ab589ce3-6",
+     "name": "Scrambled Egg",
+     "price": 300,
+     "link": null
+    },
+    {
+     "id": "tg_ab589ce3-7",
+     "name": "Hard Scrambled Egg",
+     "price": 300,
+     "link": null
+    },
+    {
+     "id": "tg_ab589ce3-8",
+     "name": "Bacon",
+     "price": 300,
+     "link": null
+    },
+    {
+     "id": "tg_ab589ce3-9",
+     "name": "No Bacon",
+     "price": 0,
+     "link": null
+    },
+    {
+     "id": "tg_ab589ce3-10",
+     "name": "No Mostarda",
+     "price": 0,
+     "link": null
+    },
+    {
+     "id": "tg_ab589ce3-11",
+     "name": "No Cheese",
+     "price": 0,
+     "link": null
+    },
+    {
+     "id": "tg_ab589ce3-12",
+     "name": "Add mortadella",
+     "price": 200,
+     "link": null
+    }
+   ]
+  },
+  {
+   "id": "tg_d3bf843d",
+   "toast": "d3bf843d-f456-4fe0-b28f-195f820718f3",
+   "name": "Egg Mods",
+   "multi": false,
+   "items": [
+    {
+     "id": "tg_d3bf843d-0",
+     "name": "Scrambled",
+     "price": 200,
+     "link": null
+    },
+    {
+     "id": "tg_d3bf843d-1",
+     "name": "Hard Scramble",
+     "price": 200,
+     "link": null
+    },
+    {
+     "id": "tg_d3bf843d-2",
+     "name": "Sunny Side",
+     "price": 200,
+     "link": null
+    },
+    {
+     "id": "tg_d3bf843d-3",
+     "name": "Over Easy",
+     "price": 200,
+     "link": null
+    },
+    {
+     "id": "tg_d3bf843d-4",
+     "name": "Over Medium",
+     "price": 200,
+     "link": null
+    },
+    {
+     "id": "tg_d3bf843d-5",
+     "name": "Over Hard",
+     "price": 200,
+     "link": null
+    },
+    {
+     "id": "tg_d3bf843d-6",
+     "name": "Poached",
+     "price": 200,
+     "link": null
+    },
+    {
+     "id": "tg_d3bf843d-7",
+     "name": "Egg Loaf",
+     "price": 200,
+     "link": null
+    }
+   ]
+  },
+  {
+   "id": "tg_a91455be",
+   "toast": "a91455be-93f8-4a46-bf12-7fd909742613",
+   "name": "NO",
+   "multi": false,
+   "items": [
+    {
+     "id": "tg_a91455be-0",
+     "name": "Creme Fraiche",
+     "price": 0,
+     "link": null
+    },
+    {
+     "id": "tg_a91455be-1",
+     "name": "Bacon",
+     "price": 0,
+     "link": null
+    },
+    {
+     "id": "tg_a91455be-2",
+     "name": "Aoli",
+     "price": 0,
+     "link": null
+    },
+    {
+     "id": "tg_a91455be-3",
+     "name": "Cheese",
+     "price": 0,
+     "link": null
+    },
+    {
+     "id": "tg_a91455be-4",
+     "name": "Jam",
+     "price": 0,
+     "link": null
+    }
+   ]
+  },
+  {
+   "id": "tg_2074dbb5",
+   "toast": "2074dbb5-0edc-4417-8f76-595455f5bf06",
+   "name": "Chicken Wrap Mods",
+   "multi": true,
+   "items": [
+    {
+     "id": "tg_2074dbb5-0",
+     "name": "No Chicken",
+     "price": 0,
+     "link": null
+    },
+    {
+     "id": "tg_2074dbb5-1",
+     "name": "Add Bacon",
+     "price": 300,
+     "link": null
+    },
+    {
+     "id": "tg_2074dbb5-2",
+     "name": "Sub Trout",
+     "price": 0,
+     "link": null
+    }
+   ]
+  },
+  {
+   "id": "tg_36da8c44",
+   "toast": "36da8c44-5b12-49cb-85a5-350dacf4d5cc",
+   "name": "Add Egg",
+   "multi": true,
+   "items": [
+    {
+     "id": "tg_36da8c44-0",
+     "name": "Over Easy",
+     "price": 200,
+     "link": null
+    },
+    {
+     "id": "tg_36da8c44-1",
+     "name": "Over Medium",
+     "price": 200,
+     "link": null
+    },
+    {
+     "id": "tg_36da8c44-2",
+     "name": "Over Hard",
+     "price": 200,
+     "link": null
+    },
+    {
+     "id": "tg_36da8c44-3",
+     "name": "Scrambled",
+     "price": 200,
+     "link": null
+    },
+    {
+     "id": "tg_36da8c44-4",
+     "name": "Sunny",
+     "price": 200,
+     "link": null
+    },
+    {
+     "id": "tg_36da8c44-5",
+     "name": "Hard Scramble",
+     "price": 200,
+     "link": null
+    }
+   ]
+  },
+  {
+   "id": "tg_4567b435",
+   "toast": "4567b435-045f-46b3-bb2e-d1a7a65435b4",
+   "name": "Sauce",
+   "multi": false,
+   "items": [
+    {
+     "id": "tg_4567b435-0",
+     "name": "Sub Curry",
+     "price": 0,
+     "link": null
+    },
+    {
+     "id": "tg_4567b435-1",
+     "name": "Add Curry",
+     "price": 100,
+     "link": null
+    }
+   ]
+  },
+  {
+   "id": "tg_9c953414",
+   "toast": "9c953414-349b-4032-b983-5ecbcf2f6a23",
+   "name": "Side Egg Style",
+   "multi": false,
+   "items": [
+    {
+     "id": "tg_9c953414-0",
+     "name": "Over Easy",
+     "price": 0,
+     "link": null
+    },
+    {
+     "id": "tg_9c953414-1",
+     "name": "Over Medium",
+     "price": 0,
+     "link": null
+    },
+    {
+     "id": "tg_9c953414-2",
+     "name": "Over Hard",
+     "price": 0,
+     "link": null
+    },
+    {
+     "id": "tg_9c953414-3",
+     "name": "Sunny Side",
+     "price": 0,
+     "link": null
+    },
+    {
+     "id": "tg_9c953414-4",
+     "name": "Scrambled",
+     "price": 0,
+     "link": null
+    },
+    {
+     "id": "tg_9c953414-5",
+     "name": "Poached",
+     "price": 0,
+     "link": null
+    }
+   ]
+  },
+  {
+   "id": "tg_d01fe462",
+   "toast": "d01fe462-e351-42b3-b292-ebf229e62be8",
+   "name": "Milks",
+   "multi": false,
+   "items": [
+    {
+     "id": "tg_d01fe462-0",
+     "name": "Oat",
+     "price": 0,
+     "link": null
+    },
+    {
+     "id": "tg_d01fe462-1",
+     "name": "Whole",
+     "price": 0,
+     "link": null
+    }
+   ]
+  },
+  {
+   "id": "tg_60a10109",
+   "toast": "60a10109-8239-4bc2-822c-0613b5e458a7",
+   "name": "Cafe Mods",
+   "multi": true,
+   "items": [
+    {
+     "id": "tg_60a10109-0",
+     "name": "Iced",
+     "price": 0,
+     "link": null
+    },
+    {
+     "id": "tg_60a10109-1",
+     "name": "Extra Hot",
+     "price": 0,
+     "link": null
+    },
+    {
+     "id": "tg_60a10109-2",
+     "name": "Less Sweet",
+     "price": 0,
+     "link": null
+    },
+    {
+     "id": "tg_60a10109-3",
+     "name": "Extra Sweet",
+     "price": 0,
+     "link": null
+    },
+    {
+     "id": "tg_60a10109-4",
+     "name": "Light Ice",
+     "price": 0,
+     "link": null
+    },
+    {
+     "id": "tg_60a10109-5",
+     "name": "Add Shot of Espresso",
+     "price": 200,
+     "link": null
+    },
+    {
+     "id": "tg_60a10109-6",
+     "name": "No Ice",
+     "price": 0,
+     "link": null
+    },
+    {
+     "id": "tg_60a10109-7",
+     "name": "Low Temp",
+     "price": 0,
+     "link": null
+    },
+    {
+     "id": "tg_60a10109-8",
+     "name": "Add Cream",
+     "price": 0,
+     "link": null
+    },
+    {
+     "id": "tg_60a10109-9",
+     "name": "Add Oat",
+     "price": 0,
+     "link": null
+    },
+    {
+     "id": "tg_60a10109-10",
+     "name": "Add Sweetner",
+     "price": 0,
+     "link": null
+    },
+    {
+     "id": "tg_60a10109-11",
+     "name": "Add Seasonal foam",
+     "price": 100,
+     "link": null
+    }
+   ]
+  },
+  {
+   "id": "tg_3478dcbd",
+   "toast": "3478dcbd-69f2-4517-b78a-732c8f5a7cfb",
+   "name": "Online Ordering Cafe Mods",
+   "multi": true,
+   "items": [
+    {
+     "id": "tg_3478dcbd-0",
+     "name": "Raw Sugar Packets",
+     "price": 0,
+     "link": null
+    },
+    {
+     "id": "tg_3478dcbd-1",
+     "name": "Zero Calorie Sweetener Packets",
+     "price": 0,
+     "link": null
+    },
+    {
+     "id": "tg_3478dcbd-2",
+     "name": "Add Whole Milk",
+     "price": 100,
+     "link": null
+    },
+    {
+     "id": "tg_3478dcbd-3",
+     "name": "Add Oat Milk",
+     "price": 100,
+     "link": null
+    },
+    {
+     "id": "tg_3478dcbd-4",
+     "name": "Extra Shot",
+     "price": 300,
+     "link": null
+    },
+    {
+     "id": "tg_3478dcbd-5",
+     "name": "Extra Shot Decaf",
+     "price": 300,
+     "link": null
+    }
+   ]
+  },
+  {
+   "id": "tg_f176866d",
+   "toast": "f176866d-0d55-417e-8979-7e36693508e4",
+   "name": "Cafe Flavors",
+   "multi": true,
+   "items": [
+    {
+     "id": "tg_f176866d-0",
+     "name": "Honey",
+     "price": 100,
+     "link": null
+    },
+    {
+     "id": "tg_f176866d-1",
+     "name": "Simple",
+     "price": 100,
+     "link": null
+    },
+    {
+     "id": "tg_f176866d-2",
+     "name": "Vanilla Maple",
+     "price": 100,
+     "link": null
+    },
+    {
+     "id": "tg_f176866d-3",
+     "name": "Chocolate",
+     "price": 100,
+     "link": null
+    },
+    {
+     "id": "tg_f176866d-4",
+     "name": "BWH",
+     "price": 100,
+     "link": null
+    },
+    {
+     "id": "tg_f176866d-5",
+     "name": "Vanilla",
+     "price": 0,
+     "link": null
+    }
+   ]
+  },
+  {
+   "id": "tg_c6015741",
+   "toast": "c6015741-b1d3-4f91-8aa1-9edf15e252f3",
+   "name": "Cafe Flavors",
+   "multi": false,
+   "items": [
+    {
+     "id": "tg_c6015741-0",
+     "name": "Honey",
+     "price": 0,
+     "link": null
+    },
+    {
+     "id": "tg_c6015741-1",
+     "name": "Simple",
+     "price": 0,
+     "link": null
+    },
+    {
+     "id": "tg_c6015741-2",
+     "name": "Vanilla Maple",
+     "price": 0,
+     "link": null
+    },
+    {
+     "id": "tg_c6015741-3",
+     "name": "Walnut",
+     "price": 0,
+     "link": null
+    },
+    {
+     "id": "tg_c6015741-4",
+     "name": "Pumpkin",
+     "price": 0,
+     "link": null
+    },
+    {
+     "id": "tg_c6015741-5",
+     "name": "Carrot",
+     "price": 0,
+     "link": null
+    },
+    {
+     "id": "tg_c6015741-6",
+     "name": "Ginger",
+     "price": 0,
+     "link": null
+    },
+    {
+     "id": "tg_c6015741-7",
+     "name": "Chocolate",
+     "price": 0,
+     "link": null
+    }
+   ]
+  },
+  {
+   "id": "tg_0a41d960",
+   "toast": "0a41d960-ca15-4b7d-a521-aab8b0c3ccf0",
+   "name": "Add Spirit",
+   "multi": false,
+   "items": [
+    {
+     "id": "tg_0a41d960-0",
+     "name": "Bourbon",
+     "price": 800,
+     "link": null
+    },
+    {
+     "id": "tg_0a41d960-1",
+     "name": "Rum",
+     "price": 800,
+     "link": null
+    },
+    {
+     "id": "tg_0a41d960-2",
+     "name": "Vodka",
+     "price": 800,
+     "link": null
+    },
+    {
+     "id": "tg_0a41d960-3",
+     "name": "Gin",
+     "price": 800,
+     "link": null
+    },
+    {
+     "id": "tg_0a41d960-4",
+     "name": "Tequila",
+     "price": 800,
+     "link": null
+    },
+    {
+     "id": "tg_0a41d960-5",
+     "name": "Liqueur",
+     "price": 800,
+     "link": null
+    }
+   ]
+  },
+  {
+   "id": "tg_92253c38",
+   "toast": "92253c38-4a15-463b-b95f-3c9251cf0c5b",
+   "name": "On Side",
+   "multi": true,
+   "items": [
+    {
+     "id": "tg_92253c38-0",
+     "name": "Cream",
+     "price": 0,
+     "link": null
+    },
+    {
+     "id": "tg_92253c38-1",
+     "name": "Oat",
+     "price": 0,
+     "link": null
+    },
+    {
+     "id": "tg_92253c38-2",
+     "name": "Whole",
+     "price": 0,
+     "link": null
+    },
+    {
+     "id": "tg_92253c38-3",
+     "name": "Sugar",
+     "price": 0,
+     "link": null
+    },
+    {
+     "id": "tg_92253c38-4",
+     "name": "Stevia",
+     "price": 0,
+     "link": null
+    },
+    {
+     "id": "tg_92253c38-5",
+     "name": "Honey",
+     "price": 0,
+     "link": null
+    }
+   ]
+  },
+  {
+   "id": "tg_3e86ed90",
+   "toast": "3e86ed90-3585-49e6-a2e6-407867506e98",
+   "name": "Glasses",
+   "multi": false,
+   "items": [
+    {
+     "id": "tg_3e86ed90-0",
+     "name": "1 Glass",
+     "price": 0,
+     "link": null
+    },
+    {
+     "id": "tg_3e86ed90-1",
+     "name": "2 Glasses",
+     "price": 0,
+     "link": null
+    },
+    {
+     "id": "tg_3e86ed90-2",
+     "name": "3 Glasses",
+     "price": 0,
+     "link": null
+    },
+    {
+     "id": "tg_3e86ed90-3",
+     "name": "4 Glasses",
+     "price": 0,
+     "link": null
+    },
+    {
+     "id": "tg_3e86ed90-4",
+     "name": "5 Glasses",
+     "price": 0,
+     "link": null
+    },
+    {
+     "id": "tg_3e86ed90-5",
+     "name": "6 Glasses",
+     "price": 0,
+     "link": null
+    },
+    {
+     "id": "tg_3e86ed90-6",
+     "name": "7 Glasses",
+     "price": 0,
+     "link": null
+    },
+    {
+     "id": "tg_3e86ed90-7",
+     "name": "8 Glasses",
+     "price": 0,
+     "link": null
+    }
+   ]
+  },
+  {
+   "id": "tg_85680b87",
+   "toast": "85680b87-19a2-4a8e-b61c-1d8c7ae7394f",
+   "name": "Tea Mods",
+   "multi": false,
+   "items": [
+    {
+     "id": "tg_85680b87-0",
+     "name": "Iced",
+     "price": 0,
+     "link": null
+    },
+    {
+     "id": "tg_85680b87-1",
+     "name": "Honey OS",
+     "price": 0,
+     "link": null
+    },
+    {
+     "id": "tg_85680b87-2",
+     "name": "Cream OS",
+     "price": 0,
+     "link": null
+    },
+    {
+     "id": "tg_85680b87-3",
+     "name": "Oat OS",
+     "price": 0,
+     "link": null
+    },
+    {
+     "id": "tg_85680b87-4",
+     "name": "Raw Sugar OS",
+     "price": 0,
+     "link": null
+    }
+   ]
+  },
+  {
+   "id": "tg_82968a86",
+   "toast": "82968a86-e7da-47ab-aff4-b672b976c070",
+   "name": "Cookie Flavors",
+   "multi": false,
+   "items": [
+    {
+     "id": "tg_82968a86-0",
+     "name": "Rye Chocolate Chip",
+     "price": 0,
+     "link": null
+    },
+    {
+     "id": "tg_82968a86-1",
+     "name": "chocolate maple",
+     "price": 0,
+     "link": null
+    }
+   ]
+  },
+  {
+   "id": "tg_277011ac",
+   "toast": "277011ac-ef63-455f-919a-9eab0a40e1f1",
+   "name": "Galette Flavors",
+   "multi": false,
+   "items": [
+    {
+     "id": "tg_277011ac-0",
+     "name": "Fig",
+     "price": 0,
+     "link": null
+    },
+    {
+     "id": "tg_277011ac-1",
+     "name": "Spinach & Ricotta",
+     "price": 0,
+     "link": null
+    },
+    {
+     "id": "tg_277011ac-2",
+     "name": "Cranberry",
+     "price": 0,
+     "link": null
+    }
+   ]
+  },
+  {
+   "id": "tg_67675858",
+   "toast": "67675858-1179-40b3-9dec-e9d7aeb05f08",
+   "name": "Giardi-Gin Mod",
+   "multi": false,
+   "items": [
+    {
+     "id": "tg_67675858-0",
+     "name": "Sub Gin",
+     "price": 100,
+     "link": null
+    }
+   ]
+  },
+  {
+   "id": "tg_3e101d2a",
+   "toast": "3e101d2a-23ca-4b08-b1e6-270d87c3dade",
+   "name": "Add Spirit",
+   "multi": false,
+   "items": [
+    {
+     "id": "tg_3e101d2a-0",
+     "name": "Gin",
+     "price": 500,
+     "link": null
+    },
+    {
+     "id": "tg_3e101d2a-1",
+     "name": "Vodka",
+     "price": 500,
+     "link": null
+    },
+    {
+     "id": "tg_3e101d2a-2",
+     "name": "Rum",
+     "price": 500,
+     "link": null
+    },
+    {
+     "id": "tg_3e101d2a-3",
+     "name": "Whiskey",
+     "price": 600,
+     "link": null
+    },
+    {
+     "id": "tg_3e101d2a-4",
+     "name": "Tequila",
+     "price": 500,
+     "link": null
+    }
+   ]
+  },
+  {
+   "id": "tg_74e3f97d",
+   "toast": "74e3f97d-277a-4181-969c-e53a85e289f5",
+   "name": "Bloody Mary Mods",
+   "multi": true,
+   "items": [
+    {
+     "id": "tg_74e3f97d-0",
+     "name": "Beer Back",
+     "price": 300,
+     "link": null
+    }
+   ]
+  },
+  {
+   "id": "tg_d1687bbf",
+   "toast": "d1687bbf-733c-428a-a76e-0131dacfb03d",
+   "name": "Add Beer Back",
+   "multi": false,
+   "items": [
+    {
+     "id": "tg_d1687bbf-0",
+     "name": "Add Beer Back",
+     "price": 200,
+     "link": null
+    }
+   ]
+  },
+  {
+   "id": "tg_0943afe3",
+   "toast": "0943afe3-7a40-4610-a90f-6127878c5579",
+   "name": "Bloody Mary Mods",
+   "multi": false,
+   "items": [
+    {
+     "id": "tg_0943afe3-0",
+     "name": "Non Alcoholic",
+     "price": -500,
+     "link": null
+    },
+    {
+     "id": "tg_0943afe3-1",
+     "name": "Bloody Maria",
+     "price": 100,
+     "link": null
+    },
+    {
+     "id": "tg_0943afe3-2",
+     "name": "Red Snapper",
+     "price": 100,
+     "link": null
+    }
+   ]
+  },
+  {
+   "id": "tg_c9211f91_tst_db731517",
+   "toast": "c9211f91-14ad-4bbe-9a12-e89230b7ea7a",
+   "name": "Size",
+   "multi": false,
+   "items": [
+    {
+     "id": "tg_c9211f91_tst_db731517-0",
+     "name": "Ragu",
+     "price": 2700,
+     "link": null
+    },
+    {
+     "id": "tg_c9211f91_tst_db731517-1",
+     "name": "Pesto",
+     "price": 2700,
+     "link": null
+    },
+    {
+     "id": "tg_c9211f91_tst_db731517-2",
+     "name": "Squash Sugo",
+     "price": 0,
+     "link": null
+    }
+   ]
+  },
+  {
+   "id": "tg_84fef171_mi14",
+   "toast": "84fef171-d6ac-4cb1-b5b9-8b658381fa3e",
+   "name": "Size",
+   "multi": false,
+   "items": [
+    {
+     "id": "tg_84fef171_mi14-0",
+     "name": "10 oz",
+     "price": 0,
+     "link": null
+    },
+    {
+     "id": "tg_84fef171_mi14-1",
+     "name": "20 oz",
+     "price": 4000,
+     "link": null
+    }
+   ]
+  },
+  {
+   "id": "tg_88b11290_tst_4a94b553",
+   "toast": "88b11290-c049-4037-bc98-389f5d841cf1",
+   "name": "Size",
+   "multi": false,
+   "items": [
+    {
+     "id": "tg_88b11290_tst_4a94b553-0",
+     "name": "Salad",
+     "price": 0,
+     "link": null
+    },
+    {
+     "id": "tg_88b11290_tst_4a94b553-1",
+     "name": "Wrap",
+     "price": 0,
+     "link": null
+    }
+   ]
+  },
+  {
+   "id": "tg_8f30940a_mi122",
+   "toast": "8f30940a-d44b-4a54-8196-421b646e4164",
+   "name": "Size",
+   "multi": false,
+   "items": [
+    {
+     "id": "tg_8f30940a_mi122-0",
+     "name": "8 oz",
+     "price": 0,
+     "link": null
+    },
+    {
+     "id": "tg_8f30940a_mi122-1",
+     "name": "12 oz",
+     "price": 200,
+     "link": null
+    }
+   ]
+  },
+  {
+   "id": "tg_dca1d198_tst_4047b4cf",
+   "toast": "dca1d198-c6d6-41d3-9d1a-60dca9612344",
+   "name": "Size",
+   "multi": false,
+   "items": [
+    {
+     "id": "tg_dca1d198_tst_4047b4cf-0",
+     "name": "Einkhorn Berry",
+     "price": 0,
+     "link": null
+    },
+    {
+     "id": "tg_dca1d198_tst_4047b4cf-1",
+     "name": "Apple Oat Crumble",
+     "price": 200,
+     "link": null
+    }
+   ]
+  },
+  {
+   "id": "tg_d2a1f410_tst_411deef0",
+   "toast": "d2a1f410-1834-418e-b5d3-263272b111c9",
+   "name": "Size",
+   "multi": false,
+   "items": [
+    {
+     "id": "tg_d2a1f410_tst_411deef0-0",
+     "name": "Mushroom",
+     "price": 200,
+     "link": null
+    },
+    {
+     "id": "tg_d2a1f410_tst_411deef0-1",
+     "name": "Ham",
+     "price": 0,
+     "link": null
+    }
+   ]
+  }
+ ],
+ "itemSetups": {
+  "tst_f74463f6": [
+   {
+    "gid": "seat",
+    "rule": "force"
+   },
+   {
+    "gid": "course",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_7df201ad",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_8d52bc35",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_136b6f1e",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_3a632085",
+    "rule": "force"
+   }
+  ],
+  "tst_79224413": [
+   {
+    "gid": "seat",
+    "rule": "force"
+   },
+   {
+    "gid": "course",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_7df201ad",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_8d52bc35",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_136b6f1e",
+    "rule": "force"
+   }
+  ],
+  "tst_f3c64927": [
+   {
+    "gid": "seat",
+    "rule": "force"
+   },
+   {
+    "gid": "course",
+    "rule": "force"
+   }
+  ],
+  "mi8": [
+   {
+    "gid": "seat",
+    "rule": "force"
+   },
+   {
+    "gid": "course",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_c4c7bed7",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_6e8ee1b8",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_aa6d5011",
+    "rule": "force"
+   }
+  ],
+  "mi4": [
+   {
+    "gid": "seat",
+    "rule": "force"
+   },
+   {
+    "gid": "course",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_c4c7bed7",
+    "rule": "force"
+   }
+  ],
+  "tst_db731517": [
+   {
+    "gid": "seat",
+    "rule": "force"
+   },
+   {
+    "gid": "course",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_c9211f91_tst_db731517",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_c4c7bed7",
+    "rule": "force"
+   }
+  ],
+  "tst_7ea4dd37": [
+   {
+    "gid": "seat",
+    "rule": "force"
+   },
+   {
+    "gid": "course",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_c4c7bed7",
+    "rule": "force"
+   }
+  ],
+  "mi11": [
+   {
+    "gid": "seat",
+    "rule": "force"
+   },
+   {
+    "gid": "course",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_c4c7bed7",
+    "rule": "force"
+   }
+  ],
+  "tst_b502f560": [
+   {
+    "gid": "seat",
+    "rule": "force"
+   },
+   {
+    "gid": "course",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_c4c7bed7",
+    "rule": "force"
+   }
+  ],
+  "tst_529cfb93": [
+   {
+    "gid": "seat",
+    "rule": "force"
+   },
+   {
+    "gid": "course",
+    "rule": "force"
+   }
+  ],
+  "tst_fd9e54a3": [
+   {
+    "gid": "seat",
+    "rule": "force"
+   },
+   {
+    "gid": "course",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_c4c7bed7",
+    "rule": "force"
+   }
+  ],
+  "mi17": [
+   {
+    "gid": "seat",
+    "rule": "force"
+   },
+   {
+    "gid": "course",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_136b6f1e",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_8d52bc35",
+    "rule": "force"
+   }
+  ],
+  "tst_d9d5c50c": [
+   {
+    "gid": "seat",
+    "rule": "force"
+   },
+   {
+    "gid": "course",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_136b6f1e",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_8d52bc35",
+    "rule": "force"
+   }
+  ],
+  "tst_a112658c": [
+   {
+    "gid": "seat",
+    "rule": "force"
+   },
+   {
+    "gid": "course",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_136b6f1e",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_8d52bc35",
+    "rule": "force"
+   }
+  ],
+  "tst_570bad13": [
+   {
+    "gid": "seat",
+    "rule": "force"
+   },
+   {
+    "gid": "course",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_73861c39",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_136b6f1e",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_8d52bc35",
+    "rule": "force"
+   }
+  ],
+  "mi12": [
+   {
+    "gid": "seat",
+    "rule": "force"
+   },
+   {
+    "gid": "course",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_73861c39",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_136b6f1e",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_8d52bc35",
+    "rule": "force"
+   }
+  ],
+  "mi3": [
+   {
+    "gid": "seat",
+    "rule": "force"
+   },
+   {
+    "gid": "course",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_136b6f1e",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_8d52bc35",
+    "rule": "force"
+   }
+  ],
+  "mi14": [
+   {
+    "gid": "seat",
+    "rule": "force"
+   },
+   {
+    "gid": "course",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_84fef171_mi14",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_3e9708ee",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_69c4ad55",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_136b6f1e",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_8d52bc35",
+    "rule": "force"
+   }
+  ],
+  "tst_64dee3c9": [
+   {
+    "gid": "seat",
+    "rule": "force"
+   },
+   {
+    "gid": "course",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_8d52bc35",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_136b6f1e",
+    "rule": "force"
+   }
+  ],
+  "mi1": [
+   {
+    "gid": "seat",
+    "rule": "force"
+   },
+   {
+    "gid": "course",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_8d52bc35",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_136b6f1e",
+    "rule": "force"
+   }
+  ],
+  "mi15": [
+   {
+    "gid": "seat",
+    "rule": "force"
+   },
+   {
+    "gid": "course",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_8d52bc35",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_136b6f1e",
+    "rule": "force"
+   }
+  ],
+  "tst_4510c8b2": [
+   {
+    "gid": "seat",
+    "rule": "force"
+   },
+   {
+    "gid": "course",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_8d52bc35",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_136b6f1e",
+    "rule": "force"
+   }
+  ],
+  "tst_127681a0": [
+   {
+    "gid": "seat",
+    "rule": "force"
+   },
+   {
+    "gid": "course",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_8d52bc35",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_136b6f1e",
+    "rule": "force"
+   }
+  ],
+  "tst_a71feb5b": [
+   {
+    "gid": "seat",
+    "rule": "force"
+   },
+   {
+    "gid": "course",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_8d52bc35",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_136b6f1e",
+    "rule": "force"
+   }
+  ],
+  "tst_af428ec8": [
+   {
+    "gid": "seat",
+    "rule": "force"
+   },
+   {
+    "gid": "course",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_8d52bc35",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_136b6f1e",
+    "rule": "force"
+   }
+  ],
+  "tst_3d916d63": [
+   {
+    "gid": "seat",
+    "rule": "force"
+   },
+   {
+    "gid": "course",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_8d52bc35",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_136b6f1e",
+    "rule": "force"
+   }
+  ],
+  "tst_b6cd3176": [
+   {
+    "gid": "seat",
+    "rule": "force"
+   },
+   {
+    "gid": "course",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_8d52bc35",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_136b6f1e",
+    "rule": "force"
+   }
+  ],
+  "tst_93e6d561": [
+   {
+    "gid": "seat",
+    "rule": "force"
+   },
+   {
+    "gid": "course",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_8d52bc35",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_136b6f1e",
+    "rule": "force"
+   }
+  ],
+  "tst_1980ece0": [
+   {
+    "gid": "seat",
+    "rule": "force"
+   },
+   {
+    "gid": "course",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_8d52bc35",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_136b6f1e",
+    "rule": "force"
+   }
+  ],
+  "tst_db1e66cf": [
+   {
+    "gid": "seat",
+    "rule": "force"
+   },
+   {
+    "gid": "course",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_8d52bc35",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_136b6f1e",
+    "rule": "force"
+   }
+  ],
+  "tst_9a62daf2": [
+   {
+    "gid": "seat",
+    "rule": "force"
+   },
+   {
+    "gid": "course",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_8d52bc35",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_136b6f1e",
+    "rule": "force"
+   }
+  ],
+  "tst_e8c1e6a9": [
+   {
+    "gid": "seat",
+    "rule": "force"
+   },
+   {
+    "gid": "course",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_8d52bc35",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_136b6f1e",
+    "rule": "force"
+   }
+  ],
+  "mi39": [
+   {
+    "gid": "seat",
+    "rule": "force"
+   },
+   {
+    "gid": "course",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_8d52bc35",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_136b6f1e",
+    "rule": "force"
+   }
+  ],
+  "tst_d5334ac4": [
+   {
+    "gid": "seat",
+    "rule": "force"
+   },
+   {
+    "gid": "course",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_8d52bc35",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_136b6f1e",
+    "rule": "force"
+   }
+  ],
+  "tst_93a2135a": [
+   {
+    "gid": "seat",
+    "rule": "force"
+   },
+   {
+    "gid": "course",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_8d52bc35",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_136b6f1e",
+    "rule": "force"
+   }
+  ],
+  "tst_1428f9d7": [
+   {
+    "gid": "seat",
+    "rule": "force"
+   },
+   {
+    "gid": "course",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_aa94e4cb",
+    "rule": "required"
+   },
+   {
+    "gid": "tg_8d52bc35",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_136b6f1e",
+    "rule": "force"
+   }
+  ],
+  "tst_5bbe3105": [
+   {
+    "gid": "seat",
+    "rule": "force"
+   },
+   {
+    "gid": "course",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_aa94e4cb",
+    "rule": "required"
+   },
+   {
+    "gid": "tg_025493b9",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_8d52bc35",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_136b6f1e",
+    "rule": "force"
+   }
+  ],
+  "tst_d236afe6": [
+   {
+    "gid": "seat",
+    "rule": "force"
+   },
+   {
+    "gid": "course",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_8d52bc35",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_136b6f1e",
+    "rule": "force"
+   }
+  ],
+  "tst_727ff9d5": [
+   {
+    "gid": "seat",
+    "rule": "force"
+   },
+   {
+    "gid": "course",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_8d52bc35",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_136b6f1e",
+    "rule": "force"
+   }
+  ],
+  "tst_4433013f": [
+   {
+    "gid": "seat",
+    "rule": "force"
+   },
+   {
+    "gid": "course",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_8d52bc35",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_136b6f1e",
+    "rule": "force"
+   }
+  ],
+  "mi0": [
+   {
+    "gid": "seat",
+    "rule": "force"
+   },
+   {
+    "gid": "course",
+    "rule": "force"
+   }
+  ],
+  "tst_b39c5c60": [
+   {
+    "gid": "seat",
+    "rule": "force"
+   },
+   {
+    "gid": "course",
+    "rule": "force"
+   }
+  ],
+  "tst_02d760aa": [
+   {
+    "gid": "seat",
+    "rule": "force"
+   },
+   {
+    "gid": "course",
+    "rule": "force"
+   }
+  ],
+  "tst_8ae1b774": [
+   {
+    "gid": "seat",
+    "rule": "force"
+   },
+   {
+    "gid": "course",
+    "rule": "force"
+   }
+  ],
+  "mi5": [
+   {
+    "gid": "seat",
+    "rule": "force"
+   },
+   {
+    "gid": "course",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_ab589ce3",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_d3bf843d",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_8d52bc35",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_136b6f1e",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_a91455be",
+    "rule": "force"
+   }
+  ],
+  "tst_cac801ac": [
+   {
+    "gid": "seat",
+    "rule": "force"
+   },
+   {
+    "gid": "course",
+    "rule": "force"
+   }
+  ],
+  "tst_acf92ffb": [
+   {
+    "gid": "seat",
+    "rule": "force"
+   },
+   {
+    "gid": "course",
+    "rule": "force"
+   }
+  ],
+  "tst_af674b74": [
+   {
+    "gid": "seat",
+    "rule": "force"
+   },
+   {
+    "gid": "course",
+    "rule": "force"
+   }
+  ],
+  "tst_85c4f2a2": [
+   {
+    "gid": "seat",
+    "rule": "force"
+   },
+   {
+    "gid": "course",
+    "rule": "force"
+   }
+  ],
+  "mi29": [
+   {
+    "gid": "seat",
+    "rule": "force"
+   },
+   {
+    "gid": "course",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_ab589ce3",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_d3bf843d",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_8d52bc35",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_136b6f1e",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_a91455be",
+    "rule": "force"
+   }
+  ],
+  "tst_928d0df9": [
+   {
+    "gid": "seat",
+    "rule": "force"
+   },
+   {
+    "gid": "course",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_ab589ce3",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_d3bf843d",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_8d52bc35",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_136b6f1e",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_a91455be",
+    "rule": "force"
+   }
+  ],
+  "tst_8ddee537": [
+   {
+    "gid": "seat",
+    "rule": "force"
+   },
+   {
+    "gid": "course",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_ab589ce3",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_d3bf843d",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_8d52bc35",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_136b6f1e",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_a91455be",
+    "rule": "force"
+   }
+  ],
+  "mi28": [
+   {
+    "gid": "seat",
+    "rule": "force"
+   },
+   {
+    "gid": "course",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_ab589ce3",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_d3bf843d",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_8d52bc35",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_136b6f1e",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_a91455be",
+    "rule": "force"
+   }
+  ],
+  "tst_4a94b553": [
+   {
+    "gid": "seat",
+    "rule": "force"
+   },
+   {
+    "gid": "course",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_88b11290_tst_4a94b553",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_2074dbb5",
+    "rule": "force"
+   }
+  ],
+  "tst_01861ad5": [
+   {
+    "gid": "seat",
+    "rule": "force"
+   },
+   {
+    "gid": "course",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_ab589ce3",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_d3bf843d",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_8d52bc35",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_136b6f1e",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_a91455be",
+    "rule": "force"
+   }
+  ],
+  "tst_e8349db8": [
+   {
+    "gid": "seat",
+    "rule": "force"
+   },
+   {
+    "gid": "course",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_ab589ce3",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_d3bf843d",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_8d52bc35",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_136b6f1e",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_a91455be",
+    "rule": "force"
+   }
+  ],
+  "tst_04366ccb": [
+   {
+    "gid": "seat",
+    "rule": "force"
+   },
+   {
+    "gid": "course",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_ab589ce3",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_d3bf843d",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_8d52bc35",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_136b6f1e",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_a91455be",
+    "rule": "force"
+   }
+  ],
+  "tst_970cba14": [
+   {
+    "gid": "seat",
+    "rule": "force"
+   },
+   {
+    "gid": "course",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_ab589ce3",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_d3bf843d",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_36da8c44",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_8d52bc35",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_136b6f1e",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_a91455be",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_4567b435",
+    "rule": "force"
+   }
+  ],
+  "tst_512f7378": [
+   {
+    "gid": "seat",
+    "rule": "force"
+   },
+   {
+    "gid": "course",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_8d52bc35",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_136b6f1e",
+    "rule": "force"
+   }
+  ],
+  "tst_e7d9940b": [
+   {
+    "gid": "seat",
+    "rule": "force"
+   },
+   {
+    "gid": "course",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_8d52bc35",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_136b6f1e",
+    "rule": "force"
+   }
+  ],
+  "tst_0e75de10": [
+   {
+    "gid": "seat",
+    "rule": "force"
+   },
+   {
+    "gid": "course",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_8d52bc35",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_136b6f1e",
+    "rule": "force"
+   }
+  ],
+  "tst_5e22167b": [
+   {
+    "gid": "seat",
+    "rule": "force"
+   },
+   {
+    "gid": "course",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_9c953414",
+    "rule": "required"
+   },
+   {
+    "gid": "tg_8d52bc35",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_136b6f1e",
+    "rule": "force"
+   }
+  ],
+  "tst_e20f7377": [
+   {
+    "gid": "seat",
+    "rule": "force"
+   },
+   {
+    "gid": "course",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_8d52bc35",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_136b6f1e",
+    "rule": "force"
+   }
+  ],
+  "tst_14174df0": [
+   {
+    "gid": "seat",
+    "rule": "force"
+   },
+   {
+    "gid": "course",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_8d52bc35",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_136b6f1e",
+    "rule": "force"
+   }
+  ],
+  "tst_4710895f": [
+   {
+    "gid": "seat",
+    "rule": "optional"
+   },
+   {
+    "gid": "course",
+    "rule": "optional"
+   },
+   {
+    "gid": "tg_d01fe462",
+    "rule": "required"
+   },
+   {
+    "gid": "tg_60a10109",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_8d52bc35",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_3478dcbd",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_136b6f1e",
+    "rule": "force"
+   }
+  ],
+  "tst_aa4ae300": [
+   {
+    "gid": "seat",
+    "rule": "optional"
+   },
+   {
+    "gid": "course",
+    "rule": "optional"
+   },
+   {
+    "gid": "tg_d01fe462",
+    "rule": "required"
+   },
+   {
+    "gid": "tg_025493b9",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_60a10109",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_8d52bc35",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_3478dcbd",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_136b6f1e",
+    "rule": "force"
+   }
+  ],
+  "mi128": [
+   {
+    "gid": "seat",
+    "rule": "optional"
+   },
+   {
+    "gid": "course",
+    "rule": "optional"
+   },
+   {
+    "gid": "tg_d01fe462",
+    "rule": "required"
+   },
+   {
+    "gid": "tg_025493b9",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_60a10109",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_8d52bc35",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_3478dcbd",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_136b6f1e",
+    "rule": "force"
+   }
+  ],
+  "tst_4245a8f3": [
+   {
+    "gid": "seat",
+    "rule": "optional"
+   },
+   {
+    "gid": "course",
+    "rule": "optional"
+   },
+   {
+    "gid": "tg_d01fe462",
+    "rule": "required"
+   },
+   {
+    "gid": "tg_025493b9",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_60a10109",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_8d52bc35",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_3478dcbd",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_136b6f1e",
+    "rule": "force"
+   }
+  ],
+  "mi124": [
+   {
+    "gid": "seat",
+    "rule": "optional"
+   },
+   {
+    "gid": "course",
+    "rule": "optional"
+   },
+   {
+    "gid": "tg_d01fe462",
+    "rule": "required"
+   },
+   {
+    "gid": "tg_60a10109",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_8d52bc35",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_3478dcbd",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_136b6f1e",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_f176866d",
+    "rule": "force"
+   }
+  ],
+  "mi114": [
+   {
+    "gid": "seat",
+    "rule": "optional"
+   },
+   {
+    "gid": "course",
+    "rule": "optional"
+   },
+   {
+    "gid": "tg_d01fe462",
+    "rule": "required"
+   },
+   {
+    "gid": "tg_60a10109",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_8d52bc35",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_3478dcbd",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_136b6f1e",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_f176866d",
+    "rule": "force"
+   }
+  ],
+  "tst_ba805923": [
+   {
+    "gid": "seat",
+    "rule": "optional"
+   },
+   {
+    "gid": "course",
+    "rule": "optional"
+   },
+   {
+    "gid": "tg_d01fe462",
+    "rule": "required"
+   },
+   {
+    "gid": "tg_136b6f1e",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_8d52bc35",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_3478dcbd",
+    "rule": "force"
+   }
+  ],
+  "tst_0db1b9eb": [
+   {
+    "gid": "seat",
+    "rule": "optional"
+   },
+   {
+    "gid": "course",
+    "rule": "optional"
+   },
+   {
+    "gid": "tg_136b6f1e",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_8d52bc35",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_3478dcbd",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_c6015741",
+    "rule": "force"
+   }
+  ],
+  "mi121": [
+   {
+    "gid": "seat",
+    "rule": "optional"
+   },
+   {
+    "gid": "course",
+    "rule": "optional"
+   },
+   {
+    "gid": "tg_d01fe462",
+    "rule": "required"
+   },
+   {
+    "gid": "tg_60a10109",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_8d52bc35",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_3478dcbd",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_136b6f1e",
+    "rule": "force"
+   }
+  ],
+  "mi117": [
+   {
+    "gid": "seat",
+    "rule": "optional"
+   },
+   {
+    "gid": "course",
+    "rule": "optional"
+   },
+   {
+    "gid": "tg_d01fe462",
+    "rule": "required"
+   },
+   {
+    "gid": "tg_60a10109",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_8d52bc35",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_3478dcbd",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_136b6f1e",
+    "rule": "force"
+   }
+  ],
+  "mi115": [
+   {
+    "gid": "seat",
+    "rule": "optional"
+   },
+   {
+    "gid": "course",
+    "rule": "optional"
+   },
+   {
+    "gid": "tg_d01fe462",
+    "rule": "required"
+   },
+   {
+    "gid": "tg_60a10109",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_8d52bc35",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_3478dcbd",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_136b6f1e",
+    "rule": "force"
+   }
+  ],
+  "tst_7ef6b8c9": [
+   {
+    "gid": "seat",
+    "rule": "optional"
+   },
+   {
+    "gid": "course",
+    "rule": "optional"
+   },
+   {
+    "gid": "tg_d01fe462",
+    "rule": "required"
+   },
+   {
+    "gid": "tg_60a10109",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_8d52bc35",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_3478dcbd",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_136b6f1e",
+    "rule": "force"
+   }
+  ],
+  "mi119": [
+   {
+    "gid": "seat",
+    "rule": "optional"
+   },
+   {
+    "gid": "course",
+    "rule": "optional"
+   },
+   {
+    "gid": "tg_d01fe462",
+    "rule": "required"
+   },
+   {
+    "gid": "tg_025493b9",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_60a10109",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_8d52bc35",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_f176866d",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_136b6f1e",
+    "rule": "force"
+   }
+  ],
+  "mi122": [
+   {
+    "gid": "seat",
+    "rule": "optional"
+   },
+   {
+    "gid": "course",
+    "rule": "optional"
+   },
+   {
+    "gid": "tg_8f30940a_mi122",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_d01fe462",
+    "rule": "required"
+   },
+   {
+    "gid": "tg_025493b9",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_60a10109",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_8d52bc35",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_f176866d",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_136b6f1e",
+    "rule": "force"
+   }
+  ],
+  "mi112": [
+   {
+    "gid": "seat",
+    "rule": "optional"
+   },
+   {
+    "gid": "course",
+    "rule": "optional"
+   },
+   {
+    "gid": "tg_d01fe462",
+    "rule": "required"
+   },
+   {
+    "gid": "tg_025493b9",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_60a10109",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_8d52bc35",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_f176866d",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_136b6f1e",
+    "rule": "force"
+   }
+  ],
+  "mi123": [
+   {
+    "gid": "seat",
+    "rule": "optional"
+   },
+   {
+    "gid": "course",
+    "rule": "optional"
+   },
+   {
+    "gid": "tg_d01fe462",
+    "rule": "required"
+   },
+   {
+    "gid": "tg_025493b9",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_60a10109",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_8d52bc35",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_f176866d",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_136b6f1e",
+    "rule": "force"
+   }
+  ],
+  "mi118": [
+   {
+    "gid": "seat",
+    "rule": "optional"
+   },
+   {
+    "gid": "course",
+    "rule": "optional"
+   },
+   {
+    "gid": "tg_d01fe462",
+    "rule": "required"
+   },
+   {
+    "gid": "tg_025493b9",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_60a10109",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_8d52bc35",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_f176866d",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_136b6f1e",
+    "rule": "force"
+   }
+  ],
+  "mi109": [
+   {
+    "gid": "seat",
+    "rule": "optional"
+   },
+   {
+    "gid": "course",
+    "rule": "optional"
+   },
+   {
+    "gid": "tg_d01fe462",
+    "rule": "required"
+   },
+   {
+    "gid": "tg_025493b9",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_60a10109",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_8d52bc35",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_f176866d",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_136b6f1e",
+    "rule": "force"
+   }
+  ],
+  "tst_7dd6b361": [
+   {
+    "gid": "seat",
+    "rule": "optional"
+   },
+   {
+    "gid": "course",
+    "rule": "optional"
+   },
+   {
+    "gid": "tg_d01fe462",
+    "rule": "required"
+   },
+   {
+    "gid": "tg_025493b9",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_60a10109",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_8d52bc35",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_f176866d",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_136b6f1e",
+    "rule": "force"
+   }
+  ],
+  "tst_a79eb3fe": [
+   {
+    "gid": "seat",
+    "rule": "optional"
+   },
+   {
+    "gid": "course",
+    "rule": "optional"
+   },
+   {
+    "gid": "tg_d01fe462",
+    "rule": "required"
+   },
+   {
+    "gid": "tg_025493b9",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_0a41d960",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_60a10109",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_8d52bc35",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_f176866d",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_136b6f1e",
+    "rule": "force"
+   }
+  ],
+  "mi116": [
+   {
+    "gid": "seat",
+    "rule": "optional"
+   },
+   {
+    "gid": "course",
+    "rule": "optional"
+   },
+   {
+    "gid": "tg_92253c38",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_60a10109",
+    "rule": "force"
+   }
+  ],
+  "mi126": [
+   {
+    "gid": "seat",
+    "rule": "optional"
+   },
+   {
+    "gid": "course",
+    "rule": "optional"
+   },
+   {
+    "gid": "tg_d01fe462",
+    "rule": "required"
+   },
+   {
+    "gid": "tg_025493b9",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_60a10109",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_8d52bc35",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_f176866d",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_136b6f1e",
+    "rule": "force"
+   }
+  ],
+  "tst_b7629537": [
+   {
+    "gid": "seat",
+    "rule": "optional"
+   },
+   {
+    "gid": "course",
+    "rule": "optional"
+   },
+   {
+    "gid": "tg_3e86ed90",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_136b6f1e",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_8d52bc35",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_85680b87",
+    "rule": "force"
+   }
+  ],
+  "tst_bb9b01d3": [
+   {
+    "gid": "seat",
+    "rule": "optional"
+   },
+   {
+    "gid": "course",
+    "rule": "optional"
+   },
+   {
+    "gid": "tg_3e86ed90",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_136b6f1e",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_8d52bc35",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_85680b87",
+    "rule": "force"
+   }
+  ],
+  "tst_00f5ffc5": [
+   {
+    "gid": "seat",
+    "rule": "optional"
+   },
+   {
+    "gid": "course",
+    "rule": "optional"
+   },
+   {
+    "gid": "tg_3e86ed90",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_136b6f1e",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_8d52bc35",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_85680b87",
+    "rule": "force"
+   }
+  ],
+  "tst_69eac4d6": [
+   {
+    "gid": "seat",
+    "rule": "optional"
+   },
+   {
+    "gid": "course",
+    "rule": "optional"
+   },
+   {
+    "gid": "tg_3e86ed90",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_136b6f1e",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_8d52bc35",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_85680b87",
+    "rule": "force"
+   }
+  ],
+  "tst_5c5bedf4": [
+   {
+    "gid": "seat",
+    "rule": "optional"
+   },
+   {
+    "gid": "course",
+    "rule": "optional"
+   },
+   {
+    "gid": "tg_3e86ed90",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_136b6f1e",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_8d52bc35",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_85680b87",
+    "rule": "force"
+   }
+  ],
+  "tst_38217474": [
+   {
+    "gid": "seat",
+    "rule": "optional"
+   },
+   {
+    "gid": "course",
+    "rule": "optional"
+   },
+   {
+    "gid": "tg_136b6f1e",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_8d52bc35",
+    "rule": "force"
+   }
+  ],
+  "tst_b5ae2d46": [
+   {
+    "gid": "seat",
+    "rule": "optional"
+   },
+   {
+    "gid": "course",
+    "rule": "optional"
+   },
+   {
+    "gid": "tg_3e86ed90",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_136b6f1e",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_8d52bc35",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_85680b87",
+    "rule": "force"
+   }
+  ],
+  "tst_346ced30": [
+   {
+    "gid": "seat",
+    "rule": "optional"
+   },
+   {
+    "gid": "course",
+    "rule": "optional"
+   },
+   {
+    "gid": "tg_3e86ed90",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_136b6f1e",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_8d52bc35",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_85680b87",
+    "rule": "force"
+   }
+  ],
+  "tst_77856a3b": [
+   {
+    "gid": "seat",
+    "rule": "optional"
+   },
+   {
+    "gid": "course",
+    "rule": "optional"
+   },
+   {
+    "gid": "tg_3e86ed90",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_136b6f1e",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_8d52bc35",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_85680b87",
+    "rule": "force"
+   }
+  ],
+  "tst_ebdd1d72": [
+   {
+    "gid": "seat",
+    "rule": "optional"
+   },
+   {
+    "gid": "course",
+    "rule": "optional"
+   },
+   {
+    "gid": "tg_3e86ed90",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_136b6f1e",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_8d52bc35",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_85680b87",
+    "rule": "force"
+   }
+  ],
+  "tst_1c95307f": [
+   {
+    "gid": "seat",
+    "rule": "optional"
+   },
+   {
+    "gid": "course",
+    "rule": "optional"
+   },
+   {
+    "gid": "tg_3e86ed90",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_136b6f1e",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_8d52bc35",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_85680b87",
+    "rule": "force"
+   }
+  ],
+  "tst_4bf412b2": [
+   {
+    "gid": "seat",
+    "rule": "optional"
+   },
+   {
+    "gid": "course",
+    "rule": "optional"
+   },
+   {
+    "gid": "tg_3e86ed90",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_136b6f1e",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_8d52bc35",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_85680b87",
+    "rule": "force"
+   }
+  ],
+  "tst_9ee8156c": [
+   {
+    "gid": "seat",
+    "rule": "optional"
+   },
+   {
+    "gid": "course",
+    "rule": "optional"
+   },
+   {
+    "gid": "tg_3e86ed90",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_136b6f1e",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_8d52bc35",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_85680b87",
+    "rule": "force"
+   }
+  ],
+  "tst_0561e978": [
+   {
+    "gid": "seat",
+    "rule": "optional"
+   },
+   {
+    "gid": "course",
+    "rule": "optional"
+   },
+   {
+    "gid": "tg_3e86ed90",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_136b6f1e",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_8d52bc35",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_85680b87",
+    "rule": "force"
+   }
+  ],
+  "mi41": [
+   {
+    "gid": "seat",
+    "rule": "optional"
+   },
+   {
+    "gid": "course",
+    "rule": "optional"
+   },
+   {
+    "gid": "tg_136b6f1e",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_8d52bc35",
+    "rule": "force"
+   }
+  ],
+  "tst_63c5d943": [
+   {
+    "gid": "seat",
+    "rule": "optional"
+   },
+   {
+    "gid": "course",
+    "rule": "optional"
+   },
+   {
+    "gid": "tg_136b6f1e",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_8d52bc35",
+    "rule": "force"
+   }
+  ],
+  "tst_421ee48f": [
+   {
+    "gid": "seat",
+    "rule": "optional"
+   },
+   {
+    "gid": "course",
+    "rule": "optional"
+   },
+   {
+    "gid": "tg_136b6f1e",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_8d52bc35",
+    "rule": "force"
+   }
+  ],
+  "tst_4047b4cf": [
+   {
+    "gid": "seat",
+    "rule": "optional"
+   },
+   {
+    "gid": "course",
+    "rule": "optional"
+   },
+   {
+    "gid": "tg_dca1d198_tst_4047b4cf",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_136b6f1e",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_8d52bc35",
+    "rule": "force"
+   }
+  ],
+  "tst_afff9a3f": [
+   {
+    "gid": "seat",
+    "rule": "optional"
+   },
+   {
+    "gid": "course",
+    "rule": "optional"
+   },
+   {
+    "gid": "tg_82968a86",
+    "rule": "required"
+   },
+   {
+    "gid": "tg_136b6f1e",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_8d52bc35",
+    "rule": "force"
+   }
+  ],
+  "mi45": [
+   {
+    "gid": "seat",
+    "rule": "optional"
+   },
+   {
+    "gid": "course",
+    "rule": "optional"
+   },
+   {
+    "gid": "tg_136b6f1e",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_8d52bc35",
+    "rule": "force"
+   }
+  ],
+  "tst_06a33901": [
+   {
+    "gid": "seat",
+    "rule": "optional"
+   },
+   {
+    "gid": "course",
+    "rule": "optional"
+   },
+   {
+    "gid": "tg_136b6f1e",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_8d52bc35",
+    "rule": "force"
+   }
+  ],
+  "tst_ff7e62d2": [
+   {
+    "gid": "seat",
+    "rule": "optional"
+   },
+   {
+    "gid": "course",
+    "rule": "optional"
+   },
+   {
+    "gid": "tg_277011ac",
+    "rule": "required"
+   },
+   {
+    "gid": "tg_136b6f1e",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_8d52bc35",
+    "rule": "force"
+   }
+  ],
+  "tst_411deef0": [
+   {
+    "gid": "seat",
+    "rule": "optional"
+   },
+   {
+    "gid": "course",
+    "rule": "optional"
+   },
+   {
+    "gid": "tg_d2a1f410_tst_411deef0",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_136b6f1e",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_8d52bc35",
+    "rule": "force"
+   }
+  ],
+  "tst_2343628c": [
+   {
+    "gid": "seat",
+    "rule": "optional"
+   },
+   {
+    "gid": "course",
+    "rule": "optional"
+   },
+   {
+    "gid": "tg_136b6f1e",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_8d52bc35",
+    "rule": "force"
+   }
+  ],
+  "tst_85bd0297": [
+   {
+    "gid": "seat",
+    "rule": "optional"
+   },
+   {
+    "gid": "course",
+    "rule": "optional"
+   },
+   {
+    "gid": "tg_8d52bc35",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_136b6f1e",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_3478dcbd",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_60a10109",
+    "rule": "force"
+   }
+  ],
+  "mi113": [
+   {
+    "gid": "seat",
+    "rule": "optional"
+   },
+   {
+    "gid": "course",
+    "rule": "optional"
+   }
+  ],
+  "tst_747d5622": [
+   {
+    "gid": "seat",
+    "rule": "optional"
+   },
+   {
+    "gid": "course",
+    "rule": "optional"
+   }
+  ],
+  "tst_dfa8e43c": [
+   {
+    "gid": "seat",
+    "rule": "optional"
+   },
+   {
+    "gid": "course",
+    "rule": "optional"
+   }
+  ],
+  "tst_fb778dab": [
+   {
+    "gid": "seat",
+    "rule": "force"
+   },
+   {
+    "gid": "course",
+    "rule": "optional"
+   },
+   {
+    "gid": "tg_8d52bc35",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_136b6f1e",
+    "rule": "force"
+   }
+  ],
+  "mi88": [
+   {
+    "gid": "seat",
+    "rule": "force"
+   },
+   {
+    "gid": "course",
+    "rule": "optional"
+   },
+   {
+    "gid": "tg_8d52bc35",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_136b6f1e",
+    "rule": "force"
+   }
+  ],
+  "mi65": [
+   {
+    "gid": "seat",
+    "rule": "force"
+   },
+   {
+    "gid": "course",
+    "rule": "optional"
+   },
+   {
+    "gid": "tg_67675858",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_136b6f1e",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_8d52bc35",
+    "rule": "force"
+   }
+  ],
+  "tst_a90929fd": [
+   {
+    "gid": "seat",
+    "rule": "force"
+   },
+   {
+    "gid": "course",
+    "rule": "optional"
+   },
+   {
+    "gid": "tg_8d52bc35",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_136b6f1e",
+    "rule": "force"
+   }
+  ],
+  "tst_363828e5": [
+   {
+    "gid": "seat",
+    "rule": "force"
+   },
+   {
+    "gid": "course",
+    "rule": "optional"
+   },
+   {
+    "gid": "tg_8d52bc35",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_136b6f1e",
+    "rule": "force"
+   }
+  ],
+  "mi49": [
+   {
+    "gid": "seat",
+    "rule": "force"
+   },
+   {
+    "gid": "course",
+    "rule": "optional"
+   },
+   {
+    "gid": "tg_8d52bc35",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_136b6f1e",
+    "rule": "force"
+   }
+  ],
+  "mi99": [
+   {
+    "gid": "seat",
+    "rule": "force"
+   },
+   {
+    "gid": "course",
+    "rule": "optional"
+   },
+   {
+    "gid": "tg_8d52bc35",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_136b6f1e",
+    "rule": "force"
+   }
+  ],
+  "tst_1a27b567": [
+   {
+    "gid": "seat",
+    "rule": "force"
+   },
+   {
+    "gid": "course",
+    "rule": "optional"
+   },
+   {
+    "gid": "tg_8d52bc35",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_136b6f1e",
+    "rule": "force"
+   }
+  ],
+  "mi61": [
+   {
+    "gid": "seat",
+    "rule": "force"
+   },
+   {
+    "gid": "course",
+    "rule": "optional"
+   },
+   {
+    "gid": "tg_8d52bc35",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_136b6f1e",
+    "rule": "force"
+   }
+  ],
+  "tst_74eb693e": [
+   {
+    "gid": "seat",
+    "rule": "force"
+   },
+   {
+    "gid": "course",
+    "rule": "optional"
+   },
+   {
+    "gid": "tg_8d52bc35",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_136b6f1e",
+    "rule": "force"
+   }
+  ],
+  "tst_03bb99c8": [
+   {
+    "gid": "seat",
+    "rule": "force"
+   },
+   {
+    "gid": "course",
+    "rule": "optional"
+   },
+   {
+    "gid": "tg_8d52bc35",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_136b6f1e",
+    "rule": "force"
+   }
+  ],
+  "tst_9e8696b5": [
+   {
+    "gid": "seat",
+    "rule": "force"
+   },
+   {
+    "gid": "course",
+    "rule": "optional"
+   },
+   {
+    "gid": "tg_8d52bc35",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_136b6f1e",
+    "rule": "force"
+   }
+  ],
+  "mi69": [
+   {
+    "gid": "seat",
+    "rule": "force"
+   },
+   {
+    "gid": "course",
+    "rule": "optional"
+   }
+  ],
+  "mi52": [
+   {
+    "gid": "seat",
+    "rule": "force"
+   },
+   {
+    "gid": "course",
+    "rule": "optional"
+   }
+  ],
+  "mi58": [
+   {
+    "gid": "seat",
+    "rule": "force"
+   },
+   {
+    "gid": "course",
+    "rule": "optional"
+   }
+  ],
+  "mi91": [
+   {
+    "gid": "seat",
+    "rule": "force"
+   },
+   {
+    "gid": "course",
+    "rule": "optional"
+   }
+  ],
+  "mi73": [
+   {
+    "gid": "seat",
+    "rule": "force"
+   },
+   {
+    "gid": "course",
+    "rule": "optional"
+   }
+  ],
+  "mi51": [
+   {
+    "gid": "seat",
+    "rule": "force"
+   },
+   {
+    "gid": "course",
+    "rule": "optional"
+   }
+  ],
+  "mi87": [
+   {
+    "gid": "seat",
+    "rule": "force"
+   },
+   {
+    "gid": "course",
+    "rule": "optional"
+   }
+  ],
+  "tst_88f3927b": [
+   {
+    "gid": "seat",
+    "rule": "force"
+   },
+   {
+    "gid": "course",
+    "rule": "optional"
+   }
+  ],
+  "mi81": [
+   {
+    "gid": "seat",
+    "rule": "force"
+   },
+   {
+    "gid": "course",
+    "rule": "optional"
+   },
+   {
+    "gid": "tg_8d52bc35",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_136b6f1e",
+    "rule": "force"
+   }
+  ],
+  "tst_142a5b53": [
+   {
+    "gid": "seat",
+    "rule": "force"
+   },
+   {
+    "gid": "course",
+    "rule": "optional"
+   },
+   {
+    "gid": "tg_8d52bc35",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_136b6f1e",
+    "rule": "force"
+   }
+  ],
+  "mi82": [
+   {
+    "gid": "seat",
+    "rule": "force"
+   },
+   {
+    "gid": "course",
+    "rule": "optional"
+   },
+   {
+    "gid": "tg_8d52bc35",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_136b6f1e",
+    "rule": "force"
+   }
+  ],
+  "mi75": [
+   {
+    "gid": "seat",
+    "rule": "force"
+   },
+   {
+    "gid": "course",
+    "rule": "optional"
+   },
+   {
+    "gid": "tg_8d52bc35",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_136b6f1e",
+    "rule": "force"
+   }
+  ],
+  "tst_60172d81": [
+   {
+    "gid": "seat",
+    "rule": "force"
+   },
+   {
+    "gid": "course",
+    "rule": "optional"
+   },
+   {
+    "gid": "tg_8d52bc35",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_136b6f1e",
+    "rule": "force"
+   }
+  ],
+  "mi68": [
+   {
+    "gid": "seat",
+    "rule": "force"
+   },
+   {
+    "gid": "course",
+    "rule": "optional"
+   },
+   {
+    "gid": "tg_8d52bc35",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_136b6f1e",
+    "rule": "force"
+   }
+  ],
+  "mi96": [
+   {
+    "gid": "seat",
+    "rule": "force"
+   },
+   {
+    "gid": "course",
+    "rule": "optional"
+   },
+   {
+    "gid": "tg_8d52bc35",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_136b6f1e",
+    "rule": "force"
+   }
+  ],
+  "tst_ab96847e": [
+   {
+    "gid": "seat",
+    "rule": "force"
+   },
+   {
+    "gid": "course",
+    "rule": "optional"
+   },
+   {
+    "gid": "tg_8d52bc35",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_136b6f1e",
+    "rule": "force"
+   }
+  ],
+  "tst_bfda5352": [
+   {
+    "gid": "seat",
+    "rule": "force"
+   },
+   {
+    "gid": "course",
+    "rule": "optional"
+   },
+   {
+    "gid": "tg_8d52bc35",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_136b6f1e",
+    "rule": "force"
+   }
+  ],
+  "tst_429ee18f": [
+   {
+    "gid": "seat",
+    "rule": "force"
+   },
+   {
+    "gid": "course",
+    "rule": "optional"
+   },
+   {
+    "gid": "tg_8d52bc35",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_136b6f1e",
+    "rule": "force"
+   }
+  ],
+  "mi71": [
+   {
+    "gid": "seat",
+    "rule": "force"
+   },
+   {
+    "gid": "course",
+    "rule": "optional"
+   },
+   {
+    "gid": "tg_8d52bc35",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_136b6f1e",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_3e101d2a",
+    "rule": "force"
+   }
+  ],
+  "tst_21043499": [
+   {
+    "gid": "seat",
+    "rule": "force"
+   },
+   {
+    "gid": "course",
+    "rule": "optional"
+   },
+   {
+    "gid": "tg_8d52bc35",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_136b6f1e",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_3e101d2a",
+    "rule": "force"
+   }
+  ],
+  "mi54": [
+   {
+    "gid": "seat",
+    "rule": "force"
+   },
+   {
+    "gid": "course",
+    "rule": "optional"
+   },
+   {
+    "gid": "tg_74e3f97d",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_d1687bbf",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_8d52bc35",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_136b6f1e",
+    "rule": "force"
+   }
+  ],
+  "mi79": [
+   {
+    "gid": "seat",
+    "rule": "force"
+   },
+   {
+    "gid": "course",
+    "rule": "optional"
+   },
+   {
+    "gid": "tg_0943afe3",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_8d52bc35",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_136b6f1e",
+    "rule": "force"
+   }
+  ],
+  "mi63": [
+   {
+    "gid": "seat",
+    "rule": "force"
+   },
+   {
+    "gid": "course",
+    "rule": "optional"
+   },
+   {
+    "gid": "tg_8d52bc35",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_136b6f1e",
+    "rule": "force"
+   }
+  ],
+  "mi90": [
+   {
+    "gid": "seat",
+    "rule": "force"
+   },
+   {
+    "gid": "course",
+    "rule": "optional"
+   },
+   {
+    "gid": "tg_8d52bc35",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_136b6f1e",
+    "rule": "force"
+   }
+  ],
+  "tst_38a0ddcd": [
+   {
+    "gid": "seat",
+    "rule": "force"
+   },
+   {
+    "gid": "course",
+    "rule": "optional"
+   },
+   {
+    "gid": "tg_8d52bc35",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_136b6f1e",
+    "rule": "force"
+   }
+  ],
+  "tst_9176038c": [
+   {
+    "gid": "seat",
+    "rule": "force"
+   },
+   {
+    "gid": "course",
+    "rule": "optional"
+   },
+   {
+    "gid": "tg_8d52bc35",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_136b6f1e",
+    "rule": "force"
+   }
+  ],
+  "tst_b3cc58e0": [
+   {
+    "gid": "seat",
+    "rule": "force"
+   },
+   {
+    "gid": "course",
+    "rule": "optional"
+   },
+   {
+    "gid": "tg_8d52bc35",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_136b6f1e",
+    "rule": "force"
+   }
+  ],
+  "tst_57351374": [
+   {
+    "gid": "seat",
+    "rule": "force"
+   },
+   {
+    "gid": "course",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_ab589ce3",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_d3bf843d",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_8d52bc35",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_136b6f1e",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_a91455be",
+    "rule": "force"
+   }
+  ],
+  "mi26": [
+   {
+    "gid": "seat",
+    "rule": "force"
+   },
+   {
+    "gid": "course",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_ab589ce3",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_d3bf843d",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_8d52bc35",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_136b6f1e",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_a91455be",
+    "rule": "force"
+   }
+  ],
+  "tst_d594fcf5": [
+   {
+    "gid": "seat",
+    "rule": "force"
+   },
+   {
+    "gid": "course",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_ab589ce3",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_d3bf843d",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_8d52bc35",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_136b6f1e",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_a91455be",
+    "rule": "force"
+   }
+  ],
+  "tst_b1fdad58": [
+   {
+    "gid": "seat",
+    "rule": "force"
+   },
+   {
+    "gid": "course",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_ab589ce3",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_d3bf843d",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_8d52bc35",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_136b6f1e",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_a91455be",
+    "rule": "force"
+   }
+  ],
+  "tst_f45e4297": [
+   {
+    "gid": "seat",
+    "rule": "force"
+   },
+   {
+    "gid": "course",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_ab589ce3",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_d3bf843d",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_8d52bc35",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_136b6f1e",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_a91455be",
+    "rule": "force"
+   }
+  ],
+  "tst_1b543b7e": [
+   {
+    "gid": "seat",
+    "rule": "force"
+   },
+   {
+    "gid": "course",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_ab589ce3",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_d3bf843d",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_8d52bc35",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_136b6f1e",
+    "rule": "force"
+   },
+   {
+    "gid": "tg_a91455be",
+    "rule": "force"
+   }
+  ]
+ },
+ "categories": {
+  "parents": {
+   "Breakfast Sandwiches": "Breakfast",
+   "Pre-Fixe Sunday Supper": "Dinner",
+   "Breads": "Dinner",
+   "Plates": "Dinner",
+   "Happy Hour": "Dinner",
+   "Cheese": "Dinner",
+   "Charcuterie": "Dinner",
+   "Dessert": "Dinner",
+   "Sides": "Lunch",
+   "Specialty Drinks": "Cafe",
+   "Coffee": "Cafe",
+   "Tea": "Cafe",
+   "Cafe Bites": "Cafe",
+   "Specials": "Cafe",
+   "Juice": "Cafe",
+   "Specialty": "Cocktails",
+   "Non-Alcoholic": "Cocktails",
+   "Classic": "Cocktails",
+   "Brunch": "Cocktails",
+   "Small Sips": "Cocktails",
+   "Bennys": "Brunch",
+   "BTG": "Wine",
+   "HH Half Bottles": "Wine",
+   "Bottle Red": "Wine",
+   "Bottle White": "Wine",
+   "Bottle Sparkling & Contact": "Wine",
+   "Corkage Fee": "Wine",
+   "Beer": "Beer & Cider",
+   "Cider": "Beer & Cider",
+   "Soft Drinks": "N/A & Hemp",
+   "Hemp Cans": "N/A & Hemp",
+   "NA Spirits": "N/A & Hemp",
+   "Agave": "Spirits",
+   "Amari & Aperitivo": "Spirits",
+   "Bourbon": "Spirits",
+   "Brandy": "Spirits",
+   "Cane": "Spirits",
+   "Featured": "Spirits",
+   "Gin & Botanicals": "Spirits",
+   "Liqueur & Vermouth": "Spirits",
+   "Rye": "Spirits",
+   "Single Malt+": "Spirits",
+   "Vodka": "Spirits"
+  }
+ },
+ "pourCats": {
+  "pb43": {
+   "cats": [
+    "Single Malt+"
+   ],
+   "primary": "Single Malt+"
+  },
+  "pb26": {
+   "cats": [
+    "Rye"
+   ],
+   "primary": "Rye"
+  },
+  "pb27": {
+   "cats": [
+    "Rye"
+   ],
+   "primary": "Rye"
+  },
+  "pb30": {
+   "cats": [
+    "Rye"
+   ],
+   "primary": "Rye"
+  },
+  "pb5": {
+   "cats": [
+    "Bourbon"
+   ],
+   "primary": "Bourbon"
+  },
+  "pb11": {
+   "cats": [
+    "Bourbon"
+   ],
+   "primary": "Bourbon"
+  },
+  "pb31": {
+   "cats": [
+    "Rye"
+   ],
+   "primary": "Rye"
+  },
+  "pb20": {
+   "cats": [
+    "Bourbon"
+   ],
+   "primary": "Bourbon"
+  },
+  "pb12": {
+   "cats": [
+    "Bourbon"
+   ],
+   "primary": "Bourbon"
+  },
+  "pb13": {
+   "cats": [
+    "Bourbon"
+   ],
+   "primary": "Bourbon"
+  },
+  "pb35": {
+   "cats": [
+    "Rye"
+   ],
+   "primary": "Rye"
+  },
+  "pb14": {
+   "cats": [
+    "Bourbon"
+   ],
+   "primary": "Bourbon"
+  },
+  "pb51": {
+   "cats": [
+    "Single Malt+"
+   ],
+   "primary": "Single Malt+"
+  },
+  "pb52": {
+   "cats": [
+    "Single Malt+"
+   ],
+   "primary": "Single Malt+"
+  },
+  "pb19": {
+   "cats": [
+    "Bourbon"
+   ],
+   "primary": "Bourbon"
+  },
+  "pb57": {
+   "cats": [
+    "Gin & Botanicals"
+   ],
+   "primary": "Gin & Botanicals"
+  },
+  "pb67": {
+   "cats": [
+    "Gin & Botanicals"
+   ],
+   "primary": "Gin & Botanicals"
+  },
+  "pb58": {
+   "cats": [
+    "Gin & Botanicals"
+   ],
+   "primary": "Gin & Botanicals"
+  },
+  "pb62": {
+   "cats": [
+    "Gin & Botanicals"
+   ],
+   "primary": "Gin & Botanicals"
+  },
+  "pb66": {
+   "cats": [
+    "Gin & Botanicals"
+   ],
+   "primary": "Gin & Botanicals"
+  },
+  "pb70": {
+   "cats": [
+    "Brandy"
+   ],
+   "primary": "Brandy"
+  },
+  "pb71": {
+   "cats": [
+    "Brandy"
+   ],
+   "primary": "Brandy"
+  },
+  "pb72": {
+   "cats": [
+    "Brandy"
+   ],
+   "primary": "Brandy"
+  },
+  "pb73": {
+   "cats": [
+    "Brandy"
+   ],
+   "primary": "Brandy"
+  },
+  "pb74": {
+   "cats": [
+    "Brandy"
+   ],
+   "primary": "Brandy"
+  },
+  "pb75": {
+   "cats": [
+    "Brandy"
+   ],
+   "primary": "Brandy"
+  },
+  "pb86": {
+   "cats": [
+    "Cane"
+   ],
+   "primary": "Cane"
+  },
+  "pb87": {
+   "cats": [
+    "Cane"
+   ],
+   "primary": "Cane"
+  },
+  "pb95": {
+   "cats": [
+    "Agave"
+   ],
+   "primary": "Agave"
+  },
+  "pb239": {
+   "cats": [
+    "NA Spirits"
+   ],
+   "primary": "NA Spirits"
+  },
+  "pb240": {
+   "cats": [
+    "NA Spirits"
+   ],
+   "primary": "NA Spirits"
+  },
+  "pb238": {
+   "cats": [
+    "NA Spirits"
+   ],
+   "primary": "NA Spirits"
+  },
+  "pb96": {
+   "cats": [
+    "Amari & Aperitivo"
+   ],
+   "primary": "Amari & Aperitivo"
+  },
+  "pb98": {
+   "cats": [
+    "Amari & Aperitivo"
+   ],
+   "primary": "Amari & Aperitivo"
+  },
+  "pb99": {
+   "cats": [
+    "Amari & Aperitivo"
+   ],
+   "primary": "Amari & Aperitivo"
+  },
+  "pb100": {
+   "cats": [
+    "Amari & Aperitivo"
+   ],
+   "primary": "Amari & Aperitivo"
+  },
+  "pb104": {
+   "cats": [
+    "Amari & Aperitivo"
+   ],
+   "primary": "Amari & Aperitivo"
+  },
+  "pb105": {
+   "cats": [
+    "Amari & Aperitivo"
+   ],
+   "primary": "Amari & Aperitivo"
+  },
+  "pb106": {
+   "cats": [
+    "Amari & Aperitivo"
+   ],
+   "primary": "Amari & Aperitivo"
+  },
+  "pb111": {
+   "cats": [
+    "Amari & Aperitivo"
+   ],
+   "primary": "Amari & Aperitivo"
+  },
+  "pb112": {
+   "cats": [
+    "Amari & Aperitivo"
+   ],
+   "primary": "Amari & Aperitivo"
+  },
+  "pb117": {
+   "cats": [
+    "Amari & Aperitivo"
+   ],
+   "primary": "Amari & Aperitivo"
+  },
+  "pb118": {
+   "cats": [
+    "Amari & Aperitivo"
+   ],
+   "primary": "Amari & Aperitivo"
+  },
+  "pb124": {
+   "cats": [
+    "Liqueur & Vermouth"
+   ],
+   "primary": "Liqueur & Vermouth"
+  },
+  "pb128": {
+   "cats": [
+    "Liqueur & Vermouth"
+   ],
+   "primary": "Liqueur & Vermouth"
+  },
+  "pb129": {
+   "cats": [
+    "Liqueur & Vermouth"
+   ],
+   "primary": "Liqueur & Vermouth"
+  },
+  "pb138": {
+   "cats": [
+    "Dessert"
+   ],
+   "primary": "Dessert"
+  },
+  "pb154": {
+   "cats": [
+    "Liqueur & Vermouth"
+   ],
+   "primary": "Liqueur & Vermouth"
+  },
+  "pb153": {
+   "cats": [
+    "Liqueur & Vermouth"
+   ],
+   "primary": "Liqueur & Vermouth"
+  },
+  "pb150": {
+   "cats": [
+    "Liqueur & Vermouth"
+   ],
+   "primary": "Liqueur & Vermouth"
+  },
+  "pb149": {
+   "cats": [
+    "Liqueur & Vermouth"
+   ],
+   "primary": "Liqueur & Vermouth"
+  },
+  "pb155": {
+   "cats": [
+    "BTG"
+   ],
+   "primary": "BTG"
+  },
+  "pb206": {
+   "cats": [
+    "Bottle Sparkling & Contact"
+   ],
+   "primary": "Bottle Sparkling & Contact"
+  },
+  "pb156": {
+   "cats": [
+    "BTG"
+   ],
+   "primary": "BTG"
+  },
+  "pb173": {
+   "cats": [
+    "Bottle White"
+   ],
+   "primary": "Bottle White"
+  },
+  "pb203": {
+   "cats": [
+    "Bottle Sparkling & Contact"
+   ],
+   "primary": "Bottle Sparkling & Contact"
+  },
+  "pb179": {
+   "cats": [
+    "Bottle White"
+   ],
+   "primary": "Bottle White"
+  },
+  "pb195": {
+   "cats": [
+    "Bottle Sparkling & Contact"
+   ],
+   "primary": "Bottle Sparkling & Contact"
+  },
+  "pb168": {
+   "cats": [
+    "Bottle Red"
+   ],
+   "primary": "Bottle Red"
+  },
+  "pb207": {
+   "cats": [
+    "Bottle Sparkling & Contact"
+   ],
+   "primary": "Bottle Sparkling & Contact"
+  },
+  "pb208": {
+   "cats": [
+    "Dessert"
+   ],
+   "primary": "Dessert"
+  },
+  "pb209": {
+   "cats": [
+    "Dessert"
+   ],
+   "primary": "Dessert"
+  },
+  "pb254": {
+   "cats": [
+    "Soft Drinks"
+   ],
+   "primary": "Soft Drinks"
+  }
+ }
+}

@@ -6,6 +6,7 @@
  */
 import { useCallback, useMemo, useRef, useState } from 'react';
 import { LibraryService } from './library/service';
+import { applyToastImport, TOAST_MARKER } from './library/toastImport';
 import type { LibraryData } from './library/types';
 import { RegisterService } from './register/service';
 import { LocalStorageKV } from './storage/kv';
@@ -41,7 +42,15 @@ export function App() {
   const { service, log } = useMemo(() => {
     const store = new LocalLibraryStore(kv);
     const eventLog = new LocalEventLog(kv);
-    return { service: new LibraryService(store, eventLog), log: eventLog };
+    const svc = new LibraryService(store, eventLog);
+    // one-time menu sync: the Toast import publishes as a normal revision,
+    // so it shows in History and can be restored past like any publish
+    const published = svc.published();
+    if (published.settings.importMarker !== TOAST_MARKER) {
+      svc.publish(applyToastImport(published), { user: null });
+      saveWorking(kv, svc.draft());
+    }
+    return { service: svc, log: eventLog };
   }, [kv]);
 
   const [working, setWorkingState] = useState<LibraryData>(() => loadWorking(kv) ?? service.draft());

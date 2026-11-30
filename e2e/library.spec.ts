@@ -69,15 +69,16 @@ test('history keeps every publish and restores an old revision as a new one', as
   await expect(page.getByText('Published · no pending changes')).toBeVisible();
 
   await page.getByRole('button', { name: 'History' }).click();
-  await expect(page.getByText('#2')).toBeVisible();
+  // the Toast import already published revision 2 at first boot
+  await expect(page.getByText('#3')).toBeVisible();
   await expect(page.getByText('#1')).toBeVisible();
-  // restore revision 1 → published as revision 3, with a revert badge
+  // restore revision 1 → published as revision 4, with a revert badge
   await page.getByRole('listitem').filter({ hasText: '#1' }).getByRole('button', { name: 'Restore' }).click();
   await page.getByRole('button', { name: 'Restore', exact: true }).click();
   // the history panel reopens on its own once the confirm clears
-  const rev3 = page.getByRole('listitem').filter({ hasText: '#3' });
-  await expect(rev3).toContainText('revert');
-  await expect(rev3).toContainText('current');
+  const rev4 = page.getByRole('listitem').filter({ hasText: '#4' });
+  await expect(rev4).toContainText('revert');
+  await expect(rev4).toContainText('current');
   await openBankNote(page);
   await expect(page.getByLabel('Frontline $')).toHaveValue('21.7');
 });

@@ -14,6 +14,8 @@ export interface ModGroupItem {
 
 export interface ModGroup {
   id: string;
+  /** Toast guid, for joining to Toast sales exports */
+  toast?: string;
   /** Seats and Course are built-in groups (SPEC §7) */
   kind?: 'seat' | 'course';
   name: string;
@@ -42,6 +44,8 @@ export interface ModsConfig {
 export interface LibrarySettings {
   /** the ring-in unit (SPEC §5 Units) */
   unit: VolumeUnit;
+  /** the last applied menu import (e.g. a Toast export marker) */
+  importMarker?: string;
   /** category → parent category */
   parents: Record<string, string>;
   hh: HHConfig;

@@ -46,6 +46,8 @@ export interface HHSetting {
 
 interface ProductBase {
   id: string;
+  /** Toast guid, for joining to Toast sales exports (data/toast/README.md) */
+  toast?: string;
   name: string;
   /** category tags; a product can be in several (SPEC §4) */
   cats: string[];
