@@ -26,6 +26,7 @@ export function RegisterPage() {
   const [sel, setSel] = useState<string | null>(null);
   const [qty, setQty] = useState(1);
   const [ask, setAsk] = useState<{ lineId: string; ask: NonNullable<HHQuote['ask']>; name: string } | null>(null);
+  const [autoOpen, setAutoOpen] = useState<string | null>(null);
 
   const subs = lib.categories.filter((c) => parents[c] === cat);
   const active = sub || cat;
@@ -35,11 +36,15 @@ export function RegisterPage() {
   );
   const selected = sel ? lib.products.find((p) => p.id === sel) : null;
 
-  const rung = (r: { line: { id: string }; ask?: HHQuote['ask'] } | null, name: string) => {
+  const rung = (r: { line: { id: string; pid: string }; ask?: HHQuote['ask'] } | null, name: string) => {
     if (!r) return;
     setQty(1);
     setSel(null);
     if (r.ask) setAsk({ lineId: r.line.id, ask: r.ask, name });
+    // the modifier screen opens automatically when a required or
+    // shown-automatically group applies (SPEC §8; prototype addLine, 1704)
+    const p = reg.svc.product(r.line.pid);
+    if (p && reg.svc.effectiveGroups(p).some((a) => a.rule !== 'optional')) setAutoOpen(r.line.id);
     reg.bump();
   };
 
@@ -98,7 +103,7 @@ export function RegisterPage() {
         )}
       </section>
       <aside className="regside">
-        <Ticket />
+        <Ticket autoOpenLine={autoOpen} onAutoOpened={() => setAutoOpen(null)} />
       </aside>
       {ask ? (
         <div className="modalbg">

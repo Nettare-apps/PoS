@@ -76,10 +76,23 @@ test('send asks which courses go now; the table turns blue; close posts and clea
   await expect(page.locator('.evlist').getByText('close_tab').first()).toBeVisible();
 });
 
+test('a required/shown-automatically group opens the modifier screen right after ring-in', async ({ page }) => {
+  await page.getByRole('button', { name: 'Quick ticket' }).click();
+  await page.getByRole('button', { name: 'Cocktails', exact: true }).click();
+  await page.locator('.pgrid').getByRole('button', { name: /^Spritz/ }).click();
+  // Cocktails carry Seats as "shown automatically": no tap on the line needed
+  await expect(page.getByRole('heading', { name: /Seats/ })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Share (table)' })).toBeVisible();
+  await page.getByRole('button', { name: /^Done/ }).click();
+  await expect(page.locator('.lines')).toContainText('Spritz');
+});
+
 test('a quick ticket rings and closes like a tab without a table', async ({ page }) => {
   await page.getByRole('button', { name: 'Quick ticket' }).click();
   await page.getByRole('button', { name: 'Cocktails', exact: true }).click();
   await page.locator('.pgrid').getByRole('button', { name: /^Spritz/ }).click();
+  // the Seats group (shown automatically) opens; skippable, so Done is enabled
+  await page.getByRole('button', { name: /^Done/ }).click();
   await expect(page.locator('.lines')).toContainText('Spritz');
   await page.getByRole('button', { name: 'Close', exact: true }).click();
   await expect(page.getByRole('button', { name: 'Quick ticket' })).toBeVisible();

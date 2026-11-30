@@ -3,18 +3,26 @@
  * fire with the course prompt, the KDS-test fulfil, totals and Close.
  * One check per tab in milestone 2 — splitting is milestone 3.
  */
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { formatCents } from '../../engine/money';
 import { isSent, lineTotal, modsTotal } from '../../register/service';
 import type { Line } from '../../register/types';
 import { staffName } from '../ctx';
 import { useReg } from './ctx';
 
-export function Ticket() {
+export function Ticket(props: { autoOpenLine?: string | null; onAutoOpened?: () => void } = {}) {
   const reg = useReg();
   const tab = reg.svc.tab(reg.activeTab!);
   const [selLine, setSelLine] = useState<string | null>(null);
   const [modsFor, setModsFor] = useState<string | null>(null);
+  useEffect(() => {
+    if (props.autoOpenLine) {
+      setModsFor(props.autoOpenLine);
+      setSelLine(props.autoOpenLine);
+      props.onAutoOpened?.();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [props.autoOpenLine]);
   const [coursePrompt, setCoursePrompt] = useState<null | { mode: 'send' | 'stay'; courses: string[]; sel: string[] }>(null);
   const [closeNote, setCloseNote] = useState('');
   if (!tab) return null;
