@@ -44,6 +44,45 @@ export interface Line {
   entryUnit?: VolumeUnit;
   entry?: number;
   repeatOf?: string;
+  adj?: Adjustment;
+  adjDenied?: { kind: Adjustment['kind']; by: string; at: string };
+}
+
+/**
+ * A removal on a line (SPEC §4/§10): void = never made (no depletion),
+ * comp = made ($0, depletes), discount = struck-through price. Pending
+ * removals keep the line at full price until a manager decides.
+ */
+export interface Adjustment {
+  kind: 'discount' | 'comp' | 'void';
+  reason: string;
+  note: string;
+  /** percent for % discounts */
+  pct: number | null;
+  /** cents for $ discounts */
+  amt: Cents | null;
+  /** false only for voids: never made, never depletes */
+  made: boolean;
+  by: string;
+  at: string;
+  state: 'pending' | 'applied';
+  approvedBy?: string;
+  approvedAt?: string;
+  reqId?: string;
+}
+
+/** An approval-queue entry (SPEC §4 Request). */
+export interface RemovalRequest {
+  id: string;
+  tabId: string;
+  lineIds: string[];
+  kind: Adjustment['kind'];
+  reason: string;
+  note: string;
+  pct: number | null;
+  amt: Cents | null;
+  by: string;
+  at: string;
 }
 
 export interface Check {

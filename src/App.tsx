@@ -19,8 +19,10 @@ import {
   saveUser,
   saveWorking,
 } from './storage/local';
+import { isManager } from './register/staff';
 import { ActivityPage } from './ui/ActivityPage';
 import { Ctx, STAFF, staffName, type AppCtx } from './ui/ctx';
+import { ApprovalsModal } from './ui/register/Approvals';
 import { HHTab } from './ui/HHTab';
 import { ModsTab } from './ui/ModsTab';
 import { ProductsTab } from './ui/ProductsTab';
@@ -49,6 +51,7 @@ export function App() {
   const [tab, setTab] = useState<LibTab>('products');
   const [activeTab, setActiveTab] = useState<string | null>(null);
   const [pendingLeave, setPendingLeave] = useState<null | (() => void)>(null);
+  const [approvalsOpen, setApprovalsOpen] = useState(false);
 
   const workingRef = useRef(working);
   const setWorking = (d: LibraryData) => {
@@ -88,6 +91,11 @@ export function App() {
       log.append('clock_in', { user: pin });
     }
     setView('floor');
+    // the queue opens automatically for a manager when anything is waiting (SPEC §10)
+    if (isManager(pin) && reg.requests.length) {
+      log.append('approvals_open', { user: pin }, { waiting: reg.requests.length });
+      setApprovalsOpen(true);
+    }
   };
 
   const lock = () => {
@@ -201,6 +209,11 @@ export function App() {
             <span className="who muted">
               {staffName(user)} ({STAFF.find((s) => s.pin === user)?.role})
             </span>
+            {isManager(user) && reg.requests.length ? (
+              <button className="btn sm" onClick={() => setApprovalsOpen(true)}>
+                Approvals {reg.requests.length}
+              </button>
+            ) : null}
             <button className="btn sm" onClick={lock}>
               Lock
             </button>
@@ -235,6 +248,7 @@ export function App() {
               <FloorPage key={version} />
             )}
           </main>
+          {approvalsOpen ? <ApprovalsModal onClose={() => setApprovalsOpen(false)} /> : null}
           {pendingLeave ? (
             <div className="modalbg">
               <div className="modal" role="dialog" aria-modal="true">

@@ -68,7 +68,7 @@ export function FloorPage() {
             <li key={t.id}>
               <button onClick={() => reg.openRegister(t.id)}>
                 <span>
-                  <b>{t.table ? `Table ${t.table}` : t.name || t.area}</b>{' '}
+                  <b>{t.table ? `Table ${t.table}${t.name ? ` · ${t.name}` : ''}` : t.name || t.area}</b>{' '}
                   <span className="muted">
                     {staffName(t.server)} · {t.guests}g
                   </span>

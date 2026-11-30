@@ -14,13 +14,14 @@ import type { VolumeUnit } from '../engine/units';
 import type { EventLog } from '../events/log';
 import type { LibraryData, ModAssignment, ModGroup } from '../library/types';
 import { lowestTable, seedFloor } from './floor';
-import type { Floor, Line, LineStatus, Tab } from './types';
+import { isManager } from './staff';
+import type { Adjustment, Floor, Line, LineStatus, RemovalRequest, Tab } from './types';
 
 export interface RegisterPorts {
   published: () => LibraryData;
   log: EventLog;
-  loadTabs: () => { tabs: Tab[]; seq: number } | null;
-  saveTabs: (state: { tabs: Tab[]; seq: number }) => void;
+  loadTabs: () => { tabs: Tab[]; seq: number; requests?: RemovalRequest[] } | null;
+  saveTabs: (state: { tabs: Tab[]; seq: number; requests: RemovalRequest[] }) => void;
   loadInv: () => Record<string, number>;
   saveInv: (inv: Record<string, number>) => void;
   clock?: () => Date;
@@ -35,6 +36,7 @@ export interface RingResult {
 
 export class RegisterService {
   tabs: Tab[];
+  requests: RemovalRequest[];
   private seq: number;
   private clock: () => Date;
   private newId: () => string;
@@ -42,6 +44,7 @@ export class RegisterService {
   constructor(private ports: RegisterPorts) {
     const stored = ports.loadTabs();
     this.tabs = stored?.tabs ?? [];
+    this.requests = stored?.requests ?? [];
     this.seq = stored?.seq ?? 0;
     this.clock = ports.clock ?? (() => new Date());
     let n = 0;
@@ -49,7 +52,7 @@ export class RegisterService {
   }
 
   private persist() {
-    this.ports.saveTabs({ tabs: this.tabs, seq: this.seq });
+    this.ports.saveTabs({ tabs: this.tabs, seq: this.seq, requests: this.requests });
   }
 
   private lib() {
@@ -462,14 +465,175 @@ export class RegisterService {
     });
   }
 
+  // ---- removals: discount, comp, void (SPEC §10) ----
+
+  /** Unsent items offer Delete, Discount, Comp; sent items Discount, Comp, Void. */
+  removeOptions(line: Line): ('delete' | 'discount' | 'comp' | 'void')[] {
+    return isSent(line) ? ['discount', 'comp', 'void'] : ['delete', 'discount', 'comp'];
+  }
+
+  /** Delete an unsent item: nothing was made, no approval needed. */
+  deleteUnsent(tabId: string, user: string, lineId: string) {
+    const tab = this.tab(tabId);
+    const line = tab?.lines.find((l) => l.id === lineId);
+    if (!tab || !line || isSent(line) || line.adj) return;
+    tab.lines = tab.lines.filter((l) => l !== line);
+    this.persist();
+    this.ports.log.append('remove_unsent', { user, tab: tabId }, {
+      pid: line.pid,
+      line: line.label,
+      qty: line.qty,
+      total: lineGross(line),
+    });
+  }
+
+  private buildAdj(user: string, spec: RemovalSpec): Adjustment {
+    return {
+      kind: spec.kind,
+      reason: spec.reason,
+      note: spec.note ?? '',
+      pct: spec.kind === 'discount' ? (spec.pct ?? null) : null,
+      amt: spec.kind === 'discount' && !spec.pct ? (spec.amt ?? null) : null,
+      made: spec.kind !== 'void',
+      by: user,
+      at: this.now(),
+      state: 'pending',
+    };
+  }
+
+  /**
+   * Apply a removal now, under someone with permission — the actor, or a
+   * manager whose code was entered on the spot ('code').
+   */
+  applyRemoval(tabId: string, actor: string, lineId: string, spec: RemovalSpec, approver: string, how: 'self' | 'code'): boolean {
+    const tab = this.tab(tabId);
+    const line = tab?.lines.find((l) => l.id === lineId);
+    if (!tab || !line || line.adj || !isManager(approver)) return false;
+    line.adj = { ...this.buildAdj(actor, spec), state: 'applied', approvedBy: approver, approvedAt: this.now() };
+    delete line.adjDenied;
+    this.persist();
+    this.ports.log.append('adjust_' + spec.kind, { user: actor, tab: tabId }, {
+      how,
+      approvedBy: approver,
+      reason: spec.reason,
+      note: spec.note || null,
+      pct: line.adj.pct,
+      amt: line.adj.amt,
+      lines: [{ pid: line.pid, line: line.label, qty: line.qty, gross: lineGross(line), off: adjOff(line.adj, lineGross(line)), sent: isSent(line) }],
+    });
+    return true;
+  }
+
+  /** Queue a removal for any manager; the item stays at full price, pending. */
+  requestRemoval(tabId: string, user: string, lineId: string, spec: RemovalSpec) {
+    const tab = this.tab(tabId);
+    const line = tab?.lines.find((l) => l.id === lineId);
+    if (!tab || !line || line.adj) return;
+    const id = 'r' + this.newId();
+    this.requests.push({
+      id,
+      tabId,
+      lineIds: [lineId],
+      kind: spec.kind,
+      reason: spec.reason,
+      note: spec.note ?? '',
+      pct: spec.kind === 'discount' ? (spec.pct ?? null) : null,
+      amt: spec.kind === 'discount' && !spec.pct ? (spec.amt ?? null) : null,
+      by: user,
+      at: this.now(),
+    });
+    line.adj = { ...this.buildAdj(user, spec), reqId: id };
+    delete line.adjDenied;
+    this.persist();
+    this.ports.log.append('adjust_request', { user, tab: tabId }, {
+      req: id,
+      kind: spec.kind,
+      reason: spec.reason,
+      note: spec.note || null,
+      lines: [{ pid: line.pid, line: line.label, qty: line.qty, gross: lineGross(line) }],
+    });
+  }
+
+  /** Anyone can cancel a pending request; only managers approve (2026-10-27). */
+  cancelRequest(user: string, reqId: string) {
+    const q = this.requests.find((x) => x.id === reqId);
+    if (!q) return;
+    const tab = this.tab(q.tabId);
+    for (const id of q.lineIds) {
+      const l = tab?.lines.find((x) => x.id === id);
+      if (l?.adj?.reqId === reqId) delete l.adj;
+    }
+    this.requests = this.requests.filter((x) => x.id !== reqId);
+    this.persist();
+    this.ports.log.append('adjust_request_cancel', { user, tab: q.tabId }, { req: reqId, kind: q.kind });
+  }
+
+  decideRequest(approver: string, reqId: string, approve: boolean) {
+    const q = this.requests.find((x) => x.id === reqId);
+    if (!q || !isManager(approver)) return;
+    const tab = this.tab(q.tabId);
+    const now = this.now();
+    const detail: Record<string, unknown>[] = [];
+    for (const id of q.lineIds) {
+      const line = tab?.lines.find((x) => x.id === id);
+      if (!line) continue;
+      const gross = lineGross(line);
+      if (approve) {
+        if (q.kind === 'void' && !isSent(line) && tab) {
+          // a never-sent void just comes off the check
+          tab.lines = tab.lines.filter((x) => x !== line);
+          detail.push({ pid: line.pid, line: line.label, qty: line.qty, gross, off: gross });
+          continue;
+        }
+        line.adj = { ...line.adj!, state: 'applied', approvedBy: approver, approvedAt: now };
+        detail.push({ pid: line.pid, line: line.label, qty: line.qty, gross, off: adjOff(line.adj, gross) });
+      } else {
+        delete line.adj;
+        line.adjDenied = { kind: q.kind, by: approver, at: now };
+        detail.push({ pid: line.pid, line: line.label, qty: line.qty, gross, off: 0 });
+      }
+    }
+    this.requests = this.requests.filter((x) => x.id !== reqId);
+    this.persist();
+    this.ports.log.append(approve ? 'adjust_approve' : 'adjust_deny', { user: approver, tab: q.tabId }, {
+      req: reqId,
+      kind: q.kind,
+      reason: q.reason,
+      requestedBy: q.by,
+      waitedSec: Math.round((Date.parse(now) - Date.parse(q.at)) / 1000),
+      lines: detail,
+    });
+  }
+
+  /** A manager can undo an applied removal (SPEC §10). */
+  undoRemoval(user: string, tabId: string, lineId: string) {
+    const line = this.tab(tabId)?.lines.find((l) => l.id === lineId);
+    if (!line || line.adj?.state !== 'applied' || !isManager(user)) return;
+    const was = line.adj;
+    delete line.adj;
+    this.persist();
+    this.ports.log.append('adjust_undo', { user, tab: tabId }, { pid: line.pid, line: line.label, kind: was.kind, reason: was.reason });
+  }
+
+  /** Failed manager codes are logged too (SPEC §10). */
+  logCodeFail(user: string, tabId: string | null) {
+    this.ports.log.append('remove_code_fail', { user, tab: tabId });
+  }
+
   // ---- totals and close ----
 
   checkTotals(tabId: string) {
     const tab = this.tab(tabId);
     const ls = tab?.lines ?? [];
     const sub = ls.reduce((a, l) => a + lineTotal(l), 0);
-    const cost = ls.reduce((a, l) => a + l.cost * l.qty * l.part, 0);
+    // voids were never made: their cost never existed
+    const cost = ls.filter((l) => !notMade(l)).reduce((a, l) => a + l.cost * l.qty * l.part, 0);
     return { sub, total: sub, cost, pourPct: sub > 0 ? (cost / sub) * 100 : null };
+  }
+
+  /** Pending removals on the tab: a check can't close while one waits (SPEC §10). */
+  pendingRemovals(tabId: string): number {
+    return this.tab(tabId)?.lines.filter((l) => l.adj?.state === 'pending').length ?? 0;
   }
 
   /**
@@ -481,11 +645,18 @@ export class RegisterService {
   close(tabId: string, user: string): { blocked: string } | { closed: true } {
     const tab = this.tab(tabId);
     if (!tab) return { blocked: 'No such tab.' };
+    const np = this.pendingRemovals(tabId);
+    if (np) {
+      this.ports.log.append('close_blocked_pending', { user, tab: tab.id }, { pending: np });
+      return { blocked: `${np} removal${np === 1 ? ' is' : 's are'} waiting on a manager. Approve or cancel ${np === 1 ? 'it' : 'them'} before closing.` };
+    }
     const unmet = tab.lines.find((l) => this.unmetRequired(l).length);
     if (unmet) return { blocked: `Finish the required modifiers on ${unmet.label || this.product(unmet.pid)?.name} before closing.` };
     const t = this.checkTotals(tabId);
+    const gross = tab.lines.reduce((a, l) => a + lineGross(l), 0);
     const inv = this.ports.loadInv();
-    for (const l of tab.lines) {
+    // voids were never made, so they never deplete; comps and discounts do (SPEC §6)
+    for (const l of tab.lines.filter((l) => !notMade(l))) {
       const n = l.qty * l.part;
       const p = this.product(l.pid);
       if (p && isPour(p)) inv[p.id] = (inv[p.id] ?? 0) - (n * l.ml) / p.size;
@@ -499,13 +670,23 @@ export class RegisterService {
       check: tab.checks[0]?.label ?? 'Check 1',
       checks: tab.checks.length,
       lines: tab.lines.length,
-      sub: t.sub,
-      off: 0,
+      sub: gross,
+      off: gross - t.total,
       total: t.total,
       server: tab.server,
       guests: tab.guests,
       area: tab.area,
-      attribution: tab.lines.map((l) => ({ pid: l.pid, line: l.label, gross: lineTotal(l), own: null, check: null })),
+      attribution: tab.lines.map((l) => {
+        const g = lineGross(l);
+        const own = l.adj?.state === 'applied' ? l.adj : null;
+        return {
+          pid: l.pid,
+          line: l.label,
+          gross: g,
+          own: own ? { kind: own.kind, reason: own.reason, off: adjOff(own, g) } : null,
+          check: null,
+        };
+      }),
     });
     this.tabs = this.tabs.filter((x) => x.id !== tab.id);
     this.persist();
@@ -516,6 +697,7 @@ export class RegisterService {
   openMl(pid: string): number {
     return this.tabs
       .flatMap((t) => t.lines)
+      .filter((l) => !notMade(l))
       .reduce((a, l) => {
         const direct = l.pid === pid ? l.ml : 0;
         const linked = l.deplete.filter((d) => d.pid === pid).reduce((x, d) => x + d.ml, 0);
@@ -530,12 +712,44 @@ export class RegisterService {
   }
 }
 
+export interface RemovalSpec {
+  kind: Adjustment['kind'];
+  reason: string;
+  note?: string;
+  pct?: number | null;
+  amt?: Cents | null;
+}
+
+/** Preset reasons per kind (SPEC §10; first drafts, review with staff). */
+export const ADJ_REASONS: Record<Adjustment['kind'], string[]> = {
+  discount: ['Regular / industry', 'Service recovery', 'Promo', 'Price correction', 'Other'],
+  comp: ['Service recovery', 'Quality / sent back', 'Wrong item made', 'Walkout', 'Staff drink', 'Manager guest', 'Tasting / promo', 'Other'],
+  void: ['Rung in error', 'Duplicate ring', 'Wrong check', 'Guest changed mind', 'Other'],
+};
+
+export const DISCOUNT_PCTS = [10, 15, 20, 25, 50];
+
 export const isSent = (l: Line): boolean => l.status === 'fired' || l.status === 'done';
 
 export const modsTotal = (l: Line): Cents => l.mods.reduce((a, m) => a + m.price, 0);
 
-/** Line total = (price + modifier prices) × qty × part (SPEC §4); cents. */
-export const lineTotal = (l: Line): Cents => Math.round((l.price + modsTotal(l)) * l.qty * l.part);
+/** Line gross before any removal = (price + modifier prices) × qty × part; cents. */
+export const lineGross = (l: Line): Cents => Math.round((l.price + modsTotal(l)) * l.qty * l.part);
+
+/**
+ * What a removal takes off a gross, in cents, rounded per line (Q8:
+ * largest-remainder allocation applies when a CHECK-level amount is split
+ * across lines — milestone 3's check discounts). Comps and voids take it all.
+ */
+export const adjOff = (a: Adjustment, gross: Cents): Cents =>
+  a.kind === 'discount' ? Math.min(gross, a.pct ? Math.round((gross * a.pct) / 100) : (a.amt ?? 0)) : gross;
+
+/** Pending removals keep the line at full price (SPEC §10). */
+export const lineTotal = (l: Line): Cents =>
+  lineGross(l) - (l.adj?.state === 'applied' ? adjOff(l.adj, lineGross(l)) : 0);
+
+/** Applied void: never made — no depletion, no cost (SPEC §10). */
+export const notMade = (l: Line): boolean => l.adj?.state === 'applied' && l.adj.kind === 'void' && !l.adj.made;
 
 export const servingLabel = (s: Serving): string => s.label ?? `${s.qty} ${s.unit}`;
 

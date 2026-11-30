@@ -5,10 +5,12 @@
  */
 import { useEffect, useState } from 'react';
 import { formatCents } from '../../engine/money';
-import { isSent, lineTotal, modsTotal } from '../../register/service';
+import { isSent, lineGross, lineTotal, modsTotal } from '../../register/service';
+import { isManager } from '../../register/staff';
 import type { Line } from '../../register/types';
 import { staffName } from '../ctx';
 import { useReg } from './ctx';
+import { RemoveFlow } from './RemoveFlow';
 
 export function Ticket(props: { autoOpenLine?: string | null; onAutoOpened?: () => void } = {}) {
   const reg = useReg();
@@ -25,6 +27,7 @@ export function Ticket(props: { autoOpenLine?: string | null; onAutoOpened?: () 
   }, [props.autoOpenLine]);
   const [coursePrompt, setCoursePrompt] = useState<null | { mode: 'send' | 'stay'; courses: string[]; sel: string[] }>(null);
   const [closeNote, setCloseNote] = useState('');
+  const [removeFor, setRemoveFor] = useState<string | null>(null);
   if (!tab) return null;
   const t = reg.svc.checkTotals(tab.id);
   const heldCourses = [...new Set(tab.lines.filter((l) => l.status === 'held' && l.course).map((l) => l.course!))];
@@ -59,11 +62,16 @@ export function Ticket(props: { autoOpenLine?: string | null; onAutoOpened?: () 
         <button className="btn sm tofloor" onClick={reg.toFloor}>
           ← Floor
         </button>
-        <h2>{tab.table ? `Table ${tab.table}` : tab.name || tab.area}</h2>
+        <h2>{tab.table ? `Table ${tab.table}${tab.name ? ` · ${tab.name}` : ''}` : tab.name || tab.area}</h2>
       </div>
       <p className="muted tmeta">
         {staffName(tab.server)} · {tab.guests} guest{tab.guests === 1 ? '' : 's'} · {tab.area} · {tab.lines.length} item{tab.lines.length === 1 ? '' : 's'}
       </p>
+      {tab.notes ? (
+        <p className="tnote">
+          <span className="lbl">Notes</span> {tab.notes}
+        </p>
+      ) : null}
       {modsLine ? (
         <ModsScreen
           line={modsLine}
@@ -71,6 +79,7 @@ export function Ticket(props: { autoOpenLine?: string | null; onAutoOpened?: () 
           // N = the table's standard layout, or the party size if larger (SPEC §8)
           guests={Math.max(tab.guests, ...tab.tables.map((id) => reg.svc.floor().tables.find((t) => t.id === id)?.std ?? 0))}
           onDone={() => setModsFor(null)}
+          onRemove={() => setRemoveFor(modsLine.id)}
         />
       ) : (
         <>
@@ -83,15 +92,20 @@ export function Ticket(props: { autoOpenLine?: string | null; onAutoOpened?: () 
                     {productName(l, reg)} <span className="muted">{l.label}</span>
                     {l.hh ? <span className="badge qe">HH</span> : null}
                     {l.status !== 'new' ? <span className={`badge st${l.status}`}>{l.status}</span> : null}
+                    {l.adj?.state === 'pending' ? <span className="badge rv">{l.adj.kind} pending</span> : null}
+                    {l.adj?.state === 'applied' ? <span className="badge stheld">{l.adj.kind === 'discount' ? (l.adj.pct ? `${l.adj.pct}% off` : `${formatCents(l.adj.amt ?? 0)} off`) : l.adj.kind === 'comp' ? 'comped' : 'voided'}</span> : null}
                   </span>
-                  <span className="num">{formatCents(lineTotal(l))}</span>
+                  <span className="num">
+                    {l.adj?.state === 'applied' ? <s className="muted">{formatCents(lineGross(l))}</s> : null} {formatCents(lineTotal(l))}
+                  </span>
                 </button>
-                {(l.seats.length || l.course || l.mods.length) ? (
+                {(l.seats.length || l.course || l.mods.length || l.adjDenied) ? (
                   <span className="lsub muted">
                     {l.seats.length ? `Seats ${l.seats.join(', ')} · ` : ''}
                     {l.course ? `${courseName(l.course, reg)} · ` : ''}
                     {l.mods.map((m) => m.name).join(', ')}
                     {modsTotal(l) ? ` (+${formatCents(modsTotal(l))})` : ''}
+                    {l.adjDenied ? ` ${l.adjDenied.kind} denied by ${staffName(l.adjDenied.by)}` : ''}
                   </span>
                 ) : null}
               </li>
@@ -135,6 +149,19 @@ export function Ticket(props: { autoOpenLine?: string | null; onAutoOpened?: () 
           </div>
         </>
       )}
+      {removeFor ? (
+        <RemoveFlow
+          line={tab.lines.find((l) => l.id === removeFor)!}
+          name={productName(tab.lines.find((l) => l.id === removeFor)!, reg)}
+          onClose={(changed) => {
+            setRemoveFor(null);
+            if (changed) {
+              setModsFor(null);
+              reg.bump();
+            }
+          }}
+        />
+      ) : null}
       {coursePrompt ? (
         <div className="modalbg">
           <div className="modal" role="dialog" aria-modal="true">
@@ -171,7 +198,7 @@ function courseName(id: string, reg: ReturnType<typeof useReg>): string {
 }
 
 /** Full-page modifier screen: Seats, Course, then groups by rule (SPEC §8). */
-function ModsScreen(props: { line: Line; tab: string; guests: number; onDone: () => void }) {
+function ModsScreen(props: { line: Line; tab: string; guests: number; onDone: () => void; onRemove: () => void }) {
   const reg = useReg();
   const l = props.line;
   const p = reg.svc.product(l.pid);
@@ -187,7 +214,29 @@ function ModsScreen(props: { line: Line; tab: string; guests: number; onDone: ()
 
   return (
     <div className="modscreen">
-      {frozen ? <p className="note">Changes to a sent item go through a void (milestone 3).</p> : null}
+      {l.adj ? (
+        <section className="fs adjinfo">
+          <h3>
+            {l.adj.kind === 'discount' ? (l.adj.pct ? `${l.adj.pct}% discount` : `${formatCents(l.adj.amt ?? 0)} discount`) : l.adj.kind === 'comp' ? 'Comped' : 'Voided'}
+            {l.adj.state === 'pending' ? ' · pending' : ''}
+          </h3>
+          <p className="muted">
+            {l.adj.reason}
+            {l.adj.note ? ` · “${l.adj.note}”` : ''} · asked by {staffName(l.adj.by)}
+            {l.adj.approvedBy ? ` · approved by ${staffName(l.adj.approvedBy)}` : ' · waiting on a manager'}
+          </p>
+          {l.adj.state === 'pending' ? (
+            <button className="btn sm" onClick={() => { reg.svc.cancelRequest(reg.user, l.adj!.reqId!); reg.bump(); }}>
+              Cancel request
+            </button>
+          ) : isManager(reg.user) ? (
+            <button className="btn sm" onClick={() => { reg.svc.undoRemoval(reg.user, props.tab, l.id); reg.bump(); props.onDone(); }}>
+              Undo
+            </button>
+          ) : null}
+        </section>
+      ) : null}
+      {frozen && !l.adj ? <p className="note">Changes to a sent item go through a removal — use Remove below.</p> : null}
       {sorted.map(({ group, rule }) => (
         <section key={group.id} className="fs">
           <h3>
@@ -225,6 +274,11 @@ function ModsScreen(props: { line: Line; tab: string; guests: number; onDone: ()
         </section>
       ))}
       <div className="row-btns">
+        {!l.adj ? (
+          <button className="btn danger" onClick={props.onRemove}>
+            Remove…
+          </button>
+        ) : null}
         <button className="btn pub" disabled={unmet.length > 0} title={unmet.length ? `Answer: ${unmet.map((g) => g.name).join(', ')}` : ''} onClick={props.onDone}>
           Done{unmet.length ? ` (${unmet.map((g) => g.name).join(', ')} required)` : ''}
         </button>
