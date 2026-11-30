@@ -1,0 +1,92 @@
+import type { Cents } from '../engine/money';
+import type { VolumeUnit } from '../engine/units';
+
+/** A rung-in line (SPEC §4). Milestone 2: part is always 1 (splits are M3). */
+export type LineStatus = 'new' | 'held' | 'fired' | 'done';
+
+export interface LineMod {
+  gid: string;
+  id: string;
+  name: string;
+  price: Cents;
+  link: { pid: string; ml: number } | null;
+}
+
+export interface Line {
+  id: string;
+  pid: string;
+  label: string;
+  ml: number;
+  /** per unit, cents */
+  price: Cents;
+  /** theoretical cost per unit, cents */
+  cost: Cents;
+  kind: 'std' | 'custom' | 'item';
+  qty: number;
+  part: number;
+  mods: LineMod[];
+  /** seat numbers, or 'share' for the whole table */
+  seats: (number | 'share')[];
+  course: string | null;
+  deplete: { pid: string; ml: number }[];
+  status: LineStatus;
+  at: string;
+  firedAt?: string;
+  heldAt?: string;
+  doneAt?: string;
+  chk: string;
+  /** happy hour */
+  hh?: { type: string; value: number; from: string; asked?: boolean };
+  basePrice?: Cents;
+  hhWin?: boolean;
+  hhAsked?: 'hh' | 'regular';
+  /** custom pours only: what was typed */
+  entryUnit?: VolumeUnit;
+  entry?: number;
+  repeatOf?: string;
+}
+
+export interface Check {
+  id: string;
+  label: string;
+}
+
+export interface Tab {
+  id: string;
+  no: number;
+  /** the server who opened it (SPEC §13 / 2026-10-27: figures follow the opener) */
+  server: string;
+  tables: string[];
+  /** the lowest table number, for ticketing and KDS; null = no table */
+  table: string | null;
+  guests: number;
+  area: string;
+  name: string;
+  notes: string;
+  allergies: { list: string[]; seats: (number | 'table')[] }[];
+  checks: Check[];
+  cur: string;
+  lines: Line[];
+  openedAt: string;
+}
+
+export interface FloorTable {
+  id: string;
+  label: string;
+  shape: 'rect' | 'round';
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  area: string;
+  min: number;
+  std: number;
+  max: number;
+}
+
+export interface Floor {
+  areas: string[];
+  tables: FloorTable[];
+}
+
+export type TabColor = 'green' | 'blue' | 'orange' | 'red' | 'grey';
