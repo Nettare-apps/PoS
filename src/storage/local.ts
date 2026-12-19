@@ -6,7 +6,8 @@
  *
  * Local limits, stated rather than hidden:
  * - Revision history keeps the most recent LOCAL_HISTORY revisions on this
- *   device (localStorage quota); the real backend keeps 30 days (SPEC §7).
+ *   device (a limit set under the old localStorage quota and left as is);
+ *   the real backend keeps 30 days (SPEC §7).
  * - Tap events (committed:false) older than 30 days are pruned on load —
  *   exactly the discard window Conner set on 2026-10-27. Committed events
  *   are never pruned here.

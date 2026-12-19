@@ -4,12 +4,13 @@
  * There is no Register nav button — the register is reached only from the
  * Floor (SPEC §8). Storage stays on-device until the backend decision.
  */
-import { useCallback, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { LibraryService } from './library/service';
 import { applyToastImport, TOAST_MARKER } from './library/toastImport';
 import type { LibraryData } from './library/types';
 import { RegisterService } from './register/service';
-import { LocalStorageKV } from './storage/kv';
+import type { StorageNotices } from './storage/idb';
+import type { KV } from './storage/kv';
 import {
   LocalEventLog,
   LocalLibraryStore,
@@ -36,9 +37,13 @@ import { RegisterPage } from './ui/register/RegisterPage';
 type View = 'home' | 'floor' | 'register' | 'library' | 'activity';
 type LibTab = 'products' | 'mods' | 'hh';
 
-export function App() {
-  const [storageError, setStorageError] = useState('');
-  const kv = useMemo(() => new LocalStorageKV(setStorageError), []);
+export function App({ kv, notices }: { kv: KV; notices: StorageNotices }) {
+  // storage problems are shown, never swallowed (they can be raised before this mounts)
+  const [storageError, setStorageError] = useState(notices.last);
+  useEffect(() => {
+    setStorageError(notices.last);
+    return notices.listen(setStorageError);
+  }, [notices]);
   const { service, log } = useMemo(() => {
     const store = new LocalLibraryStore(kv);
     const eventLog = new LocalEventLog(kv);

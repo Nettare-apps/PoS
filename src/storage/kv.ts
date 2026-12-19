@@ -1,6 +1,7 @@
 /**
  * A tiny key-value port so the on-device storage adapters can run in the
- * browser (localStorage) and in tests (memory). Values are JSON.
+ * browser (IndexedDB — see idb.ts — or localStorage where that is all there
+ * is) and in tests (memory). Values are JSON.
  */
 export interface KV {
   get<T>(key: string, fallback: T): T;
@@ -27,10 +28,14 @@ export class MemoryKV implements KV {
  * UI — storage problems are flagged, never swallowed into silent data loss.
  */
 export class LocalStorageKV implements KV {
-  constructor(private onError: (message: string) => void = () => {}) {}
+  constructor(
+    private onError: (message: string) => void = () => {},
+    /** defaults to the browser's localStorage, looked up on each use */
+    private storage?: Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>,
+  ) {}
   get<T>(key: string, fallback: T): T {
     try {
-      const v = localStorage.getItem(key);
+      const v = (this.storage ?? localStorage).getItem(key);
       return v == null ? fallback : (JSON.parse(v) as T);
     } catch {
       return fallback;
@@ -38,14 +43,14 @@ export class LocalStorageKV implements KV {
   }
   set(key: string, value: unknown): void {
     try {
-      localStorage.setItem(key, JSON.stringify(value));
+      (this.storage ?? localStorage).setItem(key, JSON.stringify(value));
     } catch (e) {
       this.onError(`This device could not save "${key}" (${e instanceof Error ? e.message : 'storage error'}).`);
     }
   }
   remove(key: string): void {
     try {
-      localStorage.removeItem(key);
+      (this.storage ?? localStorage).removeItem(key);
     } catch {
       /* removing is best-effort */
     }

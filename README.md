@@ -22,8 +22,11 @@ A sensible first milestone is the library, the pricing engine and the event log,
 ## Live app
 
 **https://pour-register.conner-obyrne.workers.dev** — a Cloudflare Worker on Conner's account (worker
-`pour-register`, next to the staff site). Data is on-device (localStorage) per browser until the backend
-decision, so each iPad/phone has its own library, tabs and log. Deploy: `./scripts/deploy.sh` (cloud sessions
+`pour-register`, next to the staff site). Data is on-device per browser until the backend decision, so each
+iPad/phone has its own library, tabs and log. Since 2026-12-19 it is kept in the browser's larger store
+(IndexedDB) rather than localStorage, whose ~5 MB cap the library history plus an every-button-press log
+would outgrow (Conner: a stopgap, still single-device, nothing logged less). A device's earlier localStorage
+save is copied across on first run, checked, and left in place as a backup; see `src/storage/idb.ts`. Deploy: `./scripts/deploy.sh` (cloud sessions
 deploy through the plain Workers script API with the proxy-injected token; `npx wrangler deploy` works anywhere
 with normal Cloudflare auth). Deploys are manual — pushing to `main` does not deploy.
 
@@ -38,7 +41,7 @@ The production build lives alongside the handoff: TypeScript, Vite + React, mone
 | `src/events/` | The append-only event log (§15), with the committed/tap split. |
 | `src/ui/` | The Library app (SPEC §7) and, from milestone 2, the PIN lock, Floor and Register (§3, §8, §11). |
 | `src/register/` | The register domain: tabs, the line lifecycle, send/hold/fire by course, the pending lock, close with depletion, floor colours. |
-| `src/storage/` | On-device (localStorage) adapters — a stand-in until the backend decision; swapping in the real backend is an adapter change. |
+| `src/storage/` | On-device adapters (IndexedDB, with localStorage as the fallback) — a stand-in until the backend decision; swapping in the real backend is an adapter change. |
 | `tests/reference/prototype-ref.mjs` | The prototype's float formulas, ported verbatim — the golden reference. |
 | `tests/golden.sweep.test.ts` | Verifies the cents engine against that reference across the entire seed library. |
 | `supabase/migrations/` | **Draft** schema, not applied anywhere; no Supabase project exists yet. |
